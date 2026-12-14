@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopcord Vendor Dashboard</title>
+<meta name="claude:search" content="A clickable mock-up of the Shopcord vendor admin dashboard built on the Shopcord design system: a rounded left sidebar, a welcome header, status toasts, an eight-step Get Started grid with a progress meter, a step detail drawer and a numbers dashboard. Six demo states switch from a segmented control at the bottom. ">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the shipped Shopcord vendor admin, same sidebar, type and tokens as the ERP item page and the Figma "First User" frame.
+   IDEA: a setup board. Eight steps sit as cards on one grid, so a vendor sees where they are at a glance.
+   PICTURE: the Get Started grid with its 8-segment meter; after the first order it folds into a one-line "Finish setup" bar above the numbers.
+   COLOUR and TYPE: Figma base tokens (#fdfcfa ground, #f2ede7 lines, #e11d74 primary, sonner and badge pairs), Inter 400/500/600/700.
+   LAYOUT: 16px app padding, 256px sidebar, content 40/48 padding up to 1660px. */
+:root{
+  --bg:#fdfcfa;--card:#fff;--fg:#1f1f1f;--fg-2:#6b6b6b;--fg-3:#a3a3a3;--muted-ink:#262626;
+  --line:#f2ede7;--muted:#f2f2f2;--n100:#f5f5f5;--pink:#e11d74;--pink-soft:rgba(253,242,248,.6);--pink-tint:#fdf2f8;
+  --hover:rgba(10,10,10,.04);--ring:#737373;
+  --g-bg:#ebf4f1;--g-fg:#4f8f7c;--b-bg:#eef2f8;--b-fg:#4a6fa5;--a-bg:#fdf5ec;--a-fg:#a17a4a;--r-bg:#f6eef1;--r-fg:#9e4a5e;--x-bg:#f4f4f5;--x-fg:#8a8a8a;--x-line:#e4e4e7;
+  --info-bg:#f5f8fc;--info-fg:#4a6fa5;--warn-bg:#fffcf5;--warn-fg:#c0860e;--ok-bg:#f6fbf9;--ok-fg:#4f8f7d;
+  --shadow-xs:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 6px -1px rgba(0,0,0,.08),0 2px 4px -2px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,-apple-system,system-ui,sans-serif;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01";overflow-x:clip}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.i24{width:24px;height:24px}
+
+/* app frame + sidebar (from the ERP item page) */
+.app{display:flex;gap:16px;min-height:100vh;padding:16px;transition:padding-right .2s}
+.scb{position:relative;height:100%;display:flex;flex-direction:column;background:#fefefd;border:1px solid #f2ede7;border-radius:10px;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;box-sizing:border-box}
+.scb *,.scb *::before,.scb *::after{box-sizing:border-box}
+.scb-brand{display:flex;align-items:center;gap:8px;padding:24px 12px 20px 24px}
+.scb-brand svg{flex-shrink:0}
+.scb-collapse{position:absolute;right:-14px;top:22px;width:28px;height:28px;padding:0;border-radius:50%;border:1px solid #ececec;background:#fff;color:#6b6b6b;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05);z-index:2}
+.scb-collapse svg{width:14px;height:14px}
+.scb-nav{flex:1;display:flex;flex-direction:column;gap:2px;padding:0 12px}
+.scb-item{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:6px;font-size:14px;line-height:20px;font-weight:500;color:#6b6b6b;text-decoration:none;cursor:pointer}
+.scb-item svg{width:16px;height:16px;flex-shrink:0}
+.scb-item:hover{background:rgba(0,0,0,.03)}
+.scb-item.is-on{background:rgba(253,242,248,.6);color:#e11d74;font-weight:500}
+.scb-sep{height:1px;margin:6px 8px;background:#f2ede7}
+.scb-acct{display:flex;align-items:center;gap:10px;width:auto;margin:0 12px;padding:10px 2px;border:0;border-top:1px solid #f2ede7;border-radius:0 0 10px 10px;background:none;font:inherit;text-align:left;cursor:pointer}
+.scb-acct:hover{background:rgba(0,0,0,.03)}
+.scb-av{width:32px;height:32px;flex-shrink:0;border-radius:10px;background:#e11d74;color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.scb-av svg{width:16px;height:16px}
+.scb-acct b{flex:1;font-size:14px;font-weight:700;color:#1f1f1f}
+.scb-acct>svg{width:16px;height:16px;color:#a3a3a3}
+.scb-help{position:relative;margin:0 12px 6px}
+.sb-new.lift{z-index:66}
+.hmenu{position:absolute;left:calc(100% + 10px);bottom:0;width:300px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 6px rgba(0,0,0,.08),0 10px 15px rgba(0,0,0,.08);display:flex;flex-direction:column}
+.hmenu button{display:flex;align-items:center;gap:10px;text-align:left;border:0;background:none;padding:8px 10px;border-radius:6px;font-size:14px;line-height:20px;color:var(--fg);cursor:pointer}
+.hmenu button:hover{background:var(--hover)}
+.hmenu button .i{color:var(--fg-2)}
+.hmenu .sep{height:1px;background:var(--line);margin:4px 6px}
+
+/* main */
+.wrap{flex:1;min-width:0;max-width:1632px;padding:40px 48px 120px;display:flex;flex-direction:column;gap:24px}
+.top{display:flex;align-items:flex-start;gap:40px}
+.top h1{margin:0;font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.84px}
+.top p{margin:8px 0 0;font-size:16px;line-height:24px;color:var(--fg-2)}
+.top .sp{flex:1}
+
+/* buttons (Figma: secondary sm, outline default, primary) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--fg-2);box-shadow:var(--shadow-xs);font-size:14px;line-height:20px;font-weight:500;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#d6d1ca}
+.btn.out{border-color:var(--fg);color:var(--fg)}
+.btn.out:hover{background:#fafafa;border-color:var(--fg)}
+.btn.sm{height:32px;padding:8px 12px;font-size:12px;line-height:16px}
+.btn.dark{background:var(--fg);border-color:var(--fg);color:#fff}
+.btn.dark:hover{border-color:var(--fg);filter:brightness(1.25)}
+.btn.pink{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn.pink:hover{border-color:var(--pink);filter:brightness(.96)}
+.btn.line{}
+.btn.ghost{border-color:transparent;background:transparent;box-shadow:none;color:var(--fg-2);padding:8px 10px}
+.btn.ghost:hover{background:var(--hover);color:var(--fg)}
+.btn:disabled,.btn.off{background:#fff;border-color:#e5e5e5;color:var(--fg-3);cursor:default;box-shadow:none;filter:none}
+.btn:focus-visible,.tile:focus-visible,.scb-item:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.lnk{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:0;color:var(--fg);font-weight:500;font-size:13px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#d4d4d4;cursor:pointer}
+.lnk:hover{text-decoration-color:var(--fg)}
+
+/* badge */
+.badge{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:100px;font-size:10px;line-height:12px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.badge .i{width:12px;height:12px}
+.b-g{background:var(--g-bg);color:var(--g-fg)}.b-b{background:var(--b-bg);color:var(--b-fg)}.b-a{background:var(--a-bg);color:var(--a-fg)}.b-x{background:var(--x-bg);color:var(--x-fg)}.b-p{background:var(--pink-tint);color:var(--pink)}
+
+/* toast (Figma 1:14285 + sonner tokens) */
+.toast{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border-radius:10px;background:var(--info-bg);position:relative}
+.toast.warn{background:var(--warn-bg)}
+.toast .l{display:flex;align-items:center;gap:12px}
+.toast .ic .i{stroke-width:1.33}
+.toast .ic{width:28px;height:28px;border-radius:9999px;display:grid;place-items:center;flex:none;background:var(--b-bg);color:var(--info-fg)}
+.toast.warn .ic{background:var(--a-bg);color:var(--warn-fg)}
+.toast .t{font-size:14px;line-height:20px;font-weight:600}
+.toast .d{font-size:12px;line-height:16px;color:var(--muted-ink);margin-top:2px}
+.toast.stack{flex-direction:column;align-items:stretch;gap:0}
+.toast .tr{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.toast .ra{display:flex;align-items:center;gap:8px}
+.toast .rows{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 16px}
+.toast .t .amt{font-weight:600;color:var(--fg-2);margin-left:6px}
+
+/* card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;position:relative}
+.card-h{display:flex;align-items:center;gap:12px;min-height:68px;padding:22px 24px}
+.card-t{font-size:16px;line-height:24px;font-weight:600}
+.card-s{font-size:13px;color:var(--fg-2)}
+.card-h .r{margin-left:auto;display:flex;align-items:center;gap:12px}
+
+/* progress meter */
+.meter{display:flex;gap:4px}
+.meter i{width:22px;height:6px;border-radius:3px;background:var(--muted)}
+.meter i.d{background:var(--pink)}
+.meter i.w{background:var(--b-fg)}
+.prog{font-size:13px;color:var(--fg-2);white-space:nowrap}
+.prog b{color:var(--fg);font-weight:600}
+
+/* Get Started grid (ERP .dgs/.dc, extended to 8) */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0 24px 24px}
+.gdiv{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:4px 0;font-size:13px;line-height:18px;color:var(--fg-2);white-space:nowrap}
+.gdiv::before,.gdiv::after{content:"";flex:1;height:1px;background:#e9e2d9}
+.gdiv .i{width:14px;height:14px;color:var(--fg-3);margin-right:-6px}
+.gdiv b{font-weight:500;color:var(--fg)}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;transition:box-shadow .15s}
+.tile:hover{box-shadow:var(--shadow-md)}
+.tile.done,.tile.now,.tile.rev{background:#fff}
+.tile .top{display:flex;flex-direction:column;align-items:center;gap:8px}
+.tile .ring{position:relative;width:64px;height:64px;border-radius:9999px;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--fg)}
+.tile .ring .i24{stroke-width:1.5}
+.tile.done .ring{background:var(--fg);color:#fff}
+.tile.lock .ring{color:var(--fg-3)}
+.tile.rev .ring{background:var(--b-bg);color:var(--b-fg)}
+.tile.now .ring{background:var(--pink);color:#fff}
+.tile .chk{position:absolute;right:-4px;top:-4px;width:24px;height:24px;border-radius:9999px;background:var(--g-fg);color:#fff;display:flex;align-items:center;justify-content:center}
+.tile .chk.lk{background:#fff;color:var(--fg-3);box-shadow:inset 0 0 0 1px #e5e5e5}
+.tile .chk .i{width:14px;height:14px}
+.tile .ok{font-size:14px;line-height:20px;font-weight:600;color:var(--g-fg)}
+.tile .ok.p{color:var(--pink)}.tile .ok.b{color:var(--b-fg)}.tile .ok.x{color:var(--fg-3);font-weight:500}
+.tile .tt{font-size:14px;line-height:20px;font-weight:600;color:var(--fg);text-align:center}
+.tile.lock .tt{color:var(--fg-2)}
+.tile .dd{margin:-4px 0 0;text-align:center;font-size:13px;line-height:18px;color:var(--fg-2)}
+.tile .act{margin-top:auto;width:100%;padding-top:8px;display:flex;flex-direction:column;align-items:center}
+.tile .act .btn{width:100%}
+.vt{display:flex;align-items:center;justify-content:center;gap:6px;height:36px;font-size:11px;line-height:14px;font-weight:500;color:var(--fg-3);width:100%}
+.vt span{display:inline-flex;align-items:center;gap:4px}
+.vt span::before{content:"";width:6px;height:6px;border-radius:3px;background:var(--x-line)}
+.vt .p{color:var(--g-fg)}.vt .p::before{background:var(--g-fg)}
+.vt .c{color:var(--b-fg)}.vt .c::before{background:var(--b-fg);box-shadow:0 0 0 3px var(--b-bg)}
+.vt em{width:10px;height:1px;background:var(--x-line)}
+
+/* finish-setup bar (after first order) */
+.fin .card-h{gap:16px}
+.fin .nx{display:flex;align-items:center;gap:12px;flex:1}
+.fin .nx .ring{width:40px;height:40px;border-radius:20px;background:var(--pink-tint);color:var(--pink);display:grid;place-items:center;flex:none}
+.fin .nx .k{font-size:12px;line-height:16px;font-weight:500;color:var(--fg-3)}
+.fin .nx .v{font-size:14px;line-height:20px;font-weight:600}
+.fin .nx .v small{font-size:13px;font-weight:400;color:var(--fg-2);margin-left:6px}
+.fin .rows{border-top:1px solid var(--line);padding:8px 24px 12px}
+.frow{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0}
+.frow+.frow{border-top:1px solid var(--line)}
+.frow .ring{width:32px;height:32px;border-radius:16px;background:var(--bg);display:grid;place-items:center;color:var(--fg-2)}
+.frow .tt{font-weight:600}
+.frow .dd{font-size:13px;color:var(--fg-2)}
+.frow.now .ring{background:var(--pink-tint);color:var(--pink)}
+
+/* numbers */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 24px 24px;gap:16px}
+.stat{padding:16px 20px;border-radius:12px;background:var(--bg)}
+.stat .k{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--fg-2);font-weight:500}
+.stat .v{font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.6px;margin-top:8px}
+.stat .n{font-size:12px;line-height:16px;color:var(--fg-3);margin-top:2px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--g-fg)}
+.live::before{content:"";width:6px;height:6px;border-radius:3px;background:var(--g-fg)}
+.sel{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:500;background:#fff;color:var(--fg)}
+.fnl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0 24px 16px}
+.fs .k{font-size:13px;font-weight:500;color:var(--fg-2)}
+.fs .v{display:flex;align-items:baseline;gap:8px;font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.6px;margin-top:6px}
+.fs .v .badge{transform:translateY(-4px)}
+.fs .bar{height:8px;border-radius:4px;background:var(--muted);margin-top:12px;overflow:hidden}
+.fs .bar i{display:block;height:100%;border-radius:4px;background:var(--pink);min-width:6px}
+.fs .n{font-size:12px;color:var(--fg-3);margin-top:8px}
+.fnote{border-top:1px solid var(--line);padding:12px 24px;font-size:13px;color:var(--fg-2);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0 24px 24px}
+.lc .t{font-size:14px;font-weight:600}.lc .s{font-size:12px;color:var(--fg-3)}
+.lr{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);margin-top:10px}
+.lr .rk{width:20px;height:20px;border-radius:10px;background:var(--muted);color:var(--fg-2);font-size:11px;font-weight:600;display:grid;place-items:center}
+.lr small{display:block;font-size:12px;color:var(--fg-3)}
+.lr .val{font-weight:600;text-align:right}
+.dash{display:grid;gap:24px}
+
+/* learn */
+.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0 24px 24px}
+.vstrip{display:flex;align-items:center;gap:14px;margin:0 24px 20px;padding:10px 12px 10px 10px;border:1px solid var(--line);border-radius:12px;background:radial-gradient(60% 140% at 0% 50%,#fdf2f8 0%,rgba(253,242,248,0) 60%),var(--bg)}
+.vstrip[hidden]{display:none}
+.vthumb{flex:none;width:72px;height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.vthumb .pl{width:26px;height:26px;border-radius:9999px;background:var(--fg);color:#fff;display:grid;place-items:center;transition:transform .2s}
+.vthumb:hover .pl{transform:scale(1.08)}
+.vthumb .pl .i{width:11px;height:11px;fill:currentColor;stroke:none;margin-left:2px}
+.vbody{flex:1;min-width:0;display:flex;flex-direction:column;font-size:14px;line-height:20px}
+.vbody b{font-weight:600}
+.vbody span{font-size:13px;color:var(--fg-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vdur{font-size:13px;color:var(--fg-3);white-space:nowrap}
+.vstrip .xbtn{flex:none}
+.vid{border-radius:14px;background:linear-gradient(135deg,#fdf2f8 0%,#fdfcfa 60%);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:12px;cursor:pointer;text-align:left}
+.vid .pl{width:40px;height:40px;border-radius:20px;background:var(--fg);color:#fff;display:grid;place-items:center}
+.vid .pl .i{fill:currentColor;stroke:none;width:14px;height:14px;margin-left:2px}
+.vid .flow{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--fg-2);margin-top:auto}
+.vid .flow b{font-weight:500;color:var(--fg);background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.gd{border-radius:14px;background:var(--bg);padding:20px;display:flex;flex-direction:column;gap:8px;cursor:pointer;border:1px solid transparent;text-align:left}
+.gd:hover,.vid:hover{border-color:#e9e2d9}
+.gd .ring{width:36px;height:36px;border-radius:18px;background:#fff;display:grid;place-items:center;margin-bottom:4px}
+.gd .tt{font-weight:600}.gd .dd{font-size:13px;color:var(--fg-2);line-height:18px}
+.gd .m{font-size:12px;color:var(--fg-3);margin-top:auto}
+.help{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 24px 24px;padding:12px 16px;border-radius:10px;background:var(--bg);font-size:13px;color:var(--fg-2)}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,10,10,.24);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drw{position:fixed;top:16px;right:16px;bottom:16px;width:min(440px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 4px rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.12);z-index:61;display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));transition:transform .25s ease}
+.drw.on{transform:none}
+.drw-h{display:flex;align-items:flex-start;gap:12px;padding:24px 24px 16px}
+.drw-h .ring{width:48px;height:48px;border-radius:24px;background:var(--bg);display:grid;place-items:center;flex:none}
+.drw-h .no{font-size:12px;color:var(--fg-3);font-weight:500}
+.drw-h h2{margin:2px 0 0;font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.3px}
+.xbtn{margin-left:auto;width:32px;height:32px;border-radius:8px;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--fg-2)}
+.xbtn:hover{background:var(--hover)}
+.drw-b{flex:1;overflow:auto;padding:0 24px 24px;display:flex;flex-direction:column;gap:20px}
+.drw-b .lb{font-size:12px;line-height:16px;font-weight:600;color:var(--fg-3);margin-bottom:6px}
+.drw-b p{margin:0;font-size:14px;line-height:22px;color:var(--muted-ink)}
+.drw-b ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
+.drw-b ol li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:22px;counter-increment:s}
+.drw-b ol li::before{content:counter(s);width:22px;height:22px;border-radius:11px;background:var(--bg);border:1px solid var(--line);font-size:12px;font-weight:600;display:grid;place-items:center;flex:none;margin-top:0}
+.drw-b .note{padding:12px 14px;border-radius:10px;background:var(--info-bg);color:var(--info-fg);font-size:13px;line-height:20px}
+.drw-f{display:flex;align-items:center;gap:12px;padding:16px 24px;border-top:1px solid var(--line)}
+.drw-f .btn{flex:1}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:70;background:rgba(10,10,10,.32);display:grid;place-items:center;padding:16px}
+.mbox{width:440px;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px;box-shadow:0 2px 4px rgba(0,0,0,.06),0 4px 6px rgba(0,0,0,.08);position:relative;display:flex;flex-direction:column;gap:16px}
+.mbox .ring{width:32px;height:32px;border-radius:9999px;background:var(--g-bg);color:var(--g-fg);display:grid;place-items:center}
+.mbox h3{margin:0;font-size:16px;line-height:24px;font-weight:600;color:#0a0a0a}
+.mbox p{margin:4px 0 0;font-size:14px;line-height:22px;color:var(--fg-2)}
+.mbox .nx{display:flex;gap:12px;align-items:center;padding:12px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.mbox .nx .r2{width:36px;height:36px;border-radius:18px;background:#fff;display:grid;place-items:center;flex:none}
+.mbox .nx b{display:block;font-weight:600}.mbox .nx span{font-size:13px;color:var(--fg-2)}
+.mbox .acts{display:flex;gap:8px;justify-content:flex-end}
+
+/* intro video player */
+#vidM{background:rgba(10,10,10,.6)}
+.vbox{width:1000px;max-width:100%;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 48px -12px rgba(0,0,0,.35)}
+.vhd{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px 20px 16px 24px}
+.vhd h3{margin:0;font-size:16px;line-height:24px;font-weight:600}
+.vhd span{font-size:13px;color:var(--fg-2)}
+.player{position:relative;aspect-ratio:16/9;background:#141416;overflow:hidden;color:#fff}
+.scene{position:absolute;inset:0;background:radial-gradient(70% 90% at 70% 40%,#3a1a2c 0%,#141416 70%)}
+.phone{position:absolute;left:58%;top:50%;transform:translate(-50%,-52%);width:220px;height:400px;border-radius:32px;background:#fff;border:8px solid #2a2a2e;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);overflow:hidden;color:var(--fg)}
+.pnotch{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:64px;height:16px;border-radius:9px;background:#2a2a2e}
+.pscr{position:absolute;inset:0;padding:40px 14px 14px;display:none;flex-direction:column;gap:10px}
+.scene[data-ch="0"] .p0,.scene[data-ch="1"] .p1,.scene[data-ch="2"] .p2{display:flex}
+.pmeta{font-size:10px;color:var(--fg-3);text-align:center}
+.bub{background:#f1f1f3;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:12px;line-height:17px}
+.bub b{display:block;font-size:11px;margin-bottom:2px}
+.bub u{display:block;margin-top:6px;color:var(--b-fg);text-decoration:none;font-weight:500}
+.lsh b{display:block;font-size:14px}.lsh span{font-size:11px;color:var(--fg-2)}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lgrid i{aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,#f6e9ef,#efe7df)}
+.lgrid i:nth-child(2n){background:linear-gradient(135deg,#e9eef6,#efe7df)}
+.lbtn{margin-top:auto;height:32px;border-radius:8px;background:var(--pink);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center}
+.p2{align-items:center;text-align:center;padding-top:96px}
+.ock{width:48px;height:48px;border-radius:9999px;background:var(--g-bg);color:var(--g-fg);display:grid;place-items:center}
+.ock .i{width:22px;height:22px}
+.ot{font-size:15px}.oa{font-size:12px;color:var(--fg-2)}
+.p2 .lbtn{align-self:stretch}
+.vcap{position:absolute;left:48px;top:50%;transform:translateY(-50%);width:300px;display:flex;flex-direction:column;gap:8px}
+.vcap .vck{font-size:12px;font-weight:600;color:#f9a8d4;letter-spacing:.02em}
+.vcap b{font-size:26px;line-height:32px;font-weight:700;letter-spacing:-.02em}
+.vcap span:last-child{font-size:14px;line-height:21px;color:rgba(255,255,255,.72)}
+.vbig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:9999px;border:0;background:rgba(255,255,255,.92);color:var(--fg);display:none;place-items:center;cursor:pointer}
+.vbig .i{width:26px;height:26px;fill:currentColor;stroke:none;margin-left:4px}
+.player.paused .vbig{display:grid}
+.player.paused .scene{filter:brightness(.7)}
+.vend{position:absolute;inset:0;background:rgba(20,20,22,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.vend[hidden]{display:none}
+.vend b{font-size:24px;line-height:32px;font-weight:700}
+.vend span{font-size:14px;color:rgba(255,255,255,.72)}
+.vea{display:flex;gap:8px;margin-top:16px}
+.btn.line-w{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.btn.line-w:hover{background:rgba(255,255,255,.08)}
+.vctl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:28px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.vic{width:32px;height:32px;border:0;border-radius:6px;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.vic:hover{background:rgba(255,255,255,.12)}
+.vic .i{width:18px;height:18px}
+#vPlay .i{fill:currentColor;stroke:none}
+.vic.on{color:#f9a8d4}
+.vtime{font-size:12px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.85);white-space:nowrap}
+.vspd{font-size:12px;font-weight:600;color:rgba(255,255,255,.85)}
+.vbar{position:relative;flex:1;height:4px;display:flex;gap:3px;cursor:pointer}
+.vbar .seg{flex:0 0 calc(var(--w) - 2px);height:4px;border-radius:2px;background:rgba(255,255,255,.28)}
+.vbar em{position:absolute;left:0;top:0;height:4px;border-radius:2px;background:var(--pink);width:0}
+.vbar i{position:absolute;top:50%;width:12px;height:12px;border-radius:9999px;background:#fff;transform:translate(-50%,-50%);left:0}
+.vchs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 16px 16px}
+.vch{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;text-align:left}
+.vch span{font-size:12px;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.vch b{font-size:14px;font-weight:500;color:var(--fg-2)}
+.vch.on{background:#fff;border-color:#f9c8de;box-shadow:inset 3px 0 0 var(--pink)}
+.vch.on b{color:var(--fg);font-weight:600}
+.vch.done span::after{content:" · Watched";color:var(--g-fg)}
+
+/* guides */
+.view[hidden]{display:none}
+#guideV:not([hidden]){display:flex;flex-direction:column;gap:20px}
+#homeV{display:flex;flex-direction:column;gap:24px}
+.gcrumb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--fg-2)}
+.gcrumb button{border:0;background:none;padding:0;font:inherit;color:var(--fg-2);cursor:pointer}
+.gcrumb button:hover{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.gcrumb .i{width:14px;height:14px;color:var(--fg-3)}
+.gcrumb b{font-weight:500;color:var(--fg)}
+.ghead{display:flex;align-items:flex-end;gap:24px;margin-top:4px}
+.ghead h1{margin:0;font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.028em}
+.ghead p{margin:6px 0 0;font-size:14px;color:var(--fg-2)}
+.ghead .sp{flex:1}
+.draft{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:var(--a-bg);color:var(--a-fg);font-size:13px}
+.draft .i{width:14px;height:14px}
+.gres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gres .card{display:flex;align-items:center;gap:16px;padding:20px 24px}
+.gres .ring{width:44px;height:44px;border-radius:22px;background:var(--bg);display:grid;place-items:center;flex:none}
+.gres b{display:block;font-size:15px;font-weight:600}.gres span{font-size:13px;color:var(--fg-2)}
+.gres .card .btn{margin-left:auto;flex:none}
+.gsec-t{font-size:16px;line-height:24px;font-weight:600;margin:8px 0 0}
+.gsec-s{font-size:13px;color:var(--fg-2);margin:2px 0 0}
+.glist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gcard{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:box-shadow .15s,border-color .15s}
+.gcard:hover{border-color:#e9e2d9;box-shadow:0 4px 12px -6px rgba(0,0,0,.12)}
+.gcard .r1{display:flex;align-items:center;gap:10px}
+.gcard .ring{width:36px;height:36px;border-radius:18px;background:var(--bg);display:grid;place-items:center;flex:none}
+.gcard .no{font-size:12px;color:var(--fg-3)}
+.gcard .badge{margin-left:auto}
+.gcard b{font-size:15px;font-weight:600}
+.gcard .dd{font-size:13px;line-height:19px;color:var(--fg-2)}
+.gcard .m{margin-top:auto;padding-top:4px;font-size:12px;color:var(--fg-3)}
+.faq{padding:4px 24px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:first-child{border-top:0}
+.faq summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px 0;font-size:14px;font-weight:500;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .i{margin-left:auto;color:var(--fg-3);transition:transform .2s}
+.faq details[open] summary .i{transform:rotate(180deg)}
+.faq details p{margin:-6px 0 16px;font-size:14px;line-height:22px;color:var(--fg-2);max-width:760px}
+.gpage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+.gart{display:flex;flex-direction:column;gap:24px}
+.gtop{padding:28px 32px;display:flex;flex-direction:column;gap:14px}
+.gtop .r1{display:flex;align-items:center;gap:8px}
+.gtop .chip{font-size:12px;font-weight:600;color:var(--fg-2);background:var(--muted);border-radius:100px;padding:3px 10px}
+.gtop .m{font-size:12px;color:var(--fg-3);margin-left:auto}
+.gtop h1{margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.025em}
+.gtop .lead{margin:0;font-size:15px;line-height:23px;color:var(--fg-2)}
+.gtop .acts{display:flex;gap:8px;margin-top:4px}
+.gblk{padding:24px 32px;display:flex;flex-direction:column;gap:10px}
+.gblk h2{margin:0;font-size:16px;line-height:24px;font-weight:600}
+.gblk p{margin:0;font-size:14px;line-height:22px;color:var(--fg-2)}
+.gpre{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:14px}
+.gpre .i{color:var(--fg-3);flex:none}
+.gsteps{display:flex;flex-direction:column;gap:28px;margin:6px 0 0;padding:0;list-style:none;counter-reset:gs}
+.gsteps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 14px}
+.gsteps .gn{grid-row:1/span 2;width:28px;height:28px;border-radius:9999px;background:var(--fg);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
+.gsteps b{font-size:14px;line-height:28px;font-weight:600}
+.gshot{margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px;display:flex;flex-direction:column;gap:10px}
+.gshot .bar{display:flex;gap:6px}.gshot .bar i{width:8px;height:8px;border-radius:9999px;background:#e5e0da}
+.gshot .ui{display:grid;grid-template-columns:120px 1fr;gap:12px;height:150px}
+.gshot .nav{border-radius:8px;background:#fff;border:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:8px}
+.gshot .nav i{height:8px;border-radius:4px;background:#efeae4}.gshot .nav i.on{background:var(--pink-tint);outline:1px solid #f9c8de}
+.gshot .pane{border-radius:8px;background:#fff;border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:10px}
+.gshot .pane i{height:10px;border-radius:5px;background:#efeae4}.gshot .pane i:nth-child(1){width:40%;height:14px;background:#e5e0da}.gshot .pane i:nth-child(3){width:70%}
+.gshot .pane .hl{margin-top:auto;align-self:flex-end;width:120px;height:28px;border-radius:7px;background:var(--pink);opacity:.85}
+.gshot .cap{font-size:12px;color:var(--fg-3)}
+.gnext{display:flex;align-items:center;gap:16px;padding:20px 24px;border-radius:14px;background:var(--pink-tint);border:1px solid #f9d4e5}
+.gnext b{display:block;font-size:15px;font-weight:600}.gnext span{font-size:13px;color:var(--fg-2)}
+.gnext .btn{margin-left:auto;flex:none}
+.gtips{display:flex;align-items:center;gap:14px;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font:inherit;text-align:left;color:inherit}
+.gtips:hover{border-color:#e9e2d9}
+.gtips .ring{width:36px;height:36px;border-radius:18px;background:var(--bg);display:grid;place-items:center;flex:none}
+.gtips b{display:block;font-size:14px;font-weight:600}.gtips span{font-size:13px;color:var(--fg-2)}
+.gtips > .i{margin-left:auto;color:var(--fg-3)}
+.gpn{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gpn button{display:flex;flex-direction:column;gap:2px;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.gpn button:hover{border-color:#e9e2d9}
+.gpn button.nx{text-align:right;align-items:flex-end}
+.gpn span{font-size:12px;color:var(--fg-3)}.gpn b{font-size:14px;font-weight:600}
+.gside{position:sticky;top:24px;display:flex;flex-direction:column;gap:16px}
+.gtoc{padding:16px}
+.gtoc .t{font-size:12px;font-weight:600;color:var(--fg-3);text-transform:uppercase;letter-spacing:.04em;padding:0 8px 8px}
+.gtoc button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:8px;border-radius:8px;font:inherit;font-size:14px;color:var(--fg-2);cursor:pointer;text-align:left}
+.gtoc button:hover{background:var(--hover)}
+.gtoc button.on{background:var(--pink-tint);color:var(--fg);font-weight:600}
+.gtoc button .n{width:20px;height:20px;border-radius:9999px;background:var(--muted);font-size:11px;font-weight:600;display:grid;place-items:center;flex:none;color:var(--fg-2)}
+.gtoc button.on .n{background:var(--pink);color:#fff}
+.gtoc button .d{margin-left:auto;color:var(--g-fg)}
+.gtoc button .d .i{width:14px;height:14px}
+.ghelp{padding:16px 20px;display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--fg-2)}
+.ghelp b{font-size:14px;color:var(--fg)}
+
+/* items page + guide drawer (guide opens next to the page, no dim) */
+#itemsV:not([hidden]){display:flex;flex-direction:column;gap:24px}
+.tacts{display:flex;gap:8px;flex:none}
+.btn.on{background:var(--pink-tint);border-color:#f9c8de;color:var(--pink)}
+.itbar{display:flex;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.srch{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;width:320px;color:var(--fg-3);font-size:14px;background:#fff}
+.itabs{display:flex;gap:4px}.itabs span{padding:6px 10px;border-radius:6px;font-size:13px;color:var(--fg-2)}.itabs span.on{background:var(--muted);color:var(--fg);font-weight:600}
+.itbar .cnt{margin-left:auto;font-size:13px;color:var(--fg-3)}
+.ittb{width:100%;border-collapse:collapse;font-size:14px}
+.ittb th{text-align:left;font-size:12px;font-weight:500;color:var(--fg-3);padding:10px 20px;border-bottom:1px solid var(--line)}
+.ittb td{padding:12px 20px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ittb tr:last-child td{border-bottom:0}
+.ittb .r{text-align:right}
+.ittb .nm{display:flex;align-items:center;gap:12px}
+.ittb .th{width:40px;height:48px;border-radius:6px;flex:none}
+.ittb .nm b{display:block;font-weight:500}.ittb .nm span{font-size:12px;color:var(--fg-3)}
+.itempty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:80px 24px}
+.itempty .ring{width:56px;height:56px;border-radius:28px;background:var(--bg);display:grid;place-items:center;margin-bottom:6px}
+.itempty h2{margin:0;font-size:18px;line-height:26px;font-weight:600}
+.itempty p{margin:0;font-size:14px;line-height:22px;color:var(--fg-2);max-width:440px}
+.itempty .tacts{margin-top:12px}
+.itempty .hint{margin-top:16px;font-size:13px;color:var(--fg-2)}
+.itempty .hint button{border:0;background:none;padding:0;font:inherit;color:var(--pink);font-weight:500;cursor:pointer}
+.app.gpush{padding-right:472px}
+.gdrw{position:fixed;top:16px;right:16px;bottom:16px;width:440px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 4px rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.12);z-index:55;display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.gdrw.on{transform:none}
+.gdh{display:flex;align-items:flex-start;gap:12px;padding:20px 20px 16px;border-bottom:1px solid var(--line)}
+.gdh .ring{width:40px;height:40px;border-radius:20px;background:var(--bg);display:grid;place-items:center;flex:none}
+.gdh .k{display:flex;align-items:center;gap:8px;font-size:12px;line-height:20px;color:var(--fg-3);font-weight:500}
+.gdh h2{margin:2px 0 0;font-size:18px;line-height:26px;font-weight:700;letter-spacing:-.2px}
+.gdb{flex:1;overflow:auto;padding:16px 20px 20px;display:flex;flex-direction:column;gap:16px}
+.gdb .lead{margin:0;font-size:14px;line-height:22px;color:var(--fg-2)}
+.gdb h3{margin:0 0 4px;font-size:14px;line-height:20px;font-weight:600}
+.gdb .gpre{font-size:13px;padding:10px 12px}
+.gdb .gsteps{gap:20px}
+.gdb .gshot{padding:10px;gap:8px}
+.gdb .gshot .ui{height:96px;grid-template-columns:64px 1fr;gap:8px}
+.gdb .gshot .pane{padding:10px;gap:8px}.gdb .gshot .pane .hl{width:84px;height:22px}
+.gdb .gtips{padding:12px 14px}
+.gdb .draft{font-size:12px;padding:6px 10px}
+.gdf{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--line)}
+.gdf .btn{flex:1}
+
+/* snack */
+.snack{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(8px);background:var(--fg);color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:500;box-shadow:var(--shadow-md);z-index:80;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:calc(100vw - 32px)}
+.snack.on{opacity:1;transform:translateX(-50%)}
+
+/* demo switch (ERP .seg) */
+.demo{position:fixed;left:calc(50% + 136px);bottom:20px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:8px;transition:left .2s}
+.seg{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:9999px;background:#fff;box-shadow:0 8px 24px -8px rgba(0,0,0,.18)}
+.seg button{height:32px;padding:0 14px;border:0;border-radius:9999px;background:#fff;color:var(--fg-2);font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+.seg button:hover{color:var(--fg)}
+.seg button[aria-pressed="true"]{background:var(--fg);color:#fff;font-weight:600}
+.seg .lb{display:inline-flex;align-items:center;padding:0 8px 0 10px;font-size:11px;font-weight:600;color:var(--fg-3);text-transform:uppercase;letter-spacing:.04em}
+
+/* motion: tile entrance, next-step halo */
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}}
+@keyframes halo{0%{box-shadow:0 0 0 0 rgba(225,29,116,.35)}70%,100%{box-shadow:0 0 0 14px rgba(225,29,116,0)}}
+.grid.enter .tile{animation:up .45s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--k)*45ms)}
+.tile{transition:box-shadow .2s,transform .2s}
+.tile:hover{transform:translateY(-2px)}
+.tile.now{border-color:rgba(225,29,116,.3)}
+.tile.now .ring::after{content:"";position:absolute;inset:0;border-radius:inherit;animation:halo 2.2s ease-out infinite}
+.meter i{transition:background .4s}
+
+/* first-visit intro (Just signed up) */
+.intro{position:fixed;inset:0;z-index:72;background:rgba(10,10,10,.32);display:grid;place-items:center;padding:16px;animation:fade .2s ease both}
+.ibox{width:560px;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 24px 60px -16px rgba(0,0,0,.3);animation:pop .4s cubic-bezier(.2,.8,.2,1) both}
+.istage{position:relative;height:216px;background:radial-gradient(120% 90% at 50% 0%,#fdf2f8 0%,rgba(253,242,248,0) 62%),var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding-top:20px}
+.iflow{display:flex;align-items:flex-start}
+.inode{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:96px;animation:up .45s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--k)*90ms + 150ms)}
+.inode .c{width:52px;height:52px;border-radius:9999px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--fg-2);box-shadow:var(--shadow-xs);transition:background .35s,color .35s,border-color .35s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.inode .c .i{width:22px;height:22px;stroke-width:1.6}
+.inode span{font-size:12px;line-height:16px;font-weight:500;color:var(--fg-3);text-align:center;transition:color .35s}
+.inode.on .c{background:var(--pink);border-color:var(--pink);color:#fff;transform:scale(1.08)}
+.inode.on span{color:var(--fg)}
+.ilink{position:relative;width:40px;height:2px;margin-top:25px;background:#ece6df;border-radius:1px;overflow:hidden;animation:fade .4s .5s backwards}
+.ilink i{position:absolute;inset:0;background:var(--pink);transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+.ilink.on i{transform:none}
+.ibub{position:absolute;bottom:calc(100% + 12px);left:50%;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-md);font-size:12px;line-height:16px;white-space:nowrap;opacity:0;transform:translate(-50%,6px) scale(.92);transition:opacity .3s,transform .45s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.ibub.on{opacity:1;transform:translate(-50%,0)}
+.ibub .d{width:8px;height:8px;border-radius:4px;background:var(--g-fg);box-shadow:0 0 0 3px var(--g-bg)}
+.ibub b{font-weight:600}
+.ibody{padding:24px 24px 0}
+.ik{font-size:12px;line-height:16px;font-weight:600;color:var(--pink)}
+.ibody h3{margin:6px 0 0;font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.4px}
+.ibody p{margin:6px 0 0;font-size:14px;line-height:22px;color:var(--fg-2)}
+.iacts{display:flex;justify-content:flex-end;gap:8px;padding:24px}
+
+/* coach mark on step 1 */
+.spot{position:relative;z-index:66;background:#fff!important;box-shadow:0 0 0 9999px rgba(10,10,10,.42)!important;transform:none!important}
+.cm-catch{position:fixed;inset:0;z-index:65}
+.coach{position:fixed;z-index:67;width:300px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 12px 32px -8px rgba(0,0,0,.25);animation:pop .3s .1s cubic-bezier(.2,.8,.2,1) backwards}
+.coach::before{content:"";position:absolute;left:-7px;top:var(--ay,28px);width:12px;height:12px;background:#fff;border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.coach.below::before{left:var(--ax,28px);top:-7px;border-bottom:0;border-top:1px solid var(--line)}
+.coach.left::before{left:auto;right:-7px;border-left:0;border-bottom:0;border-right:1px solid var(--line);border-top:1px solid var(--line)}
+.cm-a .sp{flex:1}
+.cm-a .lnk{color:var(--fg-2)}
+.cm-k{font-size:12px;line-height:16px;font-weight:600;color:var(--pink)}
+.coach b{display:block;margin-top:4px;font-size:15px;line-height:22px;font-weight:600}
+.coach p{margin:4px 0 0;font-size:13px;line-height:20px;color:var(--fg-2)}
+.cm-a{display:flex;align-items:center;gap:8px;margin-top:14px}
+
+/* responsive */
+@media (max-width:1280px){
+  .grid,.learn{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wrap{padding:32px 32px 120px}
+}
+@media (max-width:960px){
+  .app{flex-direction:column}
+  .sb-new{position:static!important;width:auto!important;height:auto!important}
+  .scb-nav{flex-direction:row;flex-wrap:wrap;padding:0 12px 12px}.scb-sep,.scb-collapse,.scb-acct{display:none}
+  .scb-brand{padding:16px}
+  .wrap{padding:24px 8px 140px}
+  .demo{left:50%;bottom:12px;flex-direction:column}
+  .stats,.fnl,.lip{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .grid,.learn{grid-template-columns:1fr}
+  .top{flex-direction:column;gap:16px}
+  .toast,.card-h{flex-wrap:wrap}
+  .seg{flex-wrap:wrap;justify-content:center;border-radius:16px}
+}
+@media (prefers-reduced-motion:reduce){.flash,.grid.enter .tile,.tile.now .ring::after,.intro,.ibox,.inode,.ilink,.coach{animation:none}.drw,.scrim,.app,.demo,.tile,.inode .c,.ilink i,.ibub{transition:none}.tile:hover{transform:none}}
+</style></head><body>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></symbol>
+  <symbol id="columns" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></symbol>
+  <symbol id="gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></symbol>
+  <symbol id="msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/></symbol>
+  <symbol id="cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="cc" viewBox="0 0 24 24"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/></symbol>
+  <symbol id="vol" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/></symbol>
+  <symbol id="full" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="replay" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="chevd" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+  <symbol id="ext" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+</svg>
+
+<div class="app">
+<aside class="sb-new" style="width:256px;flex-shrink:0;position:sticky;top:16px;height:calc(100vh - 32px)">
+  <div class="scb">
+    <div class="scb-brand"><svg width="17" height="22" viewBox="0 0 16.5221 21.6574" fill="none" >
+        <path d="M16.3394 12.7537L10.8993 7.97016H14.6165C15.2208 7.97016 15.7108 7.4845 15.7108 6.88559V1.08475C15.7108 0.485835 15.2208 0.000178457 14.6165 0.000178457H3.48262C3.17881 0.000178457 2.95995 0.196868 2.88469 0.438306L0.0746318 8.29756C-0.0508721 8.53242 -0.027914 8.84364 0.211104 9.05373L5.48099 13.6876H1.38426C0.779953 13.6876 0.289927 14.1732 0.289927 14.7721V20.5732C0.289927 21.1721 0.779953 21.6578 1.38426 21.6578H13.0275C13.3201 21.6578 13.527 21.4601 13.587 21.2242L16.4608 13.3983C16.5646 13.1969 16.5429 12.9329 16.3394 12.7539V12.7537Z" fill="#FFF2F5" />
+        <path d="M15.9818 13.688H5.48153L13.4102 20.6599C13.588 20.8162 13.636 21.0328 13.5872 21.2244L16.4611 13.3986C16.3756 13.5644 16.2055 13.688 15.9818 13.688Z" fill="#FDF2F8" />
+        <path d="M16.3394 12.754L10.8994 7.97052H0.626469C0.370614 7.97052 0.175216 8.10982 0.0749658 8.29792C-0.050538 8.53278 -0.02758 8.84399 0.211439 9.05408L5.48133 13.6879H15.9818C16.2055 13.6879 16.3757 13.5643 16.4611 13.3985C16.5649 13.197 16.5433 12.933 16.3397 12.754H16.3394Z" fill="#BE185D" />
+        <path d="M13.4104 20.6599L5.48168 13.688H1.3847C0.780391 13.688 0.290365 14.1736 0.290365 14.7726V20.5737C0.290365 21.1726 0.780391 21.6582 1.3847 21.6582H13.028C13.3206 21.6582 13.5274 21.4605 13.5874 21.2247C13.6361 21.033 13.5882 20.8164 13.4104 20.6601V20.6599Z" fill="#E11D74" />
+        <path d="M0.626607 7.97037H10.8996L3.06781 1.08395C2.86476 0.905461 2.81757 0.654163 2.88491 0.438512L0.0748494 8.29776C0.175355 8.10967 0.370753 7.97037 0.626352 7.97037H0.626607Z" fill="#FBCFE8" />
+      </svg><svg width="103" height="22" viewBox="0 0 103.308 21.5535" fill="none" >
+        <path d="M4.94994 16.9198C1.97059 16.9198 0.0469189 15.3285 0 13.1053H3.472C3.49546 13.7137 3.94119 14.0179 4.90302 14.0179C5.98216 14.0179 6.33405 13.6435 6.33405 13.1521C6.33405 12.3798 5.48951 12.3096 4.41037 12.1458C2.81513 11.9117 0.187675 11.5139 0.187675 8.72903C0.187675 6.38881 2.04097 4.75065 4.92648 4.75065C7.81199 4.75065 9.59491 6.41221 9.66529 8.49501H6.24021C6.14637 7.95676 5.67718 7.65253 4.9734 7.65253C4.1054 7.65253 3.75351 8.09717 3.75351 8.56522C3.75351 9.26728 4.59805 9.36089 5.67718 9.52471C7.3428 9.75873 9.89988 10.2034 9.89988 12.9414C9.89988 15.3285 7.92929 16.9198 4.94994 16.9198Z" fill="#1F1F1F" />
+        <path d="M11.8433 16.6156V0H15.3622V6.2952C16.066 5.2889 17.0513 4.75065 18.2477 4.75065C20.6875 4.75065 23.2915 6.38881 23.2915 10.6246V16.6156H19.7726V10.6246C19.7726 8.79924 18.8811 8.02697 17.5674 8.02697C16.3006 8.02697 15.3622 8.84604 15.3622 10.6246V16.6156H11.8433Z" fill="#1F1F1F" />
+        <path d="M31.0785 16.9198C27.4188 16.9198 24.8383 14.3456 24.8383 10.8352C24.8383 7.3249 27.4188 4.75065 31.0785 4.75065C34.7382 4.75065 37.3187 7.3249 37.3187 10.8352C37.3187 14.3456 34.7382 16.9198 31.0785 16.9198ZM31.0785 13.6435C32.6737 13.6435 33.7529 12.4968 33.7529 10.8352C33.7529 9.17367 32.6737 8.02697 31.0785 8.02697C29.4832 8.02697 28.4041 9.17367 28.4041 10.8352C28.4041 12.4968 29.4832 13.6435 31.0785 13.6435Z" fill="#1F1F1F" />
+        <path d="M38.8721 21.5535V10.9522C38.8721 7.06747 41.4995 4.75065 45.0419 4.75065C48.725 4.75065 51.3056 7.25469 51.3056 10.9756C51.3056 15.0008 48.3028 16.9198 45.6753 16.9198C44.2912 16.9198 43.1182 16.3816 42.391 15.3519V21.5535H38.8721ZM45.0654 13.6435C46.6606 13.6435 47.7397 12.4968 47.7397 10.8352C47.7397 9.17367 46.6606 8.02697 45.0654 8.02697C43.4701 8.02697 42.391 9.17367 42.391 10.8352C42.391 12.4968 43.4701 13.6435 45.0654 13.6435Z" fill="#1F1F1F" />
+        <path d="M58.643 16.9198C54.9833 16.9198 52.4028 14.3456 52.4028 10.8352C52.4028 7.3249 54.9833 4.75065 58.643 4.75065C61.8569 4.75065 64.2029 6.73984 64.6955 9.59491H61.1297C60.7309 8.63542 59.816 8.02697 58.643 8.02697C57.0478 8.02697 55.9686 9.17367 55.9686 10.8352C55.9686 12.4968 57.0478 13.6435 58.643 13.6435C59.816 13.6435 60.7309 13.035 61.1297 12.0756H64.6955C64.2029 14.9306 61.8569 16.9198 58.643 16.9198Z" fill="#FB4294" />
+        <path d="M71.9785 16.9198C68.3188 16.9198 65.7383 14.3456 65.7383 10.8352C65.7383 7.3249 68.3188 4.75065 71.9785 4.75065C75.6382 4.75065 78.2187 7.3249 78.2187 10.8352C78.2187 14.3456 75.6382 16.9198 71.9785 16.9198ZM71.9785 13.6435C73.5738 13.6435 74.6529 12.4968 74.6529 10.8352C74.6529 9.17367 73.5738 8.02697 71.9785 8.02697C70.3833 8.02697 69.3041 9.17367 69.3041 10.8352C69.3041 12.4968 70.3833 13.6435 71.9785 13.6435Z" fill="#FB4294" />
+        <path d="M79.7721 16.6156V10.0396C79.7721 6.43561 81.8835 4.75065 84.9801 4.75065C88.0768 4.75065 90.1646 6.41221 90.1881 10.063V10.1332H86.6692V10.0396C86.6692 8.49501 85.9654 8.02697 84.9801 8.02697C83.9948 8.02697 83.291 8.49501 83.291 10.0396V16.6156H79.7721Z" fill="#FB4294" />
+        <path d="M97.1381 16.9198C93.455 16.9198 90.8744 14.4158 90.8744 10.6948C90.8744 6.66964 93.8772 4.75065 96.5047 4.75065C97.8888 4.75065 99.0617 5.2889 99.789 6.3186V0H103.308V10.7182C103.308 14.603 100.68 16.9198 97.1381 16.9198ZM97.1146 13.6435C98.7099 13.6435 99.789 12.4968 99.789 10.8352C99.789 9.17367 98.7099 8.02697 97.1146 8.02697C95.5194 8.02697 94.4402 9.17367 94.4402 10.8352C94.4402 12.4968 95.5194 13.6435 97.1146 13.6435Z" fill="#FB4294" />
+        <rect x="54.7532" y="0" width="7.23155" height="2.06616" rx="0.332061" fill="#E11D74" />
+      </svg></div>
+    <button type="button" class="scb-collapse" aria-label="Collapse sidebar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></button>
+    <nav class="scb-nav">
+      <a class="scb-item is-on" href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>Dashboard</a>
+      <a class="scb-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg>Item</a>
+      <a class="scb-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg>Linesheet</a>
+      <a class="scb-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Orders</a>
+      <a class="scb-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="18" x="4" y="3" rx="2"/><path d="M4 7h16"/><path d="M14.2 11.1c-.5-.6-1.3-.9-2.2-.9-1.3 0-2.2.7-2.2 1.6 0 2.1 4.5 1.2 4.5 3.4 0 1-.9 1.7-2.4 1.7-1 0-1.9-.4-2.4-1"/></svg>Shopify Connect</a>
+      <div class="scb-sep"></div>
+      <a class="scb-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Customers</a>
+      <div class="scb-sep"></div>
+      <a class="scb-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg>SMS Campaigns</a>
+      <a class="scb-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/></svg>SMS Chat</a>
+      <div class="scb-sep"></div>
+    </nav>
+    <div class="scb-help" id="helpW">
+      <a class="scb-item" href="#" id="helpBtn" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Help &amp; Guides</a>
+      <div class="hmenu" id="hmenu" role="menu" hidden>
+        <button type="button" role="menuitem" data-h="video"><svg class="i"><use href="#play"/></svg>Watch the intro video</button>
+        <button type="button" role="menuitem" data-h="guides"><svg class="i"><use href="#book"/></svg>All guides &amp; FAQ</button>
+        <button type="button" role="menuitem" data-h="deck"><svg class="i"><use href="#ext"/></svg>Download the getting started deck (PDF)</button>
+        <div class="sep"></div>
+        <button type="button" role="menuitem" data-h="tour"><svg class="i"><use href="#help"/></svg>Replay the tour</button>
+        <button type="button" role="menuitem" data-h="contact"><svg class="i"><use href="#msg"/></svg>Contact your Shopcord team</button>
+      </div>
+    </div>
+    <button type="button" class="scb-acct"><span class="scb-av"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5.5" r="2.5"/><path d="M3.5 13.5c.6-2.6 2.3-3.8 4.5-3.8s3.9 1.2 4.5 3.8"/></svg></span><b>My Account</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4"/></svg></button>
+  </div>
+  </aside>
+  <main class="wrap">
+  <div id="homeV" class="view">
+    <div class="top">
+      <div><h1 id="h1"></h1><p id="hsub"></p></div>
+      <span class="sp"></span>
+      <button type="button" class="btn" id="replay" data-s="fresh new verify"><svg class="i"><use href="#play"/></svg>Take the tour</button>
+    </div>
+
+    <!-- status toasts -->
+    <div class="toast" data-s="verify">
+      <div class="l"><span class="ic"><svg class="i"><use href="#clock"/></svg></span><div><div class="t">Carriers are reviewing your number</div><div class="d">This can take several days. Add your customers in the meantime so you're ready to send.</div></div></div>
+      <button type="button" class="btn dark sm" data-snack="Customers isn't part of this mockup">Add Customers</button>
+    </div>
+    <div class="toast warn stack" data-s="locked">
+      <div class="tr">
+        <div class="l"><span class="ic"><svg class="i"><use href="#lock"/></svg></span><div><div class="t">1 order is waiting<span class="amt">$2,755</span></div><div class="d">Subscribe to see who ordered and confirm it. $20 per month.</div></div></div>
+        <div class="ra"><button type="button" class="btn ghost tog" data-for="lkRows" aria-expanded="false"><span></span><svg class="i"><use href="#chevd"/></svg></button><button type="button" class="btn dark sm" data-snack="Subscription checkout isn't part of this mockup">Subscribe</button></div>
+      </div>
+      <div class="rows" id="lkRows" hidden></div>
+    </div>
+
+    <!-- Get Started: 8 steps -->
+    <section class="card" data-s="fresh new verify">
+      <div class="card-h"><div class="card-t">Get Started</div><div class="r"><span class="prog" id="progTxt"></span><span class="meter" id="meter"></span></div></div>
+      <div class="vstrip" id="vcard">
+        <button type="button" class="vthumb" data-video aria-label="Watch the intro video"><span class="pl"><svg class="i"><use href="#play"/></svg></span></button>
+        <div class="vbody"><b>See how Shopcord works</b><span>What your buyers see, from the text they get to the order they place.</span></div>
+        <span class="vdur">2 min</span>
+        <button type="button" class="btn dark sm" data-video><svg class="i"><use href="#play"/></svg>Watch video</button>
+        <button type="button" class="xbtn" id="vX" aria-label="Hide the intro video"><svg class="i"><use href="#x"/></svg></button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- Finish setup (after first order) -->
+    <section class="card fin" data-s="setup">
+      <div class="card-h">
+        <div class="nx"><span class="ring" id="finIc"></span><div><div class="k" id="finK"></div><div class="v" id="finV"></div></div></div>
+        <span class="prog" id="finProg"></span><span class="meter" id="finMeter"></span>
+        <button type="button" class="btn ghost tog" data-for="finRows" aria-expanded="false"><span></span><svg class="i"><use href="#chevd"/></svg></button><button type="button" class="btn pink" id="finGo"></button>
+      </div>
+      <div class="rows" id="finRows" hidden></div>
+    </section>
+
+    <!-- numbers -->
+    <div class="dash" data-s="locked setup done">
+      <section class="card">
+        <div class="card-h"><div class="card-t">Today</div><div class="r"><span class="live">Real-time</span></div></div>
+        <div class="stats">
+          <div class="stat"><div class="k">Order Amount<span class="badge b-g">Live</span></div><div class="v">$0</div><div class="n">Placed today</div></div>
+          <div class="stat"><div class="k">Orders<span class="badge b-g">Live</span></div><div class="v">0</div><div class="n">Placed today</div></div>
+          <div class="stat"><div class="k">Unique Buyers<span class="badge b-g">Live</span></div><div class="v">0</div><div class="n">Ordered today</div></div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-h"><div><div class="card-t">Performance</div><div class="card-s">Through yesterday · updated every morning</div></div><div class="r"><span class="sel">Last 30 days<svg class="i"><use href="#chevd"/></svg></span></div></div>
+        <div class="stats">
+          <div class="stat"><div class="k">Total Order Amount<span class="badge b-x">Daily</span></div><div class="v">$2,755</div><div class="n">New this period</div></div>
+          <div class="stat"><div class="k">Total Orders<span class="badge b-x">Daily</span></div><div class="v">1</div><div class="n">New this period</div></div>
+          <div class="stat"><div class="k">Unique Buyers<span class="badge b-x">Daily</span></div><div class="v">1</div><div class="n">New this period</div></div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-h"><div><div class="card-t">Buyer Funnel</div><div class="card-s">All linesheets · last 30 days · through yesterday</div></div></div>
+        <div class="fnl">
+          <div class="fs"><div class="k">Viewed</div><div class="v">31</div><div class="bar"><i style="width:100%"></i></div><div class="n">Buyers who opened a linesheet</div></div>
+          <div class="fs"><div class="k">In Cart</div><div class="v">4<span class="badge b-p">13%</span></div><div class="bar"><i style="width:13%"></i></div><div class="n">of buyers who viewed</div></div>
+          <div class="fs"><div class="k">Ordered</div><div class="v">1<span class="badge b-p">25%</span></div><div class="bar"><i style="width:3.2%"></i></div><div class="n">of buyers with a cart</div></div>
+        </div>
+        <div class="fnote">Texts sent and delivered are in <button type="button" class="lnk" data-snack="SMS Campaigns isn't part of this mockup">SMS Campaigns<svg class="i" style="width:12px;height:12px"><use href="#ext"/></svg></button></div>
+      </section>
+      <section class="card">
+        <div class="card-h"><div class="card-t">Linesheet &amp; Item Performance</div></div>
+        <div class="lip">
+          <div class="lc"><div class="t">Top Viewed Linesheets</div><div class="s">Unique buyer views</div><div class="lr"><span class="rk">1</span><span>Linesheet Sample 2026 F/W</span><span class="val">31<small>buyers</small></span></div></div>
+          <div class="lc"><div class="t">Top Linesheets by Revenue</div><div class="s">Amount · orders</div><div class="lr"><span class="rk">1</span><span>Linesheet Sample 2026 F/W</span><span class="val">$2.8k<small>1 order</small></span></div></div>
+          <div class="lc"><div class="t">Most Popular Items</div><div class="s">Distinct orders</div><div class="lr"><span class="rk">1</span><span>Blue dress</span><span class="val">1</span></div><div class="lr" style="margin-top:0"><span class="rk">2</span><span>Black Jacket<small>Style #IT6683</small></span><span class="val">1</span></div><div class="lr" style="margin-top:0"><span class="rk">3</span><span>Black Dress<small>Style #IT4483</small></span><span class="val">1</span></div></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- learn (no orders only) -->
+    <section class="card" data-s="fresh new verify">
+      <div class="card-h"><div><div class="card-t">Learn Shopcord</div><div class="card-s">Short guides for your first week</div></div><div class="r"><button type="button" class="lnk" data-guide="index">All guides</button></div></div>
+      <div class="learn">
+        <button type="button" class="gd" data-guide="index"><span class="ring"><svg class="i"><use href="#book"/></svg></span><div class="tt">Getting started in 8 steps</div><div class="dd">What to do first and why, from items to your first order.</div><div class="m">Guide · 4 min</div></button>
+        <button type="button" class="gd" data-gd="2"><span class="ring"><svg class="i"><use href="#columns"/></svg></span><div class="tt">Make your first linesheet</div><div class="dd">Cover image, 10 to 30 items, a special price and an end date.</div><div class="m">Guide · 5 min</div></button>
+        <button type="button" class="gd" data-gd="9"><span class="ring"><svg class="i"><use href="#send"/></svg></span><div class="tt">SMS sending tips</div><div class="dd">How many buyers to text at once, when to send, what to say.</div><div class="m">Guide · 3 min</div></button>
+      </div>
+      <div class="help"><span>Need a hand? Your Shopcord team can walk you through any step.</span><button type="button" class="btn line sm" data-snack="Support contact isn't part of this mockup">Contact support</button></div>
+    </section>
+  </div>
+  <div id="guideV" class="view" hidden></div>
+  <div id="itemsV" class="view" hidden>
+    <div class="top">
+      <div><h1>Item</h1><p>Add the items you sell. You pick from them when you build a linesheet.</p></div>
+      <span class="sp"></span>
+      <div class="tacts">
+        <button type="button" class="btn" id="itGuide" data-gd="1" aria-pressed="false"><svg class="i"><use href="#book"/></svg>Guide</button>
+        <button type="button" class="btn" data-snack="Excel upload isn't part of this mockup"><svg class="i"><use href="#upload"/></svg>Import from Excel</button>
+        <button type="button" class="btn dark" data-snack="Add Item isn't part of this mockup"><svg class="i"><use href="#plus"/></svg>Add Item</button>
+      </div>
+    </div>
+    <section class="card itempty" data-s="fresh">
+      <span class="ring"><svg class="i i24"><use href="#package"/></svg></span>
+      <h2>No items yet</h2>
+      <p>Add items one by one, upload an Excel file, or import from Shopify. You need at least one item to build a linesheet.</p>
+      <div class="tacts">
+        <button type="button" class="btn dark" data-snack="Add Item isn't part of this mockup"><svg class="i"><use href="#plus"/></svg>Add Item</button>
+        <button type="button" class="btn" data-snack="Excel upload isn't part of this mockup"><svg class="i"><use href="#upload"/></svg>Import from Excel</button>
+        <button type="button" class="btn" data-snack="Shopify import isn't part of this mockup">Import from Shopify</button>
+      </div>
+      <div class="hint">First time? <button type="button" data-gd="1">Open the guide</button> and follow along.</div>
+    </section>
+    <section class="card" data-s="new verify locked setup done">
+      <div class="itbar"><span class="srch"><svg class="i"><use href="#search"/></svg>Search by name or style number</span><div class="itabs"><span class="on">All</span><span>Active</span><span>Inactive</span></div><span class="cnt">6 items</span></div>
+      <table class="ittb">
+        <thead><tr><th>Item</th><th>Category</th><th>Pack</th><th class="r">Price</th><th class="r">Stock</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><div class="nm"><span class="th" style="background:#e8dfd3"></span><div><b>Linen Button-Down Shirt</b><span>SC-1024</span></div></div></td><td>Tops</td><td>Pre-pack 2-2-2</td><td class="r">$18.50</td><td class="r">120</td><td><span class="badge b-g">Active</span></td></tr>
+          <tr><td><div class="nm"><span class="th" style="background:#cfd8e3"></span><div><b>High-Rise Wide Leg Denim</b><span>SC-1031</span></div></div></td><td>Bottoms</td><td>Pre-pack 1-2-2-1</td><td class="r">$24.00</td><td class="r">84</td><td><span class="badge b-g">Active</span></td></tr>
+          <tr><td><div class="nm"><span class="th" style="background:#ead1dc"></span><div><b>Ribbed Knit Midi Dress</b><span>SC-1047</span></div></div></td><td>Dresses</td><td>Open pack</td><td class="r">$21.75</td><td class="r">60</td><td><span class="badge b-g">Active</span></td></tr>
+          <tr><td><div class="nm"><span class="th" style="background:#d9d4cc"></span><div><b>Oversized Cotton Hoodie</b><span>SC-1052</span></div></div></td><td>Tops</td><td>Pre-pack 2-2-2</td><td class="r">$19.00</td><td class="r">96</td><td><span class="badge b-g">Active</span></td></tr>
+          <tr><td><div class="nm"><span class="th" style="background:#e6d6c3"></span><div><b>Satin Slip Skirt</b><span>SC-1058</span></div></div></td><td>Bottoms</td><td>Open pack</td><td class="r">$16.50</td><td class="r">0</td><td><span class="badge b-x">Inactive</span></td></tr>
+          <tr><td><div class="nm"><span class="th" style="background:#d6e2d5"></span><div><b>Crochet Tote Bag</b><span>SC-1063</span></div></div></td><td>Accessories</td><td>Open pack</td><td class="r">$12.00</td><td class="r">45</td><td><span class="badge b-g">Active</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+  </main>
+</div>
+
+<!-- step drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drw" id="drw" aria-hidden="true" role="dialog" aria-labelledby="dTitle">
+  <div class="drw-h"><span class="ring" id="dIc"></span><div><div class="no" id="dNo"></div><h2 id="dTitle"></h2><div id="dBadge" style="margin-top:6px"></div></div><button type="button" class="xbtn" id="dX" aria-label="Close"><svg class="i"><use href="#x"/></svg></button></div>
+  <div class="drw-b" id="dBody"></div>
+  <div class="drw-f" id="dFoot"></div>
+</aside>
+
+<!-- subscribed (change 3) -->
+<div class="modal" id="vidM" hidden>
+  <div class="vbox" role="dialog" aria-modal="true" aria-labelledby="vT">
+    <div class="vhd"><div><h3 id="vT">See how Shopcord works</h3><span>2 min · What your buyers see, from the text they get to the order they place</span></div><button type="button" class="xbtn" id="vClose" aria-label="Close video"><svg class="i"><use href="#x"/></svg></button></div>
+    <div class="player" id="player">
+      <div class="scene" data-ch="0">
+        <div class="phone">
+          <div class="pnotch"></div>
+          <div class="pscr p0"><div class="pmeta">Text message · now</div><div class="bub"><b>Mova</b>Our Fall 2026 linesheet is live. Tap to see the new arrivals.<u>shopcord.co/mova/fall</u></div></div>
+          <div class="pscr p1"><div class="lsh"><b>Fall 2026</b><span>Mova · 24 items</span></div><div class="lgrid"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lbtn">Add to order</div></div>
+          <div class="pscr p2"><div class="ock"><svg class="i"><use href="#check"/></svg></div><b class="ot">Order placed</b><span class="oa">$2,755 · 18 items</span><div class="lbtn">View order</div></div>
+        </div>
+        <div class="vcap"><span class="vck" id="vChK">1 of 3</span><b id="vChT">Your buyer gets a text</b><span id="vChD">A text with your linesheet link goes straight to their phone.</span></div>
+      </div>
+      <div class="vend" id="vEnd" hidden>
+        <b>That's how buyers order on Shopcord</b>
+        <span id="vEndD">Next, add your items so you can build your first linesheet.</span>
+        <div class="vea"><button type="button" class="btn line-w" id="vReplay"><svg class="i"><use href="#replay"/></svg>Watch again</button><button type="button" class="btn pink" id="vNext">Go to Items</button></div>
+      </div>
+      <button type="button" class="vbig" id="vBig" aria-label="Play"><svg class="i"><use href="#play"/></svg></button>
+      <div class="vctl">
+        <button type="button" class="vic" id="vPlay" aria-label="Pause"><svg class="i"><use href="#pause"/></svg></button>
+        <span class="vtime" id="vTime">0:00 / 2:00</span>
+        <div class="vbar" id="vBar"><span class="seg" style="--w:33.33%"></span><span class="seg" style="--w:33.33%"></span><span class="seg" style="--w:33.34%"></span><em id="vFill"></em><i id="vKnob"></i></div>
+        <button type="button" class="vic" aria-label="Volume"><svg class="i"><use href="#vol"/></svg></button>
+        <button type="button" class="vic on" aria-label="Captions" aria-pressed="true"><svg class="i"><use href="#cc"/></svg></button>
+        <span class="vspd">1x</span>
+        <button type="button" class="vic" aria-label="Full screen"><svg class="i"><use href="#full"/></svg></button>
+      </div>
+    </div>
+    <div class="vchs" id="vChs">
+      <button type="button" class="vch" data-ch="0"><span>0:00</span><b>Your buyer gets a text</b></button>
+      <button type="button" class="vch" data-ch="1"><span>0:40</span><b>They open your linesheet</b></button>
+      <button type="button" class="vch" data-ch="2"><span>1:20</span><b>They order, you confirm</b></button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="subM" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="sT">
+    <span class="ring"><svg class="i"><use href="#check"/></svg></span>
+    <div><h3 id="sT">You're subscribed</h3><p>SMS and full order details are unlocked. Your 3,000 free texts arrive when your number is approved.</p></div>
+    <div class="nx"><span class="r2"><svg class="i"><use href="#shield"/></svg></span><div><b>Next: Verify your business for SMS</b><span>Carrier approval takes several days, so start now.</span></div></div>
+    <div class="acts"><button type="button" class="btn line" id="sLater">Later</button><button type="button" class="btn pink" id="sGo">Start verification</button></div>
+  </div>
+</div>
+
+<!-- first-visit intro -->
+<div class="intro" id="intro" hidden>
+  <div class="ibox" role="dialog" aria-modal="true" aria-labelledby="iT">
+    <div class="istage" aria-hidden="true">
+      <div class="iflow">
+        <div class="inode" style="--k:0"><span class="c"><svg class="i"><use href="#package"/></svg></span><span>Add items</span></div>
+        <div class="ilink"><i></i></div>
+        <div class="inode" style="--k:1"><span class="c"><svg class="i"><use href="#columns"/></svg></span><span>Make a linesheet</span></div>
+        <div class="ilink"><i></i></div>
+        <div class="inode" style="--k:2"><span class="c"><svg class="i"><use href="#send"/></svg></span><span>Text your buyers</span></div>
+        <div class="ilink"><i></i></div>
+        <div class="inode" style="--k:3"><span class="c"><svg class="i"><use href="#cart"/></svg></span><span>Get orders</span><div class="ibub" id="iBub"><span class="d"></span><b>New order</b>$2,755</div></div>
+      </div>
+    </div>
+    <div class="ibody"><div class="ik">Welcome to Shopcord</div><h3 id="iT">Let's get your first order in</h3><p>Add items, build a linesheet and text it to your buyers. They order straight from the link. Take a quick tour to see where everything is.</p></div>
+    <div class="iacts"><button type="button" class="btn" id="iSkip">Maybe later</button><button type="button" class="btn pink" id="iGo">Start tour</button></div>
+  </div>
+</div>
+<div class="cm-catch" id="cmCatch" hidden></div>
+<div class="coach" id="coach" role="dialog" aria-labelledby="cmT" hidden>
+  <div class="cm-k" id="cmK"></div>
+  <b id="cmT"></b>
+  <p id="cmP"></p>
+  <div class="cm-a"><button type="button" class="lnk" id="cmSkip">Skip tour</button><span class="sp"></span><button type="button" class="btn sm" id="cmBack">Back</button><button type="button" class="btn pink sm" id="cmNext">Next</button></div>
+</div>
+
+<aside class="gdrw" id="gdrw" aria-hidden="true" aria-label="Guide">
+  <div class="gdh"><span class="ring" id="gdIc"></span><div><div class="k" id="gdK"></div><h2 id="gdT"></h2></div><button type="button" class="xbtn" id="gdX" aria-label="Close guide"><svg class="i"><use href="#x"/></svg></button></div>
+  <div class="gdb" id="gdB"></div>
+  <div class="gdf" id="gdF"></div>
+</aside>
+<div class="snack" id="snack" role="status" aria-live="polite"></div>
+
+<div class="demo">
+  <div class="seg" role="group" aria-label="Demo state"><span class="lb">Demo</span>
+    <button type="button" data-k="fresh" aria-pressed="true">Just signed up</button>
+    <button type="button" data-k="new" aria-pressed="false">No orders</button>
+    <button type="button" data-k="verify" aria-pressed="false">Number in review</button>
+    <button type="button" data-k="locked" aria-pressed="false">Order, not subscribed</button>
+    <button type="button" data-k="setup" aria-pressed="false">Order, setup left</button>
+    <button type="button" data-k="done" aria-pressed="false">All set</button>
+  </div>
+</div>
+
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const ic=(n,c)=>'<svg class="i'+(c?' '+c:'')+'"><use href="#'+n+'"/></svg>';
+
+const STEPS=[
+  {n:1,ic:'package',t:'Add your items',line:'Create items to use in your linesheets',mg:'Go to Items',d:'One by one, from Excel, or from Shopify.',btn:'Go to Items',why:'Items are the building blocks of every linesheet. Each needs a name or style number, a wholesale price and a ship date.',how:['Add one item at a time, or upload Excel.','Connected to Shopify? Import by tag or name.','Set the pack type: open pack or pre-pack.']},
+  {n:2,ic:'columns',t:'Create a linesheet',line:'Create a linesheet to share. Buyers can order from the link right away',mg:'Go to Linesheets',d:'Buyers can order from the link as soon as it\'s active.',btn:'Go to Linesheets',why:'A linesheet is what buyers open and order from. Once it\'s active, anyone with the link can order. Those orders open for you when you subscribe.',how:['Add a cover image and 10 to 30 items.','Set a special price and an end date.','Choose Public or Private access.','Preview, then Activate.']},
+  {n:3,ic:'gem',t:'Subscribe',line:'Subscribe to unlock SMS and orders from your link',mg:'Manage Plan',d:'$20 per month. Unlocks SMS and orders from your link.',btn:'Subscribe',why:'A subscription unlocks SMS sending and full order details, including orders buyers already placed from your link. Your first 3,000 texts are free once your number is approved.',how:['Add a card.','Review the plan and agree to the terms.','Start SMS verification right after.']},
+  {n:4,ic:'shield',t:'Verify your business for SMS',line:'Verify your business to send SMS. Approval takes several days',mg:'View Status',d:'Starts after you subscribe. Approval takes several days.',btn:'Start verification',why:'Buyers only receive texts from a verified business number. Until it\'s approved, SMS campaigns and chat stay locked.',how:['Business info','Use case and a sample message','Policies','Phone number and review']},
+  {n:5,ic:'users',t:'Add customers',line:'Add customers you want to share with',mg:'Go to Customers',d:'Upload a list or add phone numbers one at a time.',btn:'Go to Customers',why:'Customers are who you share linesheets with and who receives your texts. A phone number is all you need.',how:['Upload a list or add one by one.','Tag customers to group them.','Opt-in status updates automatically.']},
+  {n:6,ic:'card',t:'Set up payments',line:'Set up payments to ship orders and get paid',mg:'Manage Payments',d:'Required before you can ship orders and get paid.',btn:'Set Up Payments',why:'Orders are paid into your connected payout account. Without it, buyers can still order, but you can\'t ship or get paid.',how:['Add your bank account details.','Complete the identity check.','The status shows here when approved.']},
+  {n:7,ic:'msg',t:'Send your linesheet via SMS',line:'Send your linesheet via SMS',mg:'Go to Campaigns',d:'Unlocks after you subscribe and your number is approved.',btn:'Create Campaign',why:'A text with your linesheet link is how buyers find it. Most orders come within a few days of the send.',how:['Pick the linesheet and recipients.','Check the recipient count and cost preview.','Send now or schedule.']},
+  {n:8,ic:'cart',t:'Get your first order',line:'Get your first order from a linesheet',mg:'Go to Orders',d:'Buyers order from your linesheet. You confirm and ship.',btn:'Go to Orders',why:'Orders from your linesheet land in Orders, ready for you to confirm and ship.',how:['Open the order to see the buyer and items.','Confirm the order.','Ship it and add tracking.']}
+];
+const S={
+  fresh:{h1:'Welcome, Mova',sub:'Start with your items. Eight steps to your first order.',st:{1:'now',2:'todo',3:'todo',4:'lock',5:'todo',6:'todo',7:'lock',8:'wait'}},
+  new:{h1:'Welcome, Mova',sub:'The free steps are done. Subscribe to start texting your linesheet.',st:{1:'done',2:'done',3:'now',4:'lock',5:'done',6:'done',7:'lock',8:'wait'}},
+  verify:{h1:'Welcome, Mova',sub:'Your number is in review. Keep going with the other steps.',st:{1:'done',2:'done',3:'done',4:'rev',5:'now',6:'todo',7:'lock',8:'wait'},d:{7:'Unlocks when your number is approved.'}},
+  locked:{h1:'Welcome back, Mova',sub:"Here's how your linesheets are performing.",st:{1:'done',2:'done',3:'now',4:'lock',5:'done',6:'todo',7:'lock',8:'done'},order:[3,4,6,7]},
+  setup:{h1:'Welcome back, Mova',sub:"Here's how your linesheets are performing.",st:{1:'done',2:'done',3:'done',4:'now',5:'done',6:'todo',7:'lock',8:'done'},order:[4,6,7],d:{4:'Carrier approval takes several days.',7:'Unlocks when your number is approved.'}},
+  done:{h1:'Welcome back, Mova',sub:"Here's how your linesheets are performing.",st:{}}
+};
+let cur='new';
+const desc=(s,c)=>(c.d&&c.d[s.n])||s.d;
+const ORDER=[1,2,5,6,3,4,7,8];
+function meter(st){ return ORDER.map(n=>STEPS[n-1]).map(s=>'<i class="'+(st[s.n]==='done'?'d':st[s.n]==='rev'?'w':'')+'"></i>').join(''); }
+function tile(s,c){
+  let st=c.st[s.n]; if(st==='wait') st='todo'; const cls={done:'done',lock:'lock',now:'now',rev:'rev'}[st]||'';
+  let chk='',ok='',act='';
+  if(st==='done'){ chk='<span class="chk">'+ic('check')+'</span>'; ok='<span class="ok">Completed</span>'; act='<button type="button" class="btn dark" data-go="'+s.n+'">'+esc(s.mg)+'</button>'; }
+  else if(st==='lock'){ chk='<span class="chk lk">'+ic('lock')+'</span>'; ok='<span class="ok x">Locked</span>'; act='<button type="button" class="btn" disabled>'+esc(s.btn)+'</button>'; }
+  else if(st==='now'){ ok='<span class="ok p">Up next</span>'; act='<button type="button" class="btn pink" data-go="'+s.n+'">'+esc(s.btn)+'</button>'; }
+  else if(st==='rev'){ ok='<span class="ok b">In review</span>'; act='<div class="vt"><span class="p">Submitted</span><em></em><span class="c">In review</span><em></em><span>Approved</span></div>'; }
+  else { ok='<span class="ok x">Not started</span>'; act='<button type="button" class="btn out" data-go="'+s.n+'">'+esc(s.btn)+'</button>'; }
+  return '<article class="tile '+cls+'" tabindex="0" role="button" data-step="'+s.n+'" aria-label="Step '+s.n+': '+esc(s.t)+'"><div class="top"><span class="ring">'+ic(s.ic,'i24')+chk+'</span>'+ok+'<div class="tt">'+esc(s.t)+'</div><p class="dd">'+esc(desc(s,c))+'</p></div><div class="act">'+act+'</div></article>';
+}
+function render(){
+  const c=S[cur];
+  $('h1').textContent=c.h1; $('hsub').textContent=c.sub;
+  const done=STEPS.filter(s=>c.st[s.n]==='done').length;
+  if(cur==='fresh'||cur==='new'||cur==='verify'){
+    $('progTxt').innerHTML='<b>'+done+'</b> of 8 complete'; $('meter').innerHTML=meter(c.st);
+    const g=$('grid'); const tl=(n,i)=>tile(STEPS[n-1],c).replace('<article ','<article style="--k:'+i+'" ');
+    g.innerHTML=[1,2,5,6].map(tl).join('')+'<div class="gdiv" role="separator">'+ic('lock')+'<span><b>Needs a subscription</b> · $20 per month</span></div>'+[3,4,7,8].map((n,i)=>tl(n,i+4)).join(''); g.classList.remove('enter'); void g.offsetWidth; g.classList.add('enter');
+  }
+  if(c.order){
+    const nx=STEPS[c.order[0]-1], left=c.order.length;
+    const rows=c.order.map((n,i)=>{ const s=STEPS[n-1], st=c.st[n];
+      const b=st==='lock'?'<span class="btn off sm">'+ic('lock')+esc(s.btn)+'</span>':'<button type="button" class="btn sm" data-go="'+n+'">'+esc(s.btn)+'</button>';
+      return '<div class="frow'+(i===0?' now':'')+'"><span class="ring">'+ic(s.ic)+'</span><div><div class="tt">'+esc(s.t)+(i===0?' <span class="badge b-p" style="margin-left:6px">Next</span>':'')+'</div><div class="dd">'+esc(desc(s,c))+'</div></div>'+b+'</div>'; }).join('');
+    document.querySelectorAll('.tog').forEach(b=>{ b.dataset.n=left; b.firstElementChild.textContent='Show '+left+' steps left'; });
+    if(cur==='setup'){
+      $('finIc').innerHTML=ic(nx.ic);
+      $('finK').textContent=left+' steps left to finish setup';
+      $('finV').innerHTML='Next: '+esc(nx.t)+'<small>'+esc(desc(nx,c))+'</small>';
+      $('finGo').textContent=nx.btn; $('finGo').dataset.go=nx.n;
+      $('finProg').innerHTML='<b>'+done+'</b> of 8 complete'; $('finMeter').innerHTML=meter(c.st);
+      $('finRows').innerHTML=rows;
+    } else $('lkRows').innerHTML=rows;
+  }
+  document.querySelectorAll('[data-s]').forEach(el=>{ el.hidden=el.dataset.s.split(' ').indexOf(cur)<0; });
+}
+
+/* drawer */
+const drw=$('drw'), scrim=$('scrim');
+function openStep(n){ closeGd();
+  const s=STEPS[n-1], c=S[cur]; let st=(c.st[n])||'done'; if(st==='wait') st='todo';
+  $('dIc').innerHTML=ic(s.ic,'i24'); $('dNo').textContent='Step '+(ORDER.indexOf(n)+1)+' of 8'; $('dTitle').textContent=s.t;
+  $('dBadge').innerHTML={done:'<span class="badge b-g">'+ic('check')+'Completed</span>',lock:'<span class="badge b-x">'+ic('lock')+'Locked</span>',now:'<span class="badge b-p">Up next</span>',rev:'<span class="badge b-b">'+ic('clock')+'In review</span>',wait:'<span class="badge b-x">No orders yet</span>'}[st]||'<span class="badge b-x">Not started</span>';
+  let body='<div><div class="lb">Why</div><p>'+esc(s.why)+'</p></div><div><div class="lb">How</div><ol>'+s.how.map(h=>'<li>'+esc(h)+'</li>').join('')+'</ol></div>';
+  if(st==='lock') body+='<div class="note">'+esc(desc(s,c))+'</div>';
+  if(st==='rev') body+='<div class="note">Carriers are reviewing your number. If they ask for changes, this step shows <b>Needs changes</b> with the reason and a Fix and resubmit button, and we email and text you.</div>';
+  $('dBody').innerHTML=body;
+  const prim=st==='lock'||st==='done'||st==='rev'||st==='wait'?'<button type="button" class="btn" disabled>'+esc(st==='done'?'Completed':st==='rev'?'In review':s.btn)+'</button>':'<button type="button" class="btn '+(st==='now'?'pink':'dark')+'" data-go="'+n+'">'+esc(s.btn)+'</button>';
+  $('dFoot').innerHTML='<button type="button" class="btn line" data-gd="'+n+'">'+ic('book')+'View guide</button>'+prim;
+  drw.classList.add('on'); scrim.classList.add('on'); drw.setAttribute('aria-hidden','false'); $('dX').focus();
+}
+function closeStep(){ drw.classList.remove('on'); scrim.classList.remove('on'); drw.setAttribute('aria-hidden','true'); }
+$('dX').addEventListener('click',closeStep); scrim.addEventListener('click',closeStep);
+
+/* actions */
+const snack=$('snack'); let sT;
+function say(m){ snack.textContent=m; snack.classList.add('on'); clearTimeout(sT); sT=setTimeout(()=>snack.classList.remove('on'),2400); }
+document.addEventListener('click',e=>{
+  if(!coach.hidden&&!e.target.closest('.coach')) closeCoach();
+  const sn=e.target.closest('[data-snack]'); if(sn){ say(sn.dataset.snack); return; }
+  const go=e.target.closest('[data-go]');
+  if(go){ e.stopPropagation(); const n=+go.dataset.go;
+    if(n===3&&(cur==='new')){ closeStep(); openSub(); return; }
+    if(n===1){ closeStep(); openItems((S[cur].st[1]||'done')!=='done'); return; }
+    say(go.textContent.trim()+" isn't part of this mockup"); return; }
+  const t=e.target.closest('.tile'); if(t) openStep(+t.dataset.step);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ if(!vidM.hidden){ closeVideo(); return; } if(hmenu&&!hmenu.hidden){ closeHelp(); return; } if(!intro.hidden){ closeIntro(); return; } if(!coach.hidden){ closeCoach(); return; } if(!$('subM').hidden) closeSub(); else if(drw.classList.contains('on')) closeStep(); else if($('gdrw').classList.contains('on')) closeGd(); return; }
+  const t=e.target.closest&&e.target.closest('.tile'); if(t&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); openStep(+t.dataset.step); }
+});
+function resetTogs(){ document.querySelectorAll('.tog').forEach(b=>{ $(b.dataset.for).hidden=true; b.setAttribute('aria-expanded','false'); b.firstElementChild.textContent='Show '+(b.dataset.n||'')+' steps left'; b.lastElementChild.style.transform=''; }); }
+document.querySelectorAll('.tog').forEach(b=>b.addEventListener('click',()=>{ const r=$(b.dataset.for), open=r.hidden; r.hidden=!open; b.setAttribute('aria-expanded',open); b.firstElementChild.textContent=open?'Hide steps':'Show '+b.dataset.n+' steps left'; b.lastElementChild.style.transform=open?'rotate(180deg)':''; }));
+
+/* subscribe → verify (change 3) */
+function openSub(){ $('subM').hidden=false; $('sGo').focus(); }
+function closeSub(){ $('subM').hidden=true; }
+$('sLater').addEventListener('click',()=>{ closeSub(); say('Demo: subscribed. You can verify your business for SMS now.'); });
+$('sGo').addEventListener('click',()=>{ closeSub(); setState('verify'); say('Demo: verification submitted. Your number is in review.'); });
+$('subM').addEventListener('click',e=>{ if(e.target.id==='subM') closeSub(); });
+
+/* sidebar nav (mockup only) */
+document.querySelectorAll('.scb-item:not(#helpBtn)').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); const tx=a.textContent.trim();
+  if(tx==='Item'){ openItems(false); return; } if(tx==='Dashboard'){ closeStep(); showView('homeV'); return; }
+  say(tx+" isn't part of this mockup"); }));
+document.querySelector('.scb-acct')?.addEventListener('click',()=>say("My Account isn't part of this mockup"));
+document.querySelector('.scb-collapse')?.addEventListener('click',()=>say("Collapsed sidebar isn't part of this mockup"));
+
+/* first-visit intro + coach mark */
+const intro=$('intro'), coach=$('coach'), cmCatch=$('cmCatch'), iBub=$('iBub');
+const iNodes=[...intro.querySelectorAll('.inode')], iLinks=[...intro.querySelectorAll('.ilink')];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let iT=null, iD=null, iStep=-1;
+function paint(s){ iNodes.forEach((x,i)=>x.classList.toggle('on',s>=0&&s<6&&i<=s)); iLinks.forEach((x,i)=>x.classList.toggle('on',s>=0&&s<6&&i<s)); iBub.classList.toggle('on',s===4||s===5); }
+function tick(){ iStep=(iStep+1)%7; paint(iStep); }
+function openIntro(){ closeCoach(); closeStep(); intro.hidden=false; clearInterval(iT); clearTimeout(iD);
+  if(still){ paint(4); } else { iStep=-1; paint(-1); iD=setTimeout(()=>{ tick(); iT=setInterval(tick,900); },700); }
+  $('iGo').focus(); }
+function closeIntro(){ intro.hidden=true; clearInterval(iT); clearTimeout(iD); }
+const navItem=txt=>[...document.querySelectorAll('.scb-nav .scb-item')].find(a=>a.textContent.trim()===txt);
+const TOUR=[
+  {q:()=>$('vcard'),t:'See how Shopcord works',p:'A 2-minute video of what your buyers see, from the text they get to the order they place.'},
+  {q:()=>navItem('Item'),t:'Add your items',p:'Everything starts here. Add items one by one, from Excel, or from Shopify.'},
+  {q:()=>navItem('Linesheet'),t:'Build a linesheet',p:'Pick items, set prices and choose who can see it. Buyers order straight from the link.'},
+  {q:()=>navItem('SMS Campaigns'),t:'Text it to your buyers',p:"Send your linesheet by SMS once you're subscribed and your number is approved."},
+  {q:()=>$('helpBtn'),t:'Help is always here',p:'Replay this tour, watch the video or open step-by-step guides from Help & Guides anytime.'}
+];
+let spotT=null, tI=-1;
+function clearSpot(){ if(spotT){ spotT.classList.remove('spot'); const sb=spotT.closest('.sb-new'); if(sb) sb.classList.remove('lift'); } spotT=null; }
+function placeCoach(){ if(!spotT||coach.hidden) return; const r=spotT.getBoundingClientRect(), w=300, h=coach.offsetHeight, g=14; let L, T, cls='';
+  if(r.width>600) cls='below'; else if(r.right+g+w<innerWidth-16) L=r.right+g; else if(r.left-g-w>16){ L=r.left-g-w; cls='left'; } else cls='below';
+  if(cls==='below'){ L=Math.max(16,Math.min(r.left,innerWidth-w-16)); T=r.bottom+g; coach.style.setProperty('--ax',Math.max(16,Math.min(r.left+24-L,w-28))+'px'); }
+  else { T=Math.max(16,Math.min(r.top+Math.min(r.height/2,60)-30,innerHeight-h-16)); coach.style.setProperty('--ay',Math.max(12,Math.min(r.top+Math.min(r.height/2,60)-T-6,h-24))+'px'); }
+  coach.className='coach'+(cls?' '+cls:''); coach.style.left=L+'px'; coach.style.top=T+'px'; }
+function showTour(i,dir){ clearSpot(); closeHelp(); const s=TOUR[i], el=s&&s.q(); if(!el){ closeCoach(); return; }
+  if(!el.getClientRects().length){ const j=i+(dir||1); if(j>=0&&j<TOUR.length) showTour(j,dir||1); else closeCoach(); return; } tI=i; spotT=el; scrollTo(0,0);
+  el.classList.add('spot'); const sb=el.closest('.sb-new'); if(sb) sb.classList.add('lift');
+  document.body.style.overflow='hidden'; cmCatch.hidden=false; coach.hidden=false;
+  $('cmK').textContent=(i+1)+' of '+TOUR.length; $('cmT').textContent=s.t; $('cmP').textContent=s.p;
+  $('cmBack').hidden=!TOUR.slice(0,i).some(x=>{ const e=x.q(); return e&&e.getClientRects().length; }); $('cmNext').textContent=i===TOUR.length-1?'Done':'Next';
+  coach.style.animation='none'; void coach.offsetWidth; coach.style.animation='';
+  placeCoach(); $('cmNext').focus(); }
+function closeCoach(){ clearSpot(); tI=-1; document.body.style.overflow=''; cmCatch.hidden=true; coach.hidden=true; }
+$('iSkip').addEventListener('click',()=>{ closeIntro(); say('You can take the tour anytime from Help & Guides.'); });
+$('iGo').addEventListener('click',()=>{ closeIntro(); setTimeout(()=>showTour(0),150); });
+$('cmNext').addEventListener('click',e=>{ e.stopPropagation(); if(tI<TOUR.length-1) showTour(tI+1); else closeCoach(); });
+$('cmBack').addEventListener('click',e=>{ e.stopPropagation(); if(tI>0) showTour(tI-1,-1); });
+$('cmSkip').addEventListener('click',e=>{ e.stopPropagation(); closeCoach(); });
+$('replay').addEventListener('click',openIntro);
+intro.addEventListener('click',e=>{ if(e.target===intro) closeIntro(); });
+addEventListener('resize',placeCoach);
+
+/* guide pages (HO-09): 8 step guides + SMS sending tips */
+const GX={
+  1:{slug:'add-items',min:3,pre:'Nothing. You can start right away.'},
+  2:{slug:'create-linesheet',min:4,pre:'At least one item.'},
+  3:{slug:'subscribe',min:2,pre:'A card for the $20 monthly plan.'},
+  4:{slug:'verify-sms',min:4,pre:'An active subscription. SMS is for subscribers only.'},
+  5:{slug:'add-customers',min:3,pre:'Nothing. You can do this anytime.'},
+  6:{slug:'set-up-payments',min:3,pre:'Your business bank account details.'},
+  7:{slug:'send-linesheet-sms',min:3,pre:'An active subscription and an approved number.'},
+  8:{slug:'first-order',min:2,pre:'An active linesheet that buyers can open.'},
+  9:{slug:'sms-tips',min:3,pre:'',ic:'send',t:'SMS sending tips',d:'How many buyers to text at once, when to send and what to say.',btn:'Go to Campaigns',
+     why:'A good text is short, says what is new and makes the link easy to tap. These tips help more buyers open your linesheet.',
+     how:['Start with buyers who already know you, then widen the list.','Lead with what is new: the season, a few hero items, a special price.','Add an end date so buyers know when to order.','Send when buyers are at work, and avoid late evenings.']}
+};
+const FAQ=[
+  ['Can buyers order before I subscribe?','Yes. Anyone with an active linesheet link can order. You see the order in Orders, but who ordered and the order details stay locked until you subscribe.'],
+  ['Do I need a subscription to send texts?','Yes. SMS is for subscribers only. After you subscribe, verify your business for SMS. Texts unlock once carriers approve your number.'],
+  ['How long does SMS verification take?','Usually several days. You can add customers and finish other steps while carriers review your number.'],
+  ['When do I get my 3,000 free texts?','When your number is approved, not when you subscribe.'],
+  ['Why do I need to set up payments?','Buyers can order without it, but you need it to ship orders and get paid.']
+];
+const gData=n=>n==9?GX[9]:Object.assign({},STEPS[n-1],GX[n]);
+const gList=[...ORDER,9];
+const gNo=n=>ORDER.indexOf(+n)+1;
+function gStatus(n){ if(n==9) return ''; const c=S[cur]; let st=c.st[n]||'done'; if(st==='wait') st='todo';
+  return {done:'<span class="badge b-g">Completed</span>',now:'<span class="badge b-p">Up next</span>',rev:'<span class="badge b-b">In review</span>',lock:'<span class="badge b-x">Locked</span>',todo:'<span class="badge b-x">Not started</span>'}[st]; }
+const crumb=(...xs)=>'<nav class="gcrumb" aria-label="Breadcrumb">'+xs.join(ic('chev'))+'</nav>';
+const draftNote='<div class="draft">'+ic('pen')+'Draft copy. Final guide text is still being written.</div>';
+function gIndex(){
+  const cards=gList.map(n=>{ const g=gData(n); return '<button type="button" class="gcard" data-guide="'+n+'"><div class="r1"><span class="ring">'+ic(g.ic)+'</span><span class="no">'+(n==9?'Tips':'Step '+gNo(n))+'</span>'+gStatus(n)+'</div><b>'+esc(g.t)+'</b><div class="dd">'+esc(g.d)+'</div><div class="m">'+g.min+' min read</div></button>'; }).join('');
+  return crumb('<b>Help &amp; Guides</b>')+
+  '<div class="ghead"><div><h1>Guides &amp; FAQ</h1><p>Step-by-step help for setting up Shopcord and getting your first order.</p></div><span class="sp"></span>'+draftNote+'</div>'+
+  '<div class="gres"><section class="card"><span class="ring">'+ic('play')+'</span><div><b>See how Shopcord works</b><span>2 min video · What your buyers see</span></div><button type="button" class="btn dark sm" data-video>'+ic('play')+'Watch video</button></section>'+
+  '<section class="card"><span class="ring">'+ic('book')+'</span><div><b>Getting started deck</b><span>PDF · 12 pages · Share it with your team</span></div><button type="button" class="btn line sm" data-snack="The PDF download isn\'t part of this mockup">Download PDF</button></section></div>'+
+  '<div><div class="gsec-t">Setup guides</div><div class="gsec-s">One page for each step, plus tips for your first texts.</div></div>'+
+  '<div class="glist">'+cards+'</div>'+
+  '<div><div class="gsec-t">FAQ</div></div>'+
+  '<section class="card faq">'+FAQ.map(([q,a],i)=>'<details'+(i===0?' open':'')+'><summary>'+esc(q)+ic('chevd')+'</summary><p>'+esc(a)+'</p></details>').join('')+'</section>'+
+  '<section class="card help-row"><div class="help" style="margin:0;border:0"><span>Still stuck? Your Shopcord team can walk you through any step.</span><button type="button" class="btn line sm" data-snack="Support contact isn\'t part of this mockup">Contact your Shopcord team</button></div></section>';
+}
+const shot=(g,k)=>'<div class="gshot" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="ui"><div class="nav"><i></i><i class="on"></i><i></i><i></i><i></i></div><div class="pane"><i></i><i></i><i></i><span class="hl"></span></div></div><div class="cap">Screenshot placeholder · '+esc(g.t)+', step '+(k+1)+'</div></div>';
+function gPage(n){
+  const g=gData(n), i=gList.indexOf(n), pv=gList[i-1], nx=gList[i+1];
+  const steps=g.how.map((h,k)=>'<li><span class="gn">'+(k+1)+'</span><b>'+esc(h)+'</b>'+shot(g,k)+'</li>').join('');
+  const toc=gList.map(k=>{ const x=gData(k), st=k<9&&(S[cur].st[k]||'done')==='done'; return '<button type="button" data-guide="'+k+'" class="'+(k==n?'on':'')+'"><span class="n">'+(k==9?'+':gNo(k))+'</span>'+esc(x.t)+(st?'<span class="d">'+ic('check')+'</span>':'')+'</button>'; }).join('');
+  const menu=n==9?'SMS Campaigns':g.btn.replace(/^Go to /,'');
+  return crumb('<button type="button" data-guide="index">Help &amp; Guides</button>','<b>'+esc(g.t)+'</b>')+
+  '<div class="gpage"><article class="gart">'+
+   '<section class="card gtop"><div class="r1"><span class="chip">'+(n==9?'Tips':'Step '+gNo(n)+' of 8')+'</span>'+gStatus(n)+'<span class="m">'+g.min+' min read · /help/guides/'+g.slug+'</span></div><h1>'+esc(g.t)+'</h1><p class="lead">'+esc(g.d)+'</p>'+
+   '<div class="acts"><button type="button" class="btn dark" '+(n==9?'data-snack="SMS Campaigns isn\'t part of this mockup"':'data-go="'+n+'"')+'>'+esc(g.btn)+'</button><button type="button" class="btn line" data-snack="Link copied: /help/guides/'+g.slug+'">'+ic('ext')+'Copy link</button></div></section>'+
+   draftNote+
+   '<section class="card gblk"><h2>'+(n==9?'Why it matters':'What this step does')+'</h2><p>'+esc(g.why)+'</p>'+(g.pre?'<div class="gpre">'+ic('check')+'<span><b>Before you start:</b> '+esc(g.pre)+'</span></div>':'')+'</section>'+
+   '<section class="card gblk"><h2>'+(n==9?'Tips':'Step by step')+'</h2><ol class="gsteps">'+steps+'</ol></section>'+
+   (n==7?'<button type="button" class="gtips" data-guide="9"><span class="ring">'+ic('send')+'</span><div><b>Before you send: SMS sending tips</b><span>How many buyers to text at once, when to send and what to say.</span></div>'+ic('chev')+'</button>':'')+
+   '<div class="gnext"><div><b>Ready?</b><span>'+(n==9?'Write your next text in SMS Campaigns.':'Open '+esc(menu)+' and finish this step.')+'</span></div><button type="button" class="btn pink" '+(n==9?'data-snack="SMS Campaigns isn\'t part of this mockup"':'data-go="'+n+'"')+'>'+esc(g.btn)+'</button></div>'+
+   '<div class="gpn">'+(pv?'<button type="button" data-guide="'+pv+'"><span>'+ic('chev').replace('<svg class="i"','<svg class="i" style="transform:rotate(180deg)"')+' Previous</span><b>'+esc(gData(pv).t)+'</b></button>':'<span></span>')+(nx?'<button type="button" class="nx" data-guide="'+nx+'"><span>Next '+ic('chev')+'</span><b>'+esc(gData(nx).t)+'</b></button>':'<span></span>')+'</div>'+
+  '</article><aside class="gside"><section class="card gtoc"><div class="t">Setup guides</div>'+toc+'</section><section class="card ghelp"><b>Need a hand?</b>Your Shopcord team can walk you through any step.<button type="button" class="btn line sm" data-snack="Support contact isn\'t part of this mockup">Contact your Shopcord team</button></section></aside></div>';
+}
+function openGuide(n){ closeStep(); closeHelp(); closeGd(); const v=$('guideV'); v.innerHTML=n==='index'?gIndex():gPage(+n); v.dataset.g=n; showView('guideV'); }
+function closeGuide(){ const v=$('guideV'); if(!v||v.hidden) return; showView('homeV'); }
+
+/* views + sidebar highlight */
+function setNav(name){ document.querySelectorAll('.scb-item').forEach(a=>{ const on=name==='help'?a.id==='helpBtn':(a.id!=='helpBtn'&&a.textContent.trim()===name); a.classList.toggle('is-on',on); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }); }
+function showView(v){ ['homeV','guideV','itemsV'].forEach(id=>{ $(id).hidden=id!==v; }); setNav(v==='itemsV'?'Item':v==='guideV'?'help':'Dashboard'); if(gdN) openGd(gdN); scrollTo(0,0); }
+function openItems(g){ closeStep(); closeHelp(); showView('itemsV'); if(g) openGd(1); }
+
+/* guide drawer: the same guide, opened beside the page you're working on */
+var gdN=0;
+function openGd(n){ n=+n; closeStep(); closeHelp(); const g=gData(n); gdN=n;
+  $('gdIc').innerHTML=ic(g.ic);
+  $('gdK').innerHTML='<span>Guide · '+(n==9?'Tips':'Step '+gNo(n)+' of 8')+'</span>'+gStatus(n);
+  $('gdT').textContent=g.t;
+  const steps=g.how.map((h,k)=>'<li><span class="gn">'+(k+1)+'</span><b>'+esc(h)+'</b>'+shot(g,k)+'</li>').join('');
+  $('gdB').innerHTML='<p class="lead">'+esc(g.d)+'</p>'+(g.pre?'<div class="gpre">'+ic('check')+'<span><b>Before you start:</b> '+esc(g.pre)+'</span></div>':'')+
+    '<div><h3>'+(n==9?'Tips':'Step by step')+'</h3><ol class="gsteps">'+steps+'</ol></div>'+
+    (n==7?'<button type="button" class="gtips" data-gd="9"><span class="ring">'+ic('send')+'</span><div><b>Before you send: SMS sending tips</b><span>How many buyers to text at once, when to send and what to say.</span></div>'+ic('chev')+'</button>':'')+draftNote;
+  const here=n===1&&!$('itemsV').hidden;
+  $('gdF').innerHTML='<button type="button" class="btn" data-guide="'+n+'">'+ic('ext')+'Open full page</button>'+
+    (here||n==9?'<button type="button" class="btn" data-snack="Link copied: /help/guides/'+g.slug+'">Copy link</button>':'<button type="button" class="btn dark" data-go="'+n+'">'+esc(g.btn)+'</button>');
+  $('gdrw').classList.add('on'); $('gdrw').setAttribute('aria-hidden','false'); document.querySelector('.app').classList.add('gpush'); syncGd(); }
+function closeGd(){ const d=$('gdrw'); if(!d) return; d.classList.remove('on'); d.setAttribute('aria-hidden','true'); document.querySelector('.app').classList.remove('gpush'); gdN=0; syncGd(); }
+function syncGd(){ const b=$('itGuide'); if(!b) return; const on=gdN===1; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); }
+$('gdX').addEventListener('click',closeGd);
+document.addEventListener('click',e=>{ const d=e.target.closest('[data-gd]'); if(!d) return; e.preventDefault(); e.stopPropagation();
+  if(d.id==='itGuide'&&gdN===1){ closeGd(); return; } openGd(d.dataset.gd); },true);
+document.addEventListener('click',e=>{ const g=e.target.closest('[data-guide]'); if(g){ e.preventDefault(); e.stopPropagation(); openGuide(g.dataset.guide); return; }
+  if(e.target.closest('[data-home]')){ e.preventDefault(); e.stopPropagation(); closeGuide(); } },true);
+
+/* intro video (simulated playback: 120s video runs at 10x) */
+const vidM=$('vidM'), player=$('player');
+const CH=[{t:'Your buyer gets a text',d:'A text with your linesheet link goes straight to their phone.'},{t:'They open your linesheet',d:'Your items, prices and photos. No app or sign-up needed.'},{t:'They order, you confirm',d:'The order lands in Shopcord. You confirm it and ship.'}];
+let vPos=0, vTimer=null, vLast=0;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function vPaint(){ const ch=Math.min(2,Math.floor(vPos/40)), pct=vPos/120*100;
+  player.querySelector('.scene').dataset.ch=ch; $('vChK').textContent=(ch+1)+' of 3'; $('vChT').textContent=CH[ch].t; $('vChD').textContent=CH[ch].d;
+  $('vFill').style.width=pct+'%'; $('vKnob').style.left=pct+'%'; $('vTime').textContent=fmt(vPos)+' / 2:00';
+  document.querySelectorAll('.vch').forEach((b,i)=>{ b.classList.toggle('on',i===ch); b.classList.toggle('done',vPos>=(i+1)*40); }); }
+function vPlay(){ if(vPos>=120) vPos=0; $('vEnd').hidden=true; player.classList.remove('paused'); $('vPlay').innerHTML=ic('pause'); $('vPlay').setAttribute('aria-label','Pause');
+  vLast=performance.now(); clearInterval(vTimer); vTimer=setInterval(()=>{ const now=performance.now(); vPos=Math.min(120,vPos+(now-vLast)/1000*10); vLast=now; vPaint(); if(vPos>=120) vDone(); },100); }
+function vPause(){ clearInterval(vTimer); player.classList.add('paused'); $('vPlay').innerHTML=ic('play'); $('vPlay').setAttribute('aria-label','Play'); }
+function vDone(){ vPause(); player.classList.remove('paused');
+  const c=S[cur], n=STEPS.map(s=>s.n).find(k=>c.st[k]==='now'), s=n&&STEPS[n-1];
+  if(s){ $('vEndD').textContent='Next: '+s.t+'.'; $('vNext').textContent=s.btn; $('vNext').dataset.go=s.n; $('vNext').hidden=false; } else { $('vEndD').textContent='You can watch it again anytime from Help & Guides.'; $('vNext').hidden=true; }
+  $('vEnd').hidden=false; }
+function openVideo(){ closeHelp(); vPos=0; vPaint(); vidM.hidden=false; vPlay(); $('vPlay').focus(); }
+function closeVideo(){ vPause(); vidM.hidden=true; }
+document.addEventListener('click',e=>{ if(e.target.closest('[data-video]')){ e.preventDefault(); e.stopPropagation(); openVideo(); } },true);
+$('vClose').addEventListener('click',closeVideo);
+vidM.addEventListener('click',e=>{ if(e.target===vidM) closeVideo(); });
+$('vPlay').addEventListener('click',()=>{ player.classList.contains('paused')?vPlay():vPause(); });
+$('vBig').addEventListener('click',vPlay);
+$('vReplay').addEventListener('click',()=>{ vPos=0; vPlay(); });
+$('vNext').addEventListener('click',()=>closeVideo());
+$('vBar').addEventListener('click',e=>{ const r=$('vBar').getBoundingClientRect(); vPos=Math.max(0,Math.min(119,(e.clientX-r.left)/r.width*120)); vPaint(); if(!$('vEnd').hidden) vPlay(); });
+document.querySelectorAll('.vch').forEach(b=>b.addEventListener('click',()=>{ vPos=+b.dataset.ch*40; vPaint(); vPlay(); }));
+$('vX').addEventListener('click',()=>{ $('vcard').hidden=true; say('Hidden. Watch it anytime from Help & Guides.'); });
+
+/* Help & Guides menu */
+const hmenu=$('hmenu'), helpBtn=$('helpBtn');
+function closeHelp(){ if(!hmenu||hmenu.hidden) return; hmenu.hidden=true; helpBtn.setAttribute('aria-expanded','false'); helpBtn.closest('.sb-new').classList.remove('lift'); }
+helpBtn.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); if(!hmenu.hidden){ closeHelp(); return; } hmenu.hidden=false; helpBtn.setAttribute('aria-expanded','true'); helpBtn.closest('.sb-new').classList.add('lift'); });
+hmenu.addEventListener('click',e=>{ const b=e.target.closest('[data-h]'); if(!b) return; e.stopPropagation(); closeHelp();
+  if(b.dataset.h==='tour'){ closeGd(); showView('homeV'); openIntro(); return; }
+  if(b.dataset.h==='video'){ openVideo(); return; }
+  if(b.dataset.h==='guides'){ openGuide('index'); return; }
+  say(b.textContent.trim()+" isn't part of this mockup"); });
+document.addEventListener('click',e=>{ if(!e.target.closest('#helpW')) closeHelp(); });
+
+/* demo state + hash */
+const H={'':'fresh','just-signed-up':'fresh','no-orders':'new','number-in-review':'verify','orders-not-subscribed':'locked','orders-setup-left':'setup','all-set':'done'};
+const K={fresh:'just-signed-up',new:'no-orders',verify:'number-in-review',locked:'orders-not-subscribed',setup:'orders-setup-left',done:'all-set'};
+const segB=document.querySelectorAll('.seg button[data-k]');
+function setState(k){ cur=k; closeStep(); closeSub(); resetTogs(); closeGd(); showView('homeV');
+  segB.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); closeIntro(); closeCoach(); render(); if(k==='fresh') setTimeout(()=>{ if(cur==='fresh') openIntro(); },500);
+  if(location.hash.slice(1)!==K[k]){ try{ history.replaceState(null,'','#'+K[k]); }catch(e){} } scrollTo(0,0); }
+segB.forEach(b=>b.addEventListener('click',()=>setState(b.dataset.k)));
+addEventListener('hashchange',()=>setState(H[location.hash.slice(1)]||'fresh'));
+setState(H[location.hash.slice(1)]||'fresh');
+}
+</script>
+</body></html>

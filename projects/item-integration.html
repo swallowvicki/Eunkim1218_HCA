@@ -168,6 +168,9 @@
   .menu.list.r { left: auto; right: 0; }
   .menu .mi { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border: 0; border-radius: 6px; background: none; font-size: 14px; color: var(--fg); text-align: left; cursor: pointer; }
   .menu .mi:hover { background: #f7f6f4; }
+  .menu .mi:disabled { cursor: default; color: var(--fg-3); }
+  .menu .mi:disabled:hover { background: none; }
+  .menu .mi:disabled .fg-ic { opacity: .45; }
   .menu .mi.on { font-weight: 600; }
   .menu .mh { padding: 8px 10px 4px; font-size: 11px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--fg-3); }
   .menu .msep { height: 1px; background: var(--line); margin: 4px 0; }
@@ -276,10 +279,27 @@
   .fgx .ds-menu.r { left: auto; right: 0; }
   .fgx .ds-mi { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 36px; padding: 0 8px 0 12px; border: 0; border-radius: 6px; background: none; font-size: 14px; color: #1f1f1f; text-align: left; cursor: pointer; white-space: nowrap; }
   .fgx .ds-mi:hover, .fgx .ds-mi.on { background: #f4f4f5; }
+  .fgx .ds-menu.lchk { padding: 8px 4px; }
+  .fgx .ds-menu.lchk .ds-mi { justify-content: flex-start; gap: 12px; height: 32px; padding: 0 20px 0 12px; }
+  .fgx .ds-menu.lchk .ds-mi.on { background: none; }
+  .fgx .ds-menu.lchk .ds-mi:hover { background: #f4f4f5; }
+  .fgx .ds-mck { width: 16px; height: 16px; display: inline-flex; flex: none; }
   /* 기간: 직접 지정 + 달력 */
   .fgx .ds-dates { display: flex; align-items: center; gap: 8px; }
   .fgx .ds-date { width: 160px; justify-content: flex-start; color: #1f1f1f; }
   .fgx .ds-date .ph { color: #a3a3a3; }
+  .fgx .ds-dates { align-items: flex-start; gap: 12px; }
+  .fgx .ds-dfield { position: relative; width: 100%; }
+  .fgx .ds-drw { position: relative; flex: none; }
+  .fgx .ds-drp > .ds-cal { top: 84px; left: 16px; } /* 라이브 Items처럼 Start Date 칸 바로 아래 */
+  .fgx .ds-drb.set { color: #1f1f1f; }
+  .fgx .ds-drp { position: absolute; top: calc(100% + 4px); left: 0; z-index: 20; width: 240px; padding: 16px; box-sizing: border-box; background: #fff; border: 1px solid #f2ede7; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,.08), 0 10px 15px rgba(0,0,0,.08); display: flex; flex-direction: column; gap: 16px; }
+  .fgx .ds-dlab { display: block; margin-bottom: 8px; font-size: 14px; line-height: 20px; font-weight: 500; color: #1f1f1f; }
+  .fgx .ds-dwrap { position: relative; }
+  .fgx .ds-dinp { width: 100%; height: 36px; box-sizing: border-box; padding: 8px 40px 8px 12px; border: 1px solid #f2ede7; border-radius: 8px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.05); font: 400 14px/20px Inter, sans-serif; color: #1f1f1f; outline: none; }
+  .fgx .ds-dinp::placeholder { color: #a3a3a3; }
+  .fgx .ds-dic { position: absolute; right: 4px; top: 4px; width: 28px; height: 28px; border: 0; border-radius: 6px; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .fgx .ds-dic:hover { background: #f4f4f5; }
   .fgx .ds-to { color: #a3a3a3; }
   .fgx .ds-cal { position: absolute; top: calc(100% + 4px); left: 0; z-index: 20; width: 268px; padding: 12px; box-sizing: border-box; background: #fff; border: 1px solid #f2ede7; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,.08), 0 10px 15px rgba(0,0,0,.08); }
   .fgx .ds-calh { display: flex; align-items: center; justify-content: space-between; height: 32px; margin-bottom: 4px; font-size: 14px; }
@@ -314,6 +334,114 @@
   .fgx .ds-empty { height: 120px !important; text-align: center; color: #a3a3a3; }
   .fgx .ds-chk { width: 16px; height: 16px; box-sizing: border-box; border: 1px solid #d6d1ca; border-radius: 4px; background: #fff; display: inline-flex; align-items: center; justify-content: center; flex: none; vertical-align: middle; }
   .fgx .ds-chk.on { background: #1f1f1f; border-color: #1f1f1f; }
+  .fgx th .ds-chk { cursor: pointer; }
+  .fgx th .ds-chk.dis { opacity: .4; cursor: default; }
+  .fgx .ds-stabs { display: inline-flex; align-self: flex-start; gap: 2px; padding: 3px; border: 1px solid #f2ede7; border-radius: 999px; background: #fff; }
+  .fgx .ds-stab { height: 30px; padding: 0 14px; border: 0; border-radius: 999px; background: none; font: 500 13px/16px Inter, sans-serif; color: #1f1f1f; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .fgx .ds-stab.on { background: #111; color: #fff; font-weight: 600; }
+  .fgx .ds-stabn { font-weight: 400; color: #a3a3a3; }
+  .fgx .ds-pop.fgp.xfer { width: 1080px; height: min(720px, calc(100vh - 88px)); max-height: min(720px, calc(100vh - 88px)); }
+  .fgx .ds-xfer { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0,1fr) 96px minmax(0,1fr); gap: 16px; }
+  .fgx .ds-body > .ds-scope, .fgx .ds-pane > .ds-scope { flex: none; width: 100%; }
+  .fgx .ds-scope .ds-btn.wide { font-weight: 400; }
+  .fgx .ds-scope .ds-btn.ph span { color: #a3a3a3; }
+  .fgx .ds-cmenu { width: 100%; max-height: 320px; overflow: auto; }
+  .fgx .ds-cmi { justify-content: flex-start; gap: 12px; }
+  .fgx .ds-cmi.ds-mi[aria-selected="true"] { background: none; }
+  .fgx .ds-cmi:hover { background: #f4f4f5; }
+  .fgx .ds-cml { flex: 1; text-align: left; }
+  .fgx .ds-mcnt { font-size: 12px; color: #a3a3a3; white-space: nowrap; }
+  .fgx .ds-mgh { padding: 8px 12px 4px; font-size: 12px; line-height: 16px; font-weight: 500; color: #6b6b6b; }
+  /* B안 아래 줄: 확인 단계를 합친 선택지 */
+  .fgx .ds-foot.xf { align-items: flex-start; }
+  .fgx .ds-foot.xf .ds-btn { margin-top: 2px; }
+  .fgx .ds-xopts { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .fgx .ds-xorow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .fgx .ds-xol { font-size: 12px; line-height: 16px; font-weight: 500; color: #6b6b6b; }
+  .fgx .ds-xorow .ds-xol + .ds-seg { margin-right: 12px; }
+  .fgx .ds-seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid #f2ede7; border-radius: 999px; background: #fff; }
+  .fgx .ds-segb { height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: none; font: 500 13px/16px Inter, sans-serif; color: #1f1f1f; cursor: pointer; }
+  .fgx .ds-segb.on { background: #111; color: #fff; font-weight: 600; }
+  .fgx .ds-xagree { display: flex; align-items: flex-start; gap: 8px; padding: 0; border: 0; background: none; text-align: left; font: 400 12px/16px Inter, sans-serif; color: #1f1f1f; cursor: pointer; }
+  .fgx .ds-xagree .ds-chk { margin-top: 0; }
+  .fgx .ds-xhint, .fgx .ds-xwarn { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: #a3a3a3; }
+  .fgx .ds-xwarn { color: #ef4444; }
+  .fgx .ds-xhint svg, .fgx .ds-xwarn svg { width: 14px; height: 14px; flex: none; }
+  /* 날짜부터 1,000개 줄 */
+  .fgx .ds-from { flex: none; display: flex; align-items: center; gap: 8px; height: 36px; font-size: 14px; line-height: 20px; color: #1f1f1f; }
+  .fgx .ds-froml { white-space: nowrap; }
+  .fgx .ds-fromw { width: 160px; }
+  .fgx .ds-fromw .ds-dinp { width: 100%; }
+  .fgx .ds-fromw > .ds-cal { top: calc(100% + 4px); left: 0; z-index: 30; }
+  .fgx .ds-fromi { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 16px; color: #8a8a8a; }
+  .fgx .ds-fromi svg { flex: none; }
+  .fgx .ds-fromh { font-size: 12px; line-height: 16px; color: #a3a3a3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fgx .ds-pane > .ds-from { min-width: 0; }
+  .fgx .ds-xmid { display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+  .fgx .ds-btn.sm.ds-mv { width: 96px; height: 36px; padding: 0 12px; gap: 6px; font-size: 14px; font-weight: 500; color: #1f1f1f; }
+  .fgx .ds-btn.sm.ds-mv:not(:disabled) { border-color: #1f1f1f; }
+  .fgx .ds-pane > .ds-bar { height: 36px; }
+  .fgx .ds-rtabs { height: 36px; box-sizing: border-box; padding: 3px; }
+  .fgx .ds-rtabs .ds-stab { height: 28px; }
+  .fgx .ds-xtool { height: 20px; }
+  .fgx .ds-xcnt { color: #6b6b6b; }
+  .fgx .ds-link:disabled { color: #a3a3a3; text-decoration: none; cursor: default; }
+  .fgx .ds-grip { width: 16px; height: 16px; flex: none; display: inline-flex; cursor: grab; opacity: 0; }
+  .fgx .ds-xr:hover .ds-grip, .fgx .ds-xr.on .ds-grip { opacity: 1; }
+  .fgx .ds-xl.imp .ds-grip { cursor: default; }
+  .fgx .ds-xr.lock { cursor: default; color: #a3a3a3; }
+  .fgx .ds-xr.lock .ds-xm .ell { color: #6b6b6b; }
+  .fgx .ds-chk.dis { opacity: .4; }
+.fgx .ds-ddw.mode { flex: none; width: 168px; }
+.fgx .ds-mseg { flex: none; align-self: flex-start; display: inline-flex; gap: 8px; padding: 4px; border: 1px solid #f2ede7; border-radius: 9999px; background: #fff; }
+.fgx .ds-mseg button { min-width: 110px; height: 36px; padding: 0 16px; border: 0; border-radius: 9999px; background: #fff; color: #6b6b6b; font: 500 14px/20px Inter, sans-serif; cursor: pointer; }
+.fgx .ds-mseg button.on { background: #1f1f1f; color: #fff; font-weight: 600; cursor: default; }
+.fgx .ds-mseg button:not(.on):hover { background: #f7f5f2; color: #1f1f1f; }
+.fgx .ds-mseg button:disabled, .fgx .ds-mseg button:disabled:hover { background: #fff; color: #c7c7c7; cursor: not-allowed; } /* 12/10 컬렉션 없는 벤더 */
+.fgx .ds-clist { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 8px; padding: 8px 12px; background: #fdfcfa; border: 1px solid #f2ede7; border-radius: 8px; }
+/* 12/09 사용자: 컬렉션 목록에 스크롤바가 항상 보이게 */
+.fgx .ds-clist { overflow-y: scroll; }
+.fgx .ds-clist::-webkit-scrollbar { width: 8px; }
+.fgx .ds-clist::-webkit-scrollbar-track { background: transparent; }
+.fgx .ds-clist::-webkit-scrollbar-thumb { background: #c7c7c7; border-radius: 4px; border: 2px solid #fdfcfa; }
+.fgx .ds-crow { flex: none; display: flex; align-items: center; gap: 8px; height: 28px; font-size: 14px; line-height: 20px; cursor: pointer; border-radius: 8px; }
+.fgx .ds-crow .ds-chk.on { background: #0a0a0a; border-color: #0a0a0a; }
+.fgx .ds-crow .nm { flex: 1; min-width: 0; color: #1f1f1f; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fgx .ds-crow .ct { flex: none; color: #a3a3a3; white-space: nowrap; }
+.fgx .ds-crow.dis { cursor: default; }
+.fgx .ds-crow.dis .nm { color: #a3a3a3; }
+.fgx .ds-crow.sub { height: auto; min-height: 28px; align-items: flex-start; padding: 2px 0; }
+.fgx .ds-crow.sub .ds-chk { margin-top: 2px; }
+.fgx .ds-crow .nm .cs { display: block; font-size: 12px; line-height: 16px; color: #a17a4a; }
+.fgx .ds-chelp { flex: none; margin: 0; font-size: 12px; line-height: 12px; color: #6b6b6b; }
+  .fgx .ds-xr.dragging { opacity: .45; }
+  .fgx .ds-pane.drop .ds-xl { border: 1px dashed #1f1f1f; background: #fafaf9; }
+  .fgx.ds-ghost { position: fixed; top: -100px; left: -100px; padding: 6px 12px; border-radius: 8px; background: #1f1f1f; color: #fff; font: 500 12px/16px Inter, sans-serif; }
+  .fgx .ds-pane { min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .fgx .ds-pane > .ds-search, .fgx .ds-pane > .ds-bar, .fgx .ds-pane > .ds-note, .fgx .ds-pane > .ds-xtool, .fgx .ds-pane > .ds-pg { flex: none; }
+  .fgx .ds-paneh { display: flex; align-items: center; gap: 8px; height: 24px; font-size: 14px; line-height: 20px; color: #1f1f1f; }
+  .fgx .ds-paneh b { font-weight: 600; }
+  .fgx .ds-paneh .sub { font-size: 12px; color: #6b6b6b; }
+  .fgx .ds-paneh .sp, .fgx .ds-xtool .sp { flex: 1; }
+  .fgx .ds-xl { flex: 1; min-height: 0; overflow: auto; border: 1px solid #f2ede7; border-radius: 8px; }
+  .fgx .ds-xr { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px 8px 8px; box-sizing: border-box; border-bottom: 1px solid #f7f4f0; font-size: 12px; line-height: 16px; color: #1f1f1f; cursor: pointer; }
+  .fgx .ds-xr.st { cursor: default; padding-right: 8px; }
+  .fgx .ds-xr:last-child { border-bottom: 0; }
+  .fgx .ds-xr.on { background: #fafaf9; }
+  .fgx .ds-xm { flex: 1; min-width: 0; }
+  .fgx .ds-xs { margin-top: 2px; color: #a3a3a3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fgx .ds-xrm { width: 28px; height: 28px; flex: none; border: 0; border-radius: 6px; background: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .fgx .ds-xrm:hover { background: #f4f4f5; }
+  .fgx .ds-xtool { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: #1f1f1f; }
+  .fgx .ds-xck { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+  .fgx .ds-xempty { padding: 48px 24px; text-align: center; font-size: 12px; line-height: 16px; color: #a3a3a3; }
+  .fgx .ds-xempty b { display: block; margin-bottom: 4px; font-size: 14px; line-height: 20px; font-weight: 600; color: #1f1f1f; }
+  .fgx .ds-stab.on .ds-stabn { color: #d4d4d4; }
+  /* 12/08: 위에 All items | Collections pill 토글이 생겨서, 상태 탭은 밑줄 탭으로 구분 */
+  .fgx .fgp .ds-stabs:not(.ds-rtabs) { display: flex; align-self: stretch; gap: 0; padding: 0; border: 0; border-bottom: 1px solid #f2ede7; border-radius: 0; background: none; }
+  .fgx .fgp .ds-stabs:not(.ds-rtabs) .ds-stab { height: auto; padding: 8px 16px 12px; border-radius: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: #a3a3a3; font: 600 14px/20px Inter, sans-serif; }
+  .fgx .fgp .ds-stabs:not(.ds-rtabs) .ds-stab.on { color: #1f1f1f; border-bottom-color: #1f1f1f; }
+  .fgx .fgp .ds-stabs:not(.ds-rtabs) .ds-stab .ds-stabn, .fgx .fgp .ds-stabs:not(.ds-rtabs) .ds-stab.on .ds-stabn { color: #a3a3a3; font-weight: 400; }
   /* 배지(Badge: 20 · 알약형 · 10/600 대문자) */
   .fgx .ds-bdg { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; box-sizing: border-box; border-radius: 100px; font-size: 10px; line-height: 12px; font-weight: 600; letter-spacing: 0; text-transform: uppercase; white-space: nowrap; flex: none; }
   .fgx .ds-bdg.ok { background: #ebf4f1; color: #4f8f7c; }
@@ -341,6 +469,7 @@
   .fgx .ds-opt > span:last-child { display: flex; flex-direction: column; gap: 2px; font-size: 12px; line-height: 16px; color: #6b6b6b; }
   .fgx .ds-opt b { font-size: 14px; line-height: 20px; font-weight: 500; color: #1f1f1f; }
   .fgx .ds-ico.bad { background: #fdecec; }
+  .fgx .ds-ico.warn { background: #fdf5e6; color: #c0860e; font-size: 14px; }
   .fgx .ds-cbody { font-size: 14px; line-height: 20px; color: #1f1f1f; }
   .fgx .ds-pop.sm .ds-foot .ds-btn { width: auto; flex: 1; padding: 8px 12px; }
   .fgx .ds-btn.sec:hover { background: #f4f4f5; }
@@ -364,13 +493,20 @@
   .fgx .ds-warn { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 8px; background: #fdf5ec; color: #a17a4a; font-size: 12px; line-height: 16px; }
   /* Dashboard · Get Started — 라이브 dev-admin 카드 컴포넌트 값 그대로 */
   .dash-wrap { flex: 1; min-width: 0; }
-  .fgx .dash { display: flex; flex-direction: column; gap: 24px; max-width: 1536px; padding: 40px 32px; background: #fdfcfa; box-sizing: border-box; min-height: 100%; }
+  .fgx .dash { display: flex; flex-direction: column; gap: 24px; max-width: 1632px; padding: 40px 48px; background: #fdfcfa; box-sizing: border-box; min-height: 100%; }
   .fgx .dh { display: flex; flex-direction: column; gap: 8px; }
   .fgx .dh h1 { margin: 0; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.028em; color: #1f1f1f; }
   .fgx .dh p { margin: 0; font-size: 16px; line-height: 24px; color: #6b6b6b; }
-  .fgx .dgs { display: flex; flex-direction: column; gap: 20px; padding: 24px; border: 1px solid #f2ede7; border-radius: 16px; background: #fff; }
-  .fgx .dgs h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: #1f1f1f; }
-  .fgx .dgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  /* as-is 대시보드(Figma 325:38974) 값: Get Started 제목 줄 68 · 카드 줄 좌우 24 · 아래 24 */
+  .fgx .dgs { display: flex; flex-direction: column; gap: 0; padding: 0 0 24px; border: 1px solid #f2ede7; border-radius: 16px; background: #fff; }
+  .fgx .dgs h2 { margin: 0; padding: 22px 24px; font-size: 16px; line-height: 24px; font-weight: 600; color: #1f1f1f; }
+  .fgx .dgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 0 24px; }
+  .fgx .dpay { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 10px; background: #f5f8fc; }
+  .fgx .dpay-ic { flex: none; width: 28px; height: 28px; border-radius: 9999px; background: #eef2f8; display: flex; align-items: center; justify-content: center; }
+  .fgx .dpay-c { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .fgx .dpay-c b { font-size: 14px; line-height: 20px; font-weight: 600; color: #1f1f1f; }
+  .fgx .dpay-c span { font-size: 12px; line-height: 16px; color: #262626; }
+  .fgx .dpay-btn { flex: none; height: 32px; padding: 8px 12px; border: 0; border-radius: 8px; background: #1f1f1f; color: #fff; font: inherit; font-size: 12px; line-height: 16px; font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,.05); cursor: pointer; }
   .fgx .dc { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 16px; border: 1px solid #f2ede7; border-radius: 14px; background: #fdfcfa; }
   .fgx .dc.on { background: #fff; }
   .fgx .dc-lock { position: absolute; right: 12px; top: 12px; width: 24px; height: 24px; border-radius: 9999px; background: #f4f4f5; color: #8a8a8a; display: flex; align-items: center; justify-content: center; }
@@ -384,7 +520,9 @@
   .fgx .dc-t { margin: 0 0 -8px; text-align: center; font-size: 14px; line-height: 20px; font-weight: 600; color: #1f1f1f; }
   .fgx .dc-act { margin-top: auto; width: 100%; padding-top: 8px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .fgx .dc-btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 36px; padding: 0 16px; border: 1px solid #1f1f1f; border-radius: 8px; background: #fff; color: #1f1f1f; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+  .fgx .dc-btn { box-shadow: 0 1px 2px rgba(0,0,0,.05); }
   .fgx .dc-btn:hover { background: #fafafa; }
+  .fgx .dc-btn:disabled { cursor: default; color: #a3a3a3; border-color: #e5e5e5; box-shadow: none; background: #fff; }
   .fgx .dc-btn.on { background: #1f1f1f; color: #fff; }
   /* Skip 뒤 남는 작은 핑크 점(hotspot) — 가져오기를 시작하면 사라짐 */
   .fgx .dc-btn { position: relative; }
@@ -411,7 +549,7 @@
   .fgx .coach-act button { height: 36px; padding: 0 16px; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
   .fgx .coach-later { border: 1px solid #e5e5e5; background: #fff; color: #1f1f1f; }
   .fgx .coach-go { border: 1px solid #e11d74; background: #e11d74; color: #fff; }
-  .fgx .dc-link { border: 0; background: none; padding: 0; font: inherit; font-size: 12px; line-height: 16px; color: #6b6b6b; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+  .fgx .dc-link { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; } /* 설명 문장 안의 링크 — 버튼을 다른 카드와 같은 줄에 두려고 */
   /* 디자인 시스템 Toast (Components › Elements › Toast) */
   .fg-toastw { position: fixed; top: 40px; right: 40px; z-index: 600; } /* 라이브 화면처럼 오른쪽 위 */
   .fgx .fg-toast { display: flex; gap: 12px; align-items: center; width: 380px; box-sizing: border-box; padding: 14px 16px; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
@@ -449,6 +587,62 @@
   .fgx .ds-tpl { display: flex; align-items: center; gap: 16px; padding: 12px 12px 12px 16px; border: 1px solid #f2ede7; border-radius: 8px; margin-top: 8px; }
   .fgx .ds-tpl > div { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: #a3a3a3; }
   .fgx .ds-tpl b { font-size: 14px; font-weight: 500; color: #1f1f1f; }
+  /* ── 12/02: 확정 Shopify UI(Figma 465:162494)에 맞춤 — 상품 고르기 창(.fgp)은 보류라 제외 ── */
+  /* 확인 · 진행 · 결과 창 = Shopify Import modal: 본문과 버튼 사이 32, 버튼 반반 12px Medium (패딩 12/8) */
+  .fgx .ds-pop.fgr .ds-foot, .fgx .ds-pop.fgrun .ds-foot { margin-top: 8px; }
+  .fgx .ds-pop.fgr .ds-foot .ds-btn, .fgx .ds-pop.fgrun .ds-foot .ds-btn { flex: 1 1 0; width: auto; height: auto; padding: 12px 8px; font-size: 12px; line-height: 16px; font-weight: 500; box-shadow: none; }
+  /* 12/08 사용자: 버튼이 하나뿐이면 길게 늘이지 않는다 — 짧게, 오른쪽 정렬 */
+  .fgx .ds-pop.fgr .ds-foot, .fgx .ds-pop.fgrun .ds-foot { justify-content: flex-end; }
+  .fgx .ds-pop.fgr .ds-foot .ds-btn:only-child, .fgx .ds-pop.fgrun .ds-foot .ds-btn:only-child { flex: none; min-width: 120px; padding: 12px 24px; }
+  .fgx .ds-btn.sec { background: #fff; border-color: #1f1f1f; color: #1f1f1f; }
+  /* 안내 = Shopify Alert(Default): 회색 */
+  .fgx .ds-info { align-items: flex-start; gap: 12px; padding: 12px 16px; border: 1px solid #f2ede7; border-radius: 10px; background: #f4f4f5; color: #8a8a8a; font-size: 14px; line-height: 20px; font-weight: 500; }
+  .fgx .ds-info svg { margin-top: 2px; }
+  /* 막힘 = Shopify Alert(Destructive) */
+  .fgx .ds-alert { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border: 1px solid #f2ede7; border-radius: 10px; background: #fff1f2; color: #ef4444; font-size: 14px; line-height: 20px; }
+  .fgx .ds-alert svg { flex: none; margin-top: 2px; }
+  /* 선택 카드 = Shopify Radio / Item */
+  .fgx .ds-pop.fgr .ds-rad { gap: 12px; padding: 16px 12px; border-radius: 10px; border-color: #f2ede7; }
+  .fgx .ds-pop.fgr .ds-rad.on { background: #fff; border-color: #1f1f1f; box-shadow: inset 0 0 0 1px #1f1f1f; } /* 12/08: 회색 배경은 비활성처럼 보여서 흰 배경 + 진한 테두리로 */
+  .fgx .ds-pop.fgr .ds-rdot.on { border: 4px solid #0a0a0a; background: #fff; }
+  .fgx .ds-pop.fgr .ds-radt b { font-weight: 500; line-height: 20px; }
+  .fgx .ds-pop.fgr .ds-radt span { font-size: 14px; line-height: 20px; color: #6b6b6b; }
+  .fgx .ds-pop.fgr .ds-radt { gap: 2px; }
+  /* 12/08: 확인 화면 — 체크박스 옵션 (Shopify CSV 가져오기처럼) */
+  .fgx .ds-pop.fgr .ds-qs { display: flex; flex-direction: column; gap: 24px; }
+  .fgx .ds-pop.fgr .ds-q { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .fgx .ds-pop.fgr .ds-ql { font-size: 14px; line-height: 20px; font-weight: 600; color: #1f1f1f; }
+  .fgx .ds-pop.fgr .ds-qh { margin: 0; font-size: 14px; line-height: 20px; color: #6b6b6b; }
+  .fgx .ds-pop.fgr .ds-q .ds-consent { margin: 4px 0 0; padding: 0; background: none; width: auto; font-size: 14px; line-height: 20px; }
+  .fgx .ds-pop.fgr .ds-q .ds-consent > span:last-child { font-size: 14px; line-height: 20px; color: #1f1f1f; }
+  .fgx .ds-pop.fgr .ds-q .ds-consent .ds-chk { margin-top: 2px; flex: none; }
+  .fgx .ds-pop.fgr .ds-opts { display: flex; flex-direction: column; gap: 16px; }
+  .fgx .ds-pop.fgr .ds-opt { display: flex; align-items: flex-start; gap: 12px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; width: 100%; font: inherit; }
+  .fgx .ds-pop.fgr .ds-opt .ds-chk { margin-top: 2px; flex: none; }
+  .fgx .ds-pop.fgr .ds-optt { display: flex; flex-direction: column; gap: 2px; }
+  .fgx .ds-pop.fgr .ds-optt b { font-size: 14px; line-height: 20px; font-weight: 500; color: #1f1f1f; }
+  .fgx .ds-pop.fgr .ds-optt span { font-size: 14px; line-height: 20px; color: #6b6b6b; }
+  .fgx .ds-pop.fgr .ds-opts .ds-consent { margin: -4px 0 0 28px; padding: 0; background: none; width: auto; font-size: 14px; line-height: 20px; color: #1f1f1f; }
+  .fgx .ds-pop.fgr .ds-opts .ds-consent .ds-chk { margin-top: 2px; flex: none; }
+  .fgx .ds-pop.fgr .ds-fnote { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0 0; padding-top: 16px; border-top: 1px solid #f2ede7; font-size: 12px; line-height: 16px; color: #6b6b6b; }
+  .fgx .ds-pop.fgr .ds-fnote svg { flex: none; width: 16px; height: 16px; }
+  /* 작은 확인 창 = Shopify Popup(480): 일반은 본문 14 Medium · 버튼 반반 36 */
+  .fgx .ds-pop.sm { width: 480px; box-shadow: 0 4px 6px rgba(0,0,0,.1), 0 2px 4px rgba(0,0,0,.1); }
+  .fgx .ds-pop.sm .ds-cbody { font-weight: 500; color: #1f1f1f; }
+  .fgx .ds-pop.sm .ds-foot .ds-btn { height: 36px; padding: 8px 16px; font-size: 14px; line-height: 20px; font-weight: 500; }
+  .fgx .ds-pop.sm .ds-btn.sec { box-shadow: none; }
+  /* 위험 확인(Cancel import?) = Shopify "Disconnect Shopify?": 제목 아래 12 · 회색 설명 · 선택 카드 · 회색 도움말 · 오른쪽 버튼 */
+  .fgx .ds-conf .ds-ico.bad { background: #ffefef; }
+  .fgx .ds-conf .ds-cbody { margin-top: -12px; font-weight: 400; color: #6b6b6b; }
+  .fgx .ds-conf .ds-opt { gap: 12px; padding: 16px 12px; border-radius: 10px; border-color: #f2ede7; align-items: center; }
+  .fgx .ds-conf .ds-opt[aria-checked="true"] { background: rgba(10,10,10,.04); border-color: #ececec; }
+  .fgx .ds-conf .ds-opt:hover { border-color: #d6d1ca; }
+  .fgx .ds-conf .ds-opt .ds-chk { margin-top: 0; }
+  .fgx .ds-conf .ds-opt b { font-weight: 500; }
+  .fgx .ds-help { margin-top: -8px; font-size: 14px; line-height: 20px; color: #a3a3a3; }
+  .fgx .ds-conf .ds-foot { justify-content: flex-end; }
+  .fgx .ds-conf .ds-pop.sm .ds-foot .ds-btn { flex: none; width: auto; }
+  .fgx .ds-conf .ds-btn.red { box-shadow: 0 1px 2px rgba(0,0,0,.05); }
   /* Shopify drafts — 확정본 스타일(.sx)을 쓰고, 제목만 Item 화면 'Item'과 같은 자리에 고정 */
   html.dr-mode .wrap > *:not(#sxDr) { display: none !important; }
   html:not(.dr-mode) #sxDr { display: none; }
@@ -2652,7 +2846,7 @@
 
 
 </style>
-
+<style id="live-match">.scb-item{font-weight:400}.scb-item.is-on{font-weight:500}.scb-item svg{width:16px;height:16px}.seg button[data-view] svg,.panel .btn svg,.search svg{width:16px;height:16px}.top > div > p,.top p{color:#a3a3a3}.nmn{font-weight:500}.st .badge::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;margin-right:5px;flex:none}.row-b .btn{font-weight:400}.row-b{align-items:flex-start}.row-b .filters{flex-wrap:wrap;row-gap:8px;min-width:0}.row-b>.btn{flex:none}#drBtn.it-drafts{color:#1f1f1f!important;font-weight:500!important;text-transform:capitalize}.it-drafts .dr-n{background:#f0efec;color:#6b6b6b;font-weight:500}.dr-s{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' aria-hidden='true'%3E%3Cpath d='M5 7.4 15.4 5.9l2.1 15.6L3.6 19.2z' fill='%2395BF47'/%3E%3Cpath d='m15.4 5.9 3 .6 2 14.3-2.9.7z' fill='%235E8E3E'/%3E%3Cpath d='M8.2 7c0-2.4 1.3-4.1 2.8-4.1 1.3 0 2.2 1.3 2.5 3.2' fill='none' stroke='%2395BF47' stroke-width='1.3'/%3E%3Cpath d='M12.7 10.6c-.4-.3-1-.4-1.6-.4-1.2 0-1.9.7-1.9 1.4 0 1.6 3 1.5 3 3.3 0 1.2-1 2-2.4 2-.8 0-1.6-.3-2-.7' fill='none' stroke='%23fff' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat!important;color:transparent!important;border-radius:0!important}</style>
 <style id="share-css">
   .demo-ctl .demo-ctl-pop { width: 360px; max-height: calc(100vh - 120px); overflow: auto; padding: 0 0 8px; }
   .sc-head { position: sticky; top: 0; background: #fff; padding: 14px 14px 10px; border-bottom: 1px solid #f3eee8; display: flex; flex-direction: column; gap: 2px; z-index: 1; }
@@ -2694,16 +2888,16 @@
       </svg></div>
     <button type="button" class="scb-collapse" aria-label="Collapse sidebar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></button>
     <nav class="scb-nav">
-      <a class="scb-item" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>Dashboard</a>
-      <a class="scb-item is-on" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7L8 1.5z"/><path d="M2.5 4.5L8 7.5l5.5-3"/><path d="M8 14.5V7.5"/></svg>Item</a>
-      <a class="scb-item" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="12" height="12" rx="1.5"/><path d="M2 6h12"/><path d="M5 2v12"/></svg>Linesheet</a>
-      <a class="scb-item" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h10l-1 8H4L3 4z"/><path d="M5.5 4V2.5h5V4"/></svg>Orders</a>
-      <a class="scb-item" href="#" data-dead="1" title="Shopify 연결 · 설정 · 이력 (Shopify 확정 목업)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h10l-.8 8H3.8z"/><path d="M5.8 5.5V4.5a2.2 2.2 0 0 1 4.4 0v1"/></svg>Shopify Connect</a>
+      <a class="scb-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>Dashboard</a>
+      <a class="scb-item is-on" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg>Item</a>
+      <a class="scb-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg>Linesheet</a>
+      <a class="scb-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Orders</a>
+      <a class="scb-item" href="#" data-dead="1" title="Shopify 연결 · 설정 · 이력 (Shopify 확정 목업)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="18" x="4" y="3" rx="2"/><path d="M4 7h16"/><path d="M14.2 11.1c-.5-.6-1.3-.9-2.2-.9-1.3 0-2.2.7-2.2 1.6 0 2.1 4.5 1.2 4.5 3.4 0 1-.9 1.7-2.4 1.7-1 0-1.9-.4-2.4-1"/></svg>Shopify Connect</a>
       <div class="scb-sep"></div>
-      <a class="scb-item" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.5"/><path d="M2 13.5c.5-2.4 2-3.5 4-3.5s3.5 1.1 4 3.5"/><circle cx="12" cy="6" r="2"/><path d="M11 10.5c1.7 0 3 1 3.5 3"/></svg>Customers</a>
+      <a class="scb-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Customers</a>
       <div class="scb-sep"></div>
-      <a class="scb-item" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5l5 1V11l-5 1z"/><path d="M7 6.5l6-3v9l-6-3"/><path d="M11 13.5v1.5"/></svg>SMS Campaigns</a>
-      <a class="scb-item" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3h11a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H8L5 13.5V11H2.5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg>SMS Chat</a>
+      <a class="scb-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg>SMS Campaigns</a>
+      <a class="scb-item" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/></svg>SMS Chat</a>
       <div class="scb-sep"></div>
     </nav>
     <button type="button" class="scb-acct"><span class="scb-av"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5.5" r="2.5"/><path d="M3.5 13.5c.6-2.6 2.3-3.8 4.5-3.8s3.9 1.2 4.5 3.8"/></svg></span><b>My Account</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4"/></svg></button>
@@ -2714,13 +2908,13 @@
     <div class="top">
       <div><h1>Item</h1><p>Manage your items for linesheets</p></div>
       <span class="sp"></span>
-      <div class="acts2"><span class="sx sx-inline"><button type="button" class="btn btn-outline it-drafts" id="drBtn" hidden></button></span><div class="dd"><button type="button" class="btn pink" id="addBtn">Add New Item <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button><div class="menu list r" id="addMenu" hidden><button type="button" class="mi">Add Single Item</button><button type="button" class="mi">Add Bulk Item</button><button type="button" class="mi" data-menu="history">Bulk Upload History</button><div class="msep"></div><div class="mh">Import from</div><button type="button" class="mi" data-imp="shopify"><span class="src-ic shp"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#95BF47"/><path d="M8.6 8.2c0-2 1.1-3.6 2.5-3.6s2.5 1.6 2.5 3.6" fill="none" stroke="#fff" stroke-width="1.3"/><path d="M6.2 8.3h11.6l-1 11.2H7.2z" fill="#fff"/><path d="M13.6 11.6c-.4-.3-1-.5-1.6-.5-1 0-1.6.5-1.6 1.2 0 1.4 2.9 1.2 2.9 2.9 0 1.1-.9 1.8-2.1 1.8-.7 0-1.4-.2-1.8-.6" fill="none" stroke="#95BF47" stroke-width="1.3" stroke-linecap="round"/></svg></span>Shopify</button><button type="button" class="mi" data-imp="fg"><img class="fg-ic" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAARGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAADoAEAAwAAAAEAAQAAoAIABAAAAAEAAABAoAMABAAAAAEAAABAAAAAAEZRQrAAAAHLaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA2LjAuMCI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPGV4aWY6Q29sb3JTcGFjZT4xPC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj4yMDA8L2V4aWY6UGl4ZWxYRGltZW5zaW9uPgogICAgICAgICA8ZXhpZjpQaXhlbFlEaW1lbnNpb24+MjAwPC9leGlmOlBpeGVsWURpbWVuc2lvbj4KICAgICAgPC9yZGY6RGVzY3JpcHRpb24+CiAgIDwvcmRmOlJERj4KPC94OnhtcG1ldGE+CiUWbv0AAAaGSURBVHgB7ZldSBVBFMePZlnah0YUhB9BBSUlZpREmUoEUuRTmPbcQ0FGUA/qWwU9+VCEGiGE9lJRCUEJYYgUiESBSmZBhlkY9mWRpamVv4GV7t7d2d3rLb3cHRju3dmZM+f8z+fMxmzevPm3RHGLjWLZleg+AL4FRDkCvgtEuQGIbwG+BUQ5Ar4LRLkB+EHQdwHfBaIcgbhIk//378Dri5iYmGmJ4AjAz58/5devXyFvAoPz5s2T6TA6MTEhY2NjigdoxcXFKXrj4+MyOjoqgMIY3WvTroDpvXv3SkpKSkggsP7Lly9y584dxahXEACfNenp6ZKdnS2ZmZmycuVKWbx4sRr/9u2bDAwMyNOnT+Xx48fy8uVLARQvgMfYXYmh9eTkZLl165YsWbLEK7AB80tLS6W7u1vmzp0bMG73wN4IsmnTJikpKZEdO3bIokWL7Kar8ZGREXn06JFcv35dHj58OGUV2kWTL7UWEBsbqxhxIqJ7jyDQcdswdTR85MgR2b9/v9Kmm7Xz58+X3Nxc1e/fvy/nz5+XV69eSXx8vHa5e860ZOxfIrxb08fkU1NTpbq6Wg4ePOhaePPuu3btkrq6OsnPz3dUYEgAEHTc9uHhYfn+/bsjCGieWIPm8HVdIygawc9u3vLly6WwsFCYq2taF7BaiEAnTpyQoaEhR6HQ/I8fP6S/v18bofH5xMREOXv2rKxevdpqW/n06ZM0NzdLW1ubvH37VrAW1qxdu1by8vJk+/btARbT1dUl586d0+7LRp4BANEXL17I+/fvXfk2IDilJ7R/9OhRycrKshT+9u3bcvHiRXn9+rUCfc6cOWoeVtjR0SGNjY1q7fHjx1XgfP78uZw8eVIGBwcdA69nABRqk/mWiO4luFlKNjlIkFy3bp2K9uY5CFhTUyOXLl1SghPozM3ILE+ePJFjx45JUVGRygLv3r1zFB5aIQFgZmI6z1hUcXGxJCQkBJG5du2a0rybvE60xz3r6+uV4AYwQURNAzMKAL6/YsUKKSgoMLElKoWhfaPqC5pgMYBFWlmJxdSpoZCywNTqaf7B9zds2CDLli0LokRB8/HjRzH8PWhCmAY8WwB+SdVFd4oBmK5uDrQyMjKCRKHEffDgQUBUD5oUpgHPACxYsEDKy8sVALoCh/R3+fJlpUU7EFiflpYWJEpfX5+K4HbrjAUA6NR0PLLWMwBodc+ePU77qvfk7NbWVltNIqBVjf/582cFMHvZNYRHOIKfFRC8M06yOhA8A2DHUDjHrQSyol9ZWanyv9V8hKYeOHXqlDpK24HwTwFwMmGyAKnL3JYuXaqiOSnSinEExjq2bNmizg7m9cYzp1jSq65q9QwAm3/9+lV7PwDTmN+HDx8sBTAYhNabN2+Mx6lfzv/U8pS8uixAFtE13ltZx99rPAOAxg4fPqxqc52G2Rxf1hUkAMU9gbktXLhQHWsbGhqEoGvXdLTt1pjHPQOA2VJjo10dAAinew8jFDkcWjDRpKSkAN4OHDggd+/eVdZmtgJocxq8cuWKrF+/Xlkjpr57927Hc0fAJvBgHnDzDEN0JwGdaEGDKy1y/r59+wKmr1q1SsrKyuT06dPKjcx78Xz16lVl4sQKjtI7d+70DMCMVoJIjDap+YkZ5saNEAcc/NjK3wmEpEG604nTTNt4nnEA8OPOzk65efOmwVPA76FDh6SqqkrWrFmjQKICBQw6oPHML3EDML22kFzA6yZO89FebW2tyun4tLlxxZWTk6OOue3t7epeAMG5EKGS5AZp69atlidKMy3z86wAAH/m+ryiokIuXLhgmdvRMFdcdBpuEYrGzQDMuAsYDOEKvb29yud7enqMYdtfN8JjWU51wKwBAEkJaoBAnXHjxg3HG11bdCZfUEThVhRt5gzy9zqtC4Ceudhwg+rfG3j9z364w5kzZ6SpqUldlW3btk0FOSdaFGnUFffu3ZOWlhZVq5AhdM32yxCLMDM+jXFXb/gcpSufuiiI/nUjuqM949PYxo0bpz6NUUNw5KYg49YZt3n27JkqrVmHNek0b/CuBYBJ5vt3QHFC1SAerl8uTuk0BMMK4QMlIKzx9YlxgPHStC4Aof8trBXzCEanYYlUfkbDZcxuarxz8+sIgBsi/3OOm+jvhZ9ZlQW8MB6uuT4A4UIyUun4FhCpmgsX374FhAvJSKXjW0Ckai5cfPsWEC4kI5WObwGRqrlw8e1bQLiQjFQ6fwAFQqwnNBT71wAAAABJRU5ErkJggg==" width="16" height="16" alt=""><span class="fgw"><span class="fg-lbl">FashionGo</span><span class="fg-sub"></span></span></button></div></div></div>
+      <div class="acts2"><span class="sx sx-inline"><button type="button" class="btn btn-outline it-drafts" id="drBtn" hidden></button></span><div class="dd"><button type="button" class="btn pink" id="addBtn">Add New Item <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu list r" id="addMenu" hidden><button type="button" class="mi">Add Single Item</button><button type="button" class="mi">Add Bulk Item</button><button type="button" class="mi" data-menu="history">Upload &amp; Import History</button><div class="msep"></div><div class="mh">Import from</div><button type="button" class="mi" data-imp="fg"><img class="fg-ic" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAARGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAADoAEAAwAAAAEAAQAAoAIABAAAAAEAAABAoAMABAAAAAEAAABAAAAAAEZRQrAAAAHLaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA2LjAuMCI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPGV4aWY6Q29sb3JTcGFjZT4xPC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj4yMDA8L2V4aWY6UGl4ZWxYRGltZW5zaW9uPgogICAgICAgICA8ZXhpZjpQaXhlbFlEaW1lbnNpb24+MjAwPC9leGlmOlBpeGVsWURpbWVuc2lvbj4KICAgICAgPC9yZGY6RGVzY3JpcHRpb24+CiAgIDwvcmRmOlJERj4KPC94OnhtcG1ldGE+CiUWbv0AAAaGSURBVHgB7ZldSBVBFMePZlnah0YUhB9BBSUlZpREmUoEUuRTmPbcQ0FGUA/qWwU9+VCEGiGE9lJRCUEJYYgUiESBSmZBhlkY9mWRpamVv4GV7t7d2d3rLb3cHRju3dmZM+f8z+fMxmzevPm3RHGLjWLZleg+AL4FRDkCvgtEuQGIbwG+BUQ5Ar4LRLkB+EHQdwHfBaIcgbhIk//378Dri5iYmGmJ4AjAz58/5devXyFvAoPz5s2T6TA6MTEhY2NjigdoxcXFKXrj4+MyOjoqgMIY3WvTroDpvXv3SkpKSkggsP7Lly9y584dxahXEACfNenp6ZKdnS2ZmZmycuVKWbx4sRr/9u2bDAwMyNOnT+Xx48fy8uVLARQvgMfYXYmh9eTkZLl165YsWbLEK7AB80tLS6W7u1vmzp0bMG73wN4IsmnTJikpKZEdO3bIokWL7Kar8ZGREXn06JFcv35dHj58OGUV2kWTL7UWEBsbqxhxIqJ7jyDQcdswdTR85MgR2b9/v9Kmm7Xz58+X3Nxc1e/fvy/nz5+XV69eSXx8vHa5e860ZOxfIrxb08fkU1NTpbq6Wg4ePOhaePPuu3btkrq6OsnPz3dUYEgAEHTc9uHhYfn+/bsjCGieWIPm8HVdIygawc9u3vLly6WwsFCYq2taF7BaiEAnTpyQoaEhR6HQ/I8fP6S/v18bofH5xMREOXv2rKxevdpqW/n06ZM0NzdLW1ubvH37VrAW1qxdu1by8vJk+/btARbT1dUl586d0+7LRp4BANEXL17I+/fvXfk2IDilJ7R/9OhRycrKshT+9u3bcvHiRXn9+rUCfc6cOWoeVtjR0SGNjY1q7fHjx1XgfP78uZw8eVIGBwcdA69nABRqk/mWiO4luFlKNjlIkFy3bp2K9uY5CFhTUyOXLl1SghPozM3ILE+ePJFjx45JUVGRygLv3r1zFB5aIQFgZmI6z1hUcXGxJCQkBJG5du2a0rybvE60xz3r6+uV4AYwQURNAzMKAL6/YsUKKSgoMLElKoWhfaPqC5pgMYBFWlmJxdSpoZCywNTqaf7B9zds2CDLli0LokRB8/HjRzH8PWhCmAY8WwB+SdVFd4oBmK5uDrQyMjKCRKHEffDgQUBUD5oUpgHPACxYsEDKy8sVALoCh/R3+fJlpUU7EFiflpYWJEpfX5+K4HbrjAUA6NR0PLLWMwBodc+ePU77qvfk7NbWVltNIqBVjf/582cFMHvZNYRHOIKfFRC8M06yOhA8A2DHUDjHrQSyol9ZWanyv9V8hKYeOHXqlDpK24HwTwFwMmGyAKnL3JYuXaqiOSnSinEExjq2bNmizg7m9cYzp1jSq65q9QwAm3/9+lV7PwDTmN+HDx8sBTAYhNabN2+Mx6lfzv/U8pS8uixAFtE13ltZx99rPAOAxg4fPqxqc52G2Rxf1hUkAMU9gbktXLhQHWsbGhqEoGvXdLTt1pjHPQOA2VJjo10dAAinew8jFDkcWjDRpKSkAN4OHDggd+/eVdZmtgJocxq8cuWKrF+/Xlkjpr57927Hc0fAJvBgHnDzDEN0JwGdaEGDKy1y/r59+wKmr1q1SsrKyuT06dPKjcx78Xz16lVl4sQKjtI7d+70DMCMVoJIjDap+YkZ5saNEAcc/NjK3wmEpEG604nTTNt4nnEA8OPOzk65efOmwVPA76FDh6SqqkrWrFmjQKICBQw6oPHML3EDML22kFzA6yZO89FebW2tyun4tLlxxZWTk6OOue3t7epeAMG5EKGS5AZp69atlidKMy3z86wAAH/m+ryiokIuXLhgmdvRMFdcdBpuEYrGzQDMuAsYDOEKvb29yud7enqMYdtfN8JjWU51wKwBAEkJaoBAnXHjxg3HG11bdCZfUEThVhRt5gzy9zqtC4Ceudhwg+rfG3j9z364w5kzZ6SpqUldlW3btk0FOSdaFGnUFffu3ZOWlhZVq5AhdM32yxCLMDM+jXFXb/gcpSufuiiI/nUjuqM949PYxo0bpz6NUUNw5KYg49YZt3n27JkqrVmHNek0b/CuBYBJ5vt3QHFC1SAerl8uTuk0BMMK4QMlIKzx9YlxgPHStC4Aof8trBXzCEanYYlUfkbDZcxuarxz8+sIgBsi/3OOm+jvhZ9ZlQW8MB6uuT4A4UIyUun4FhCpmgsX374FhAvJSKXjW0Ckai5cfPsWEC4kI5WObwGRqrlw8e1bQLiQjFQ6fwAFQqwnNBT71wAAAABJRU5ErkJggg==" width="16" height="16" alt=""><span class="fgw"><span class="fg-lbl">FashionGo</span><span class="fg-sub"></span></span></button><button type="button" class="mi" data-imp="shopify"><span class="src-ic shp"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.4 15.4 5.9l2.1 15.6L3.6 19.2z" fill="#95BF47"/><path d="m15.4 5.9 3 .6 2 14.3-2.9.7z" fill="#5E8E3E"/><path d="M8.2 7c0-2.4 1.3-4.1 2.8-4.1 1.3 0 2.2 1.3 2.5 3.2" fill="none" stroke="#95BF47" stroke-width="1.3"/><path d="M12.7 10.6c-.4-.3-1-.4-1.6-.4-1.2 0-1.9.7-1.9 1.4 0 1.6 3 1.5 3 3.3 0 1.2-1 2-2.4 2-.8 0-1.6-.3-2-.7" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg></span>Shopify</button></div></div></div>
     </div>
     <div class="bar">
       <div class="seg" id="tabs"><button type="button" data-tab="all" class="on">All</button><button type="button" data-tab="active">Active</button><button type="button" data-tab="inactive">Inactive</button></div>
       <div class="vseg" id="views">
-        <button type="button" data-view="grid" class="on" aria-label="Grid view"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg></button>
-        <button type="button" data-view="list" aria-label="List view"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01"/></svg></button>
+        <button type="button" data-view="grid" class="on" aria-label="Grid view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></button>
+        <button type="button" data-view="list" aria-label="List view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></svg></button>
       </div>
     </div>
     <div class="sx" id="sxDr"><div class="body"><section class="screen on" data-screen="items" data-drafts="1">
@@ -2734,15 +2928,15 @@
       <div class="row-a">
         <span class="selall" id="selAll"><button type="button" class="cb" id="selAllCb" aria-label="Select all"></button>Select all</span>
         <div class="acts">
-          <button type="button" class="btn dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="1.5"/><path d="M8 2v12"/></svg>Add item to Linesheet</button>
-          <button type="button" class="btn icon" aria-label="More"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="3.5" cy="8" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="12.5" cy="8" r="1.2"/></svg></button>
+          <button type="button" class="btn dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg>Add item to Linesheet</button>
+          <button type="button" class="btn icon" aria-label="More"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
         </div>
       </div>
       <div class="row-b">
         <div class="filters">
-          <label class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input id="q" placeholder="Search by name, tag, style#..."></label>
+          <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="q" placeholder="Search by name, tag, style#..."></label>
           <div class="dd">
-            <button type="button" class="btn" id="prBtn">$ Price range <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button>
+            <button type="button" class="btn" id="prBtn">$ Price range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
             <div class="menu" id="prMenu" hidden>
               <span class="radio on" data-pf="ws"><i></i>Wholesale Price</span>
               <span class="radio" data-pf="sale"><i></i>Sale Price</span>
@@ -2751,13 +2945,13 @@
               <label for="pMax">Max</label><div class="money">$<input id="pMax" inputmode="decimal"></div>
             </div>
           </div>
-          <button type="button" class="btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>Date range <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button>
-          <div class="dd"><button type="button" class="btn" id="srcBtn"><span id="srcLbl">Source</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button><div class="menu list" id="srcMenu" hidden style="width:200px"><button type="button" class="mi" data-src="">All</button><button type="button" class="mi" data-src="sc">From Shopcord</button><button type="button" class="mi" data-src="shopify">From Shopify</button></div></div>
+          <button type="button" class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Date range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dd"><button type="button" class="btn" id="srcBtn"><span id="srcLbl">Source</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu list" id="srcMenu" hidden style="width:200px"><button type="button" class="mi" data-src="">All</button><button type="button" class="mi" data-src="sc">From Shopcord</button><button type="button" class="mi" data-src="shopify">From Shopify</button></div></div>
           <button type="button" class="btn" id="updBtn">Update needed</button>
-          <button type="button" class="btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5v11M2.5 11L5 13.5 7.5 11M11 13.5v-11M8.5 5L11 2.5 13.5 5"/></svg>Sort <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button>
+          <button type="button" class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>Sort <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
           <button type="button" class="btn ghost" id="clearAll">Clear All</button>
         </div>
-        <button type="button" class="btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8M4.5 7.5L8 11l3.5-3.5M2.5 13.5h11"/></svg>Export <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button>
+        <button type="button" class="btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8M4.5 7.5L8 11l3.5-3.5M2.5 13.5h11"/></svg>Export <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>
       <div id="body"></div>
       <div class="foot"><span class="cnt" id="cnt"></span><div class="pager"><span>‹ Previous</span><span class="cur">1</span><span class="off">Next ›</span></div></div>
@@ -2791,58 +2985,74 @@
   <div class="demo-ctl-pop">
     <div class="sc-head"><b>FashionGo Item Import · 케이스</b><span>피그마 Flow / Edge 번호와 같아요</span></div>
     <div class="sc-list"><div class="sc-group">처음 화면</div>
-<button type="button" class="sc-item" data-case="start"><span class="sc-name">Items 목록</span><span class="sc-sub">아무 케이스도 고르지 않은 기본 상태 (오늘 가져오기 전 · 한 번에 최대 1,000개)</span></button>
-<div class="sc-group">시작점 · W1</div>
-<button type="button" class="sc-item" data-case="w1-coach"><span class="sc-name">W1⓪ 온보딩 직후 코치마크 (제안)</span><span class="sc-sub">FashionGo로 로그인한 벤더에게 한 번만. 화면을 어둡게 하고 다음 할 일을 가리킨다</span></button>
-<button type="button" class="sc-item" data-case="w1-dot"><span class="sc-name">W1⓪′ Skip 뒤 · 버튼에 핑크 점</span><span class="sc-sub">코치마크를 닫아도 가져오기를 시작할 때까지 버튼에 작은 점이 남는다</span></button>
-<button type="button" class="sc-item" data-case="w1-dash"><span class="sc-name">W1① Dashboard · 상품 0개</span><span class="sc-sub">Get Started의 Items 카드가 FashionGo 가져오기로 바뀐다 (PRD 2-1 &quot;검토&quot;)</span></button>
-<button type="button" class="sc-item" data-case="w1-empty"><span class="sc-name">W1② Items · 상품 0개</span><span class="sc-sub">Add Your First Item ▾ 메뉴에 Import from FashionGo</span></button>
-<button type="button" class="sc-item" data-case="w1-menu"><span class="sc-name">W1③ Items › Add New Item ▾</span><span class="sc-sub">기본 위치. IMPORT FROM 아래 FashionGo</span></button>
-<div class="sc-group">Flow 1 · 가져오기 (기본)</div>
-<button type="button" class="sc-item" data-case="f1-pick"><span class="sc-name">③ 상품 고르기</span><span class="sc-sub">아직 가져오지 않은 최신 상품 1,000개가 미리 선택된다</span></button>
+<button type="button" class="sc-item" data-case="start"><span class="sc-name">Items 목록</span><span class="sc-sub">아무 케이스도 고르지 않은 기본 상태 (가져오기 전 · 한 번에 최대 1,000개)</span></button>
+<div class="sc-group">시작점 · Flow 1 ① · Flow 2</div>
+<button type="button" class="sc-item" data-case="w1-menu"><span class="sc-name">① Items › Add New Item ▾</span><span class="sc-sub">기본 위치. IMPORT FROM 아래 FashionGo. 누르면 Collections 화면으로 열린다</span></button>
+<button type="button" class="sc-item" data-case="w1-empty"><span class="sc-name">② Items · 상품 0개</span><span class="sc-sub">Add Your First Item ▾ 메뉴에 Import from FashionGo</span></button>
+<button type="button" class="sc-item" data-case="w1-dash"><span class="sc-name">D1 · Dashboard · 상품 0개</span><span class="sc-sub">Get Started의 Items 카드가 FashionGo 가져오기로 바뀐다 (PRD 2-1 &quot;검토&quot;)</span></button>
+<button type="button" class="sc-item" data-case="w1-coach"><span class="sc-name">D2 · 온보딩 직후 코치마크 (제안)</span><span class="sc-sub">FashionGo로 로그인한 벤더에게 한 번만. 화면을 어둡게 하고 다음 할 일을 가리킨다</span></button>
+<button type="button" class="sc-item" data-case="w1-dot"><span class="sc-name">D3 · Skip 뒤 · 버튼에 핑크 점 (제안)</span><span class="sc-sub">코치마크를 닫아도 가져오기를 시작할 때까지 버튼에 작은 점이 남는다</span></button>
+<div class="sc-group">A · Flow C1 · 컬렉션으로 가져오기</div>
+<button type="button" class="sc-item" data-case="fc-pick"><span class="sc-name">③ Collections 고르기 (기본)</span><span class="sc-sub">창이 처음 열리는 화면. 상품 없이 컬렉션만 한 줄씩, 처음엔 전부 선택(합이 1,000개를 넘으면 Edge C3)</span></button>
+<button type="button" class="sc-item" data-case="fc-review"><span class="sc-name">④ 확인 · Active / Inactive · Update</span><span class="sc-sub">이미 Shopcord에 있는 상품은 Update가 기본</span></button>
+<button type="button" class="sc-item" data-case="fc-run"><span class="sc-name">⑤ 가져오는 중</span><span class="sc-sub">All items와 같은 화면</span></button>
+<button type="button" class="sc-item" data-case="fc-done"><span class="sc-name">⑥ 완료 · 업데이트 포함</span><span class="sc-sub">새 상품 + 업데이트한 상품(Update 기본) · 리포트</span></button>
+<div class="sc-group">A · Flow C2 · 업데이트 — 이미 Shopcord에 있는 상품</div>
+<button type="button" class="sc-item" data-case="fc-upd"><span class="sc-name">4a 확인 · Skip을 고르면</span><span class="sc-sub">이미 Shopcord에 있는 상품은 건너뛰고 Shopcord 버전을 둔다</span></button>
+<button type="button" class="sc-item" data-case="fc-upd-done"><span class="sc-name">6a 완료 · Skip</span><span class="sc-sub">새 상품만 가져오고, 이미 있는 상품은 Shopcord 버전 그대로</span></button>
+<div class="sc-group">A · Edge C1 · 컬렉션 일부 풀기</div>
+<button type="button" class="sc-item" data-case="e1-col"><span class="sc-name">E5 · 처음엔 전부 선택</span><span class="sc-sub">상품 없이 컬렉션 목록만(Shopify 가져오기와 같은 모양)</span></button>
+<button type="button" class="sc-item" data-case="e1-col-pick"><span class="sc-name">E5b · 두 개 풀기</span><span class="sc-sub">체크를 풀면 그 컬렉션 상품이 빠진다</span></button>
+<div class="sc-group">A · Edge C3 · 컬렉션 상품이 1,000개 넘음</div>
+<button type="button" class="sc-item" data-case="e10-colover"><span class="sc-name">E11 · 통째로 들어가는 컬렉션만</span><span class="sc-sub">컬렉션은 통째로만. 최신순으로 통째로 들어가는 컬렉션만 담고, 안 들어가는 컬렉션은 비활성</span></button>
+<button type="button" class="sc-item" data-case="e10-colover-tick"><span class="sc-name">E11b · 최신 컬렉션 하나를 풀면</span><span class="sc-sub">하나를 풀면 자리가 생겨, 통째로 들어가는 오래된 컬렉션을 다시 고를 수 있다</span></button>
+<button type="button" class="sc-item" data-case="e10-colover-review"><span class="sc-name">E11c · 확인</span><span class="sc-sub">통째로 담은 만큼(1,000 이하) · 고른 컬렉션 수</span></button>
+<div class="sc-group">A · Flow C3 · 그 밖의 결과</div>
+<button type="button" class="sc-item" data-case="fc-all"><span class="sc-name">6a 전부 성공</span><span class="sc-sub">Fall Drop 1 컬렉션 하나(29개)만 골라 실패 0 (12/10)</span></button>
+<button type="button" class="sc-item" data-case="fc-inactive"><span class="sc-name">6b Inactive로 가져옴</span><span class="sc-sub">확인 화면에서 Inactive를 고른 경우</span></button>
+<button type="button" class="sc-item" data-case="fc-toast"><span class="sc-name">6c 창을 닫은 뒤 완료 토스트</span><span class="sc-sub">어느 화면에 있든 오른쪽 위에 뜬다</span></button>
+<div class="sc-group">A · Edge C2 · 다른 사람이 먼저 시작</div>
+<button type="button" class="sc-item" data-case="fc-two"><span class="sc-name">E9 · Import already in progress</span><span class="sc-sub">컬렉션 확인 화면(777개 · 20개 컬렉션)에서 Start import를 누르면 모달로 알린다 (12/10)</span></button>
+<div class="sc-group">A · Edge C4 · 컬렉션이 없는 벤더</div>
+<button type="button" class="sc-item" data-case="e12-nocol"><span class="sc-name">E12 · Collections 비활성 · All items로 열림</span><span class="sc-sub">컬렉션이 하나도 없으면 Collections 버튼이 비활성이고, 창은 All items로 열린다 (12/10)</span></button>
+<div class="sc-group">B · Flow 1 · All items로 가져오기</div>
+<button type="button" class="sc-item" data-case="f1-pick"><span class="sc-name">③ All items 고르기</span><span class="sc-sub">All items로 바꾸면 아직 가져오지 않은 최신 상품 1,000개가 미리 선택된다</span></button>
 <button type="button" class="sc-item" data-case="f1-review"><span class="sc-name">④ 확인 · Active / Inactive</span><span class="sc-sub">Continue 다음. 상태를 고르고 Start import</span></button>
 <button type="button" class="sc-item" data-case="f1-run"><span class="sc-name">⑤ 가져오는 중</span><span class="sc-sub">같은 창에서 진행. ×로 닫아도 계속 돈다 (데모는 느리게)</span></button>
 <button type="button" class="sc-item" data-case="f1-done"><span class="sc-name">⑥ 완료 · 일부 실패 + 리포트</span><span class="sc-sub">실패 이유별 개수와 Download report, 오른쪽 위 완료 토스트</span></button>
-<button type="button" class="sc-item" data-case="f1-hist"><span class="sc-name">⑦ Bulk file upload › History</span><span class="sc-sub">History는 결과만 보여 준다</span></button>
-<div class="sc-group">Flow 2 · 처음 가져오기 (상품 0개)</div>
-<button type="button" class="sc-item" data-case="f2-pick"><span class="sc-name">3L 상품 고르기 · 최신 1,000개 미리 선택</span><span class="sc-sub">한 번에 최대 1,000개, 나머지는 다음 날</span></button>
-<div class="sc-group">Flow 3 · 덮어쓰기</div>
-<button type="button" class="sc-item" data-case="f3-pick"><span class="sc-name">3a Imported 상품을 체크</span><span class="sc-sub">이미 가져온 상품을 고르면 확인 화면에서 덮어쓸지 고른다</span></button>
-<button type="button" class="sc-item" data-case="f3-consent"><span class="sc-name">4a 확인 · 덮어쓰기 선택</span><span class="sc-sub">기본은 Don’t overwrite(건너뜀). 컨센트 없이 시작할 수 있다</span></button>
-<button type="button" class="sc-item" data-case="f3-over"><span class="sc-name">4a′ Overwrite를 고르면 컨센트</span><span class="sc-sub">체크하기 전에는 Start import가 꺼져 있다</span></button>
-<div class="sc-group">Flow 4 · 취소 — 가져온 건 남김</div>
-<button type="button" class="sc-item" data-case="f4-confirm"><span class="sc-name">5a Cancel 확인 (멈춤)</span><span class="sc-sub">Cancel을 누르면 곧바로 멈추고 확인 창</span></button>
-<button type="button" class="sc-item" data-case="f4-done"><span class="sc-name">5c 취소 결과</span><span class="sc-sub">이미 가져온 상품은 남는다</span></button>
-<div class="sc-group">Flow 5 · 취소하면서 새 상품 삭제</div>
-<button type="button" class="sc-item" data-case="f5-confirm"><span class="sc-name">5b 삭제 옵션 체크</span><span class="sc-sub">덮어쓴 상품은 되돌릴 수 없고 오늘 한도는 안 돌아온다</span></button>
-<button type="button" class="sc-item" data-case="f5-done"><span class="sc-name">5d 삭제 결과</span><span class="sc-sub">이번에 새로 만든 상품을 지운 결과</span></button>
-<div class="sc-group">Flow 6 · 오늘 이미 가져왔을 때</div>
-<button type="button" class="sc-item" data-case="f6-daily"><span class="sc-name">하루 1건 · 다음 날 다시</span><span class="sc-sub">Next import after 12:00 AM PT</span></button>
-<button type="button" class="sc-item" data-case="f6-menu"><span class="sc-name">메뉴 · Available after 12:00 AM PT</span><span class="sc-sub">버튼은 숨기지 않고 언제 다시 되는지 알린다 (2-2)</span></button>
-<div class="sc-group">Flow 7 · 그 밖의 결과</div>
+<button type="button" class="sc-item" data-case="f1-hist"><span class="sc-name">⑦ Upload &amp; Import History</span><span class="sc-sub">결과와 리포트. 진행 중에는 Pending</span></button>
+<div class="sc-group">B · Flow 2 · 처음 가져오기 (상품 0개)</div>
+<button type="button" class="sc-item" data-case="f2-pick"><span class="sc-name">3L 상품 고르기 · 최신 1,000개 미리 선택</span><span class="sc-sub">한 번에 최대 1,000개, 나머지는 이번 가져오기가 끝나면 이어서</span></button>
+<div class="sc-group">B · Flow 3 · 업데이트 — 가져온 상품을 고르면</div>
+<button type="button" class="sc-item" data-case="f3-pick"><span class="sc-name">3a Imported 상품을 체크</span><span class="sc-sub">이미 가져온 상품을 고르면 확인 화면에서 업데이트할지 고른다</span></button>
+<button type="button" class="sc-item" data-case="f3-consent"><span class="sc-name">4a 확인 · Update (기본)</span><span class="sc-sub">Update | Skip 중 Update가 기본. 동의 체크 없이 바로 시작</span></button>
+<button type="button" class="sc-item" data-case="f3-over"><span class="sc-name">4b Skip을 고르면</span><span class="sc-sub">이미 있는 상품은 건너뛰고 Shopcord 버전을 둔다</span></button>
+<div class="sc-group">B · Flow 4 · 그 밖의 결과</div>
 <button type="button" class="sc-item" data-case="f7-all"><span class="sc-name">6a 전부 성공</span><span class="sc-sub">실패 0</span></button>
 <button type="button" class="sc-item" data-case="f7-inactive"><span class="sc-name">6b Inactive로 가져옴</span><span class="sc-sub">확인 화면에서 Inactive를 고른 경우</span></button>
 <button type="button" class="sc-item" data-case="f7-toast"><span class="sc-name">6c 창을 닫은 뒤 완료 토스트</span><span class="sc-sub">어느 화면에 있든 오른쪽 위에 뜬다</span></button>
-<div class="sc-group">Flow 8 · 가져오는 동안</div>
-<button type="button" class="sc-item" data-case="f8-menu"><span class="sc-name">8a Add New Item ▾ · Import in progress</span><span class="sc-sub">누르면 새 가져오기가 아니라 진행 창을 다시 연다</span></button>
-<button type="button" class="sc-item" data-case="f8-bulk"><span class="sc-name">8b Add Bulk Item 막힘</span><span class="sc-sub">엑셀 업로드는 끝날 때까지 기다린다 (1-6)</span></button>
-<div class="sc-group">Edge Cases</div>
-<button type="button" class="sc-item" data-case="e1-menu"><span class="sc-name">Edge 1 · Which items 메뉴</span><span class="sc-sub">PRD 드롭다운 그대로</span></button>
-<button type="button" class="sc-item" data-case="e1-12"><span class="sc-name">Edge 1 · 최근 12개월</span><span class="sc-sub">기간 안의 상품 중 최신순으로 한도만큼</span></button>
-<button type="button" class="sc-item" data-case="e1-custom"><span class="sc-name">Edge 1 · 직접 지정 (달력)</span><span class="sc-sub">Custom date range</span></button>
-<button type="button" class="sc-item" data-case="e1-list"><span class="sc-name">Edge 1 · 목록에서 고르기</span><span class="sc-sub">미리 선택 없이 직접 체크</span></button>
+<div class="sc-group">B · Flow 5 · 가져오는 동안 (C4도 같음)</div>
+<button type="button" class="sc-item" data-case="f8-menu"><span class="sc-name">7a Add New Item ▾ · FashionGo 비활성</span><span class="sc-sub">가져오는 동안 FashionGo 줄만 눌리지 않는다. Add Bulk Item은 그대로 쓸 수 있다 (12/01 개발 확인)</span></button>
+<div class="sc-group">B · Edge 1 – 7</div>
+<button type="button" class="sc-item" data-case="e1-search"><span class="sc-name">Edge 1 · All items 검색</span><span class="sc-sub">상품명이나 Style #로 찾는다. 선택은 그대로</span></button>
 <button type="button" class="sc-item" data-case="e2-sort"><span class="sc-name">Edge 2 · Sort 메뉴</span><span class="sc-sub">보이는 순서만 바꾸고 선택은 유지</span></button>
-<button type="button" class="sc-item" data-case="e3-search"><span class="sc-name">Edge 3 · Style # 여러 개 붙여넣기</span><span class="sc-sub">찾은 것 · 못 찾은 Style # 표시</span></button>
+<button type="button" class="sc-item" data-case="e3-search"><span class="sc-name">Edge 3 · All items 검색 · Style # 여러 개 붙여넣기</span><span class="sc-sub">찾은 것 · 못 찾은 Style # 표시</span></button>
 <button type="button" class="sc-item" data-case="e4-over"><span class="sc-name">Edge 4 · 1,000개보다 많이 체크</span><span class="sc-sub">1,000개까지만 체크되고 안내가 나온다</span></button>
-<button type="button" class="sc-item" data-case="e5-removed"><span class="sc-name">Edge 5 · Removed 상품 다시 가져오기</span><span class="sc-sub">Shopcord에서 지운 상품은 다시 가져올 수 있는 상품 — 미리 선택되고 새 상품으로 만든다</span></button>
-<button type="button" class="sc-item" data-case="e6-upload"><span class="sc-name">Edge 6 · Bulk file upload › Upload 탭</span><span class="sc-sub">기존(as-is) 화면</span></button>
-<button type="button" class="sc-item" data-case="e7-page"><span class="sc-name">Edge 7 · Items 12개씩 페이지</span><span class="sc-sub">PRD 참고 — 가져온 뒤 상품이 많을 때 아래 페이지</span></button>
-<button type="button" class="sc-item" data-case="e8-two"><span class="sc-name">Edge 8 · 탭 두 개로 동시 시작 (제안)</span><span class="sc-sub">서버가 벤더당 1건을 막을 때의 제안 토스트. View history → Upload History</span></button></div>
+<button type="button" class="sc-item" data-case="e5-removed"><span class="sc-name">Edge 5 · 지운 상품 다시 가져오기</span><span class="sc-sub">Shopcord에서 지운 상품은 미리 선택되지 않는다. 벤더가 체크하면 새 상품으로 가져온다(PRD v1.1 3-3)</span></button>
+<button type="button" class="sc-item" data-case="e8-two"><span class="sc-name">Edge 6 · 다른 사람이 먼저 시작</span><span class="sc-sub">창을 열어 둔 사이 다른 직원이 먼저 가져오기를 시작하면, Start import에서 모달로 알린다</span></button>
+<button type="button" class="sc-item" data-case="e9-pageall"><span class="sc-name">Edge 7 · 이 페이지 50개 전체 선택 · 해제</span><span class="sc-sub">표 머리 체크박스로 지금 페이지만 한 번에 해제하거나 다시 선택. 새 상품은 1,000개까지만</span></button>
+<div class="sc-group">참고 · 취소 (피그마에는 없음 · 가져오는 시간 개발 확인 뒤 결정)</div>
+<button type="button" class="sc-item" data-case="f1-hist-stop"><span class="sc-name">History에서 Cancel import</span><span class="sc-sub">진행 중인 줄에서도 멈출 수 있다(PRD v1.1 2-5). 같은 취소 창</span></button>
+<button type="button" class="sc-item" data-case="f4-confirm"><span class="sc-name">Cancel 확인 (멈춤)</span><span class="sc-sub">Cancel을 누르면 곧바로 멈추고 확인 창</span></button>
+<button type="button" class="sc-item" data-case="f4-done"><span class="sc-name">취소 결과 · 가져온 건 남김</span><span class="sc-sub">이미 가져온 상품은 남는다</span></button>
+<button type="button" class="sc-item" data-case="f5-confirm"><span class="sc-name">삭제 옵션 체크</span><span class="sc-sub">덮어쓴 상품은 되돌릴 수 없다</span></button>
+<button type="button" class="sc-item" data-case="f5-done"><span class="sc-name">삭제 결과</span><span class="sc-sub">이번에 새로 만든 상품을 지운 결과</span></button></div>
     <div hidden>
     <div class="demo-ctl-title">FASHIONGO IMPORT</div>
-    <button class="demo-ctl-item is-current" type="button" data-fgs="normal"><span class="demo-ctl-check"></span><span>보통<small>오늘 가져오기 전 · 한 번에 1,000개</small></span></button>
-    <button class="demo-ctl-item" type="button" data-fgs="daily"><span class="demo-ctl-check"></span><span>오늘 이미 가져옴<small>하루 1건 · 00:00 PT에 다시</small></span></button>
+    <button class="demo-ctl-item is-current" type="button" data-fgs="normal"><span class="demo-ctl-check"></span><span>보통<small>한 번에 1,000개</small></span></button>
     <button class="demo-ctl-item" type="button" data-fgs="leadfirst"><span class="demo-ctl-check"></span><span>처음 가져오기<small>가져온 상품 0개</small></span></button>
+    <button class="demo-ctl-item" type="button" data-fgs="colbig"><span class="demo-ctl-check"></span><span>컬렉션 1,000개 초과<small>오래된 컬렉션은 다음에</small></span></button>
+    <button class="demo-ctl-item" type="button" data-fgs="nocol"><span class="demo-ctl-check"></span><span>컬렉션 0개<small>Collections 비활성 · All items로 열림</small></span></button>
     <button class="demo-ctl-item" type="button" data-fgs="empty"><span class="demo-ctl-check"></span><span>상품 0개 (빈 Items)<small>PRD W1② · Add Your First Item</small></span></button>
     <p class="demo-ctl-note" id="demoNote" hidden></p></div>
   </div>
@@ -2946,7 +3156,7 @@
       body.innerHTML = '<div class="grid">' + items.slice(0, PAGE).map(function (it) {
         var s = stored(it), k = key(it), on = !!state.sel[k];
         return '<article class="card' + (on ? ' sel' : '') + '" data-key="' + esc(k) + '"><div class="thumb" style="background-image:url(\'' + IMG[it.img] + '\')"><button type="button" class="cb' + (on ? ' on' : '') + '" data-k="' + esc(k) + '">' + (on ? CHK : '') + '</button>' + caseNo(it) + '<span class="st">' + stBadge(it) + '</span>' + srcIc(it, 'src') + '</div>' +
-          '<div class="cbody">' + (it.name ? '<div class="nm">' + esc(it.name) + '</div>' : '') + (it.style ? '<div class="nm">' + esc(it.style) + '</div>' : '') +
+          '<div class="cbody">' + (it.name ? '<div class="nm nmn">' + esc(it.name) + '</div>' : '') + (it.style ? '<div class="nm">' + esc(it.style) + '</div>' : '') +
           '<div class="pr"><div><span>Wholesale</span><b>' + showP(s.ws, s.wsMany) + '</b></div>' + (s.sale != null ? '<div class="sale"><span>Sale</span><b>' + showP(s.sale, s.saleMany) + '</b></div>' : '') + '</div>' +
           '<div class="opt">' + optLine(it.o1) + optLine(it.o2) + '</div><div class="badges">' + avBadges(it) + '</div></div></article>';
       }).join('') + '</div>';
@@ -2990,7 +3200,7 @@
   function edShow() { void edFrame.offsetWidth; document.documentElement.classList.add('ed-open'); }
   function openEd() {
     edFrame.classList.remove('is-wide');
-    edFrame.onload = function () { edFrame.onload = null; decorateEd(window.__edItem); edShow(); };
+    edFrame.onload = function () { edFrame.onload = null; decorateEd(window.__edItem); edPv(); edShow(); };
     // 공유 파일 안(iframe srcdoc)에선 640 화면을 바깥 파일에서 받아 온다
     if (window.__SHARE_PAGE) window.parent.postMessage({ type: 'share-src', page: 'admin' }, '*');
     else if (edFrame.getAttribute('src')) edFrame.contentWindow.location.reload(); // 열 때마다 처음 값으로
@@ -3031,7 +3241,7 @@
      FashionGo — PRD v0.6 그대로: 가져온 상품에 출처 표시 없음(3-2) · 고르기(W2) · 확인(W3) · 진행/결과는 Bulk Upload History(2-7) */
   IMG[-1] = '';
   var PAGE = 12; /* PRD 참고: Items 목록은 한 페이지에 12개 */
-  var SHP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#95BF47"/><path d="M8.6 8.2c0-2 1.1-3.6 2.5-3.6s2.5 1.6 2.5 3.6" fill="none" stroke="#fff" stroke-width="1.3"/><path d="M6.2 8.3h11.6l-1 11.2H7.2z" fill="#fff"/><path d="M13.6 11.6c-.4-.3-1-.5-1.6-.5-1 0-1.6.5-1.6 1.2 0 1.4 2.9 1.2 2.9 2.9 0 1.1-.9 1.8-2.1 1.8-.7 0-1.4-.2-1.8-.6" fill="none" stroke="#95BF47" stroke-width="1.3" stroke-linecap="round"/></svg>';
+  var SHP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.4 15.4 5.9l2.1 15.6L3.6 19.2z" fill="#95BF47"/><path d="m15.4 5.9 3 .6 2 14.3-2.9.7z" fill="#5E8E3E"/><path d="M8.2 7c0-2.4 1.3-4.1 2.8-4.1 1.3 0 2.2 1.3 2.5 3.2" fill="none" stroke="#95BF47" stroke-width="1.3"/><path d="M12.7 10.6c-.4-.3-1-.4-1.6-.4-1.2 0-1.9.7-1.9 1.4 0 1.6 3 1.5 3 3.3 0 1.2-1 2-2.4 2-.8 0-1.6-.3-2-.7" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>';
   function srcIc(it, cls) { return it.src === 'shopify' ? '<span class="src-ic shp ' + (cls || '') + '" title="Synced with Shopify">' + SHP_SVG + '</span>' : ''; }
   FLOW[2].src = 'shopify'; FLOW[4].src = 'shopify'; FLOW[5].src = 'shopify'; FLOW[5].upd = 1;
   FLOW.push(
@@ -3192,7 +3402,33 @@
 
   /* ── 드로어(as-is 640): 누른 상품 값 + Shopify 상품이면 확정본 박스 ── */
   document.addEventListener('click', function (e) { var r = e.target.closest('#body [data-key]'); if (r && !e.target.closest('button')) window.__edItem = findKey(r.dataset.key); }, true);
-  var SHP_BOX = "<div class=\"shp-box au-row\" data-drawer-mode=\"item\" data-drawer-linked><div class=\"shp-hd\"><svg class=\"shp-ico\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#95BF47\"/><path d=\"M8.6 8.2c0-2 1.1-3.6 2.5-3.6s2.5 1.6 2.5 3.6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.3\"/><path d=\"M6.2 8.3h11.6l-1 11.2H7.2z\" fill=\"#fff\"/><path d=\"M13.6 11.6c-.4-.3-1-.5-1.6-.5-1 0-1.6.5-1.6 1.2 0 1.4 2.9 1.2 2.9 2.9 0 1.1-.9 1.8-2.1 1.8-.7 0-1.4-.2-1.8-.6\" fill=\"none\" stroke=\"#95BF47\" stroke-width=\"1.3\" stroke-linecap=\"round\"/></svg><div><div class=\"shp-t\"><span data-shp-title>Synced</span> <span class=\"shp-pill\" data-shp-pill>Active on Shopify</span></div><div class=\"shp-s\">mystore.myshopify.com<span class=\"hidden\" data-shp-st>Active on Shopify</span></div></div><a class=\"link ext shp-lk\" href=\"#\" onclick=\"return false\" title=\"Open in Shopify\" aria-label=\"Open in Shopify\">Open Shopify</a></div><div class=\"shp-iss\" data-shp-iss></div><button type=\"button\" class=\"shp-more\" data-shp-more aria-expanded=\"false\"><span class=\"shp-car\">\u25b8</span> Manage sync</button><div class=\"shp-mg kv-closed\"><div class=\"shp-row shp-sync\"><div class=\"au-main\"><div class=\"au-t\">Update from Shopify automatically</div></div><button class=\"switch\" role=\"switch\" aria-checked=\"true\" data-switch data-item-sync aria-label=\"Update from Shopify automatically\"></button></div><div class=\"shp-kvp\"><div data-on><p class=\"k1\">Updates name, description, tags, options and status.</p><p>Prices aren't synced, so changes you make here are kept.</p></div><div class=\"hidden\" data-off><p class=\"k1\">Only status updates from Shopify.</p><p>Changes you make here are kept.</p></div></div></div></div>";
+  var SHP_BOX = "<div class=\"shp-box au-row\" data-drawer-mode=\"item\" data-drawer-linked><div class=\"shp-hd\"><svg class=\"shp-ico\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path d=\"M5 7.4 15.4 5.9l2.1 15.6L3.6 19.2z\" fill=\"#95BF47\"/><path d=\"m15.4 5.9 3 .6 2 14.3-2.9.7z\" fill=\"#5E8E3E\"/><path d=\"M8.2 7c0-2.4 1.3-4.1 2.8-4.1 1.3 0 2.2 1.3 2.5 3.2\" fill=\"none\" stroke=\"#95BF47\" stroke-width=\"1.3\"/><path d=\"M12.7 10.6c-.4-.3-1-.4-1.6-.4-1.2 0-1.9.7-1.9 1.4 0 1.6 3 1.5 3 3.3 0 1.2-1 2-2.4 2-.8 0-1.6-.3-2-.7\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linecap=\"round\"/></svg><div><div class=\"shp-t\"><span data-shp-title>Synced</span> <span class=\"shp-pill\" data-shp-pill>Active on Shopify</span></div><div class=\"shp-s\">mystore.myshopify.com<span class=\"hidden\" data-shp-st>Active on Shopify</span></div></div><a class=\"link ext shp-lk\" href=\"#\" onclick=\"return false\" title=\"Open in Shopify\" aria-label=\"Open in Shopify\">Open Shopify</a></div><div class=\"shp-iss\" data-shp-iss></div><button type=\"button\" class=\"shp-more\" data-shp-more aria-expanded=\"false\"><span class=\"shp-car\">\u25b8</span> Manage sync</button><div class=\"shp-mg kv-closed\"><div class=\"shp-row shp-sync\"><div class=\"au-main\"><div class=\"au-t\">Update from Shopify automatically</div></div><button class=\"switch\" role=\"switch\" aria-checked=\"true\" data-switch data-item-sync aria-label=\"Update from Shopify automatically\"></button></div><div class=\"shp-kvp\"><div data-on><p class=\"k1\">Updates name, description, tags, options and status.</p><p>Prices aren't synced, so changes you make here are kept.</p></div><div class=\"hidden\" data-off><p class=\"k1\">Only status updates from Shopify.</p><p>Changes you make here are kept.</p></div></div></div></div>";
+  /* 12/09 사용자 "미리보기 저렇게 뜨면 안돼 두번째처럼" — 드로어(640 iframe) 안에선 사진 미리보기가 드로어 밖으로 못 나가 사진 목록을 가린다.
+     단독 화면처럼 드로어 왼쪽 16px 바깥에 띄우도록 iframe 안 미리보기(#imgPreview)를 바깥 화면으로 옮겨 보여준다. 백업 integ_v3.js.bak_20261209_pv.js */
+  var edPvEl = null;
+  function edPv() {
+    try {
+      var d = edFrame.contentDocument, inner = d && d.getElementById('imgPreview'); if (!inner || inner.__pvHooked) return; inner.__pvHooked = 1;
+      var st = d.createElement('style'); st.textContent = '#imgPreview{display:none!important}'; d.head.appendChild(st);
+      if (!edPvEl) {
+        edPvEl = document.createElement('div'); edPvEl.className = 'ed-pv';
+        edPvEl.style.cssText = 'position:fixed;width:288px;height:432px;background:#fff center/cover no-repeat;border:1px solid #e5e5e5;border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.20);pointer-events:none;z-index:302;opacity:0;transition:opacity .12s;left:0;top:0';
+        document.body.appendChild(edPvEl);
+      }
+      var sync = function () {
+        var on = inner.classList.contains('is-visible') && document.documentElement.classList.contains('ed-open');
+        if (on) {
+          var fr = edFrame.getBoundingClientRect(), t = parseFloat(inner.style.top) || 8;
+          edPvEl.style.backgroundImage = inner.style.backgroundImage;
+          edPvEl.style.left = Math.max(8, fr.left - 288 - 16) + 'px';
+          edPvEl.style.top = Math.min(window.innerHeight - 442, Math.max(8, fr.top + t)) + 'px';
+        }
+        edPvEl.style.opacity = on ? 1 : 0;
+      };
+      new MutationObserver(sync).observe(inner, { attributes: true, attributeFilter: ['class', 'style'] });
+    } catch (err) {}
+  }
+  document.addEventListener('click', function () { if (edPvEl && !document.documentElement.classList.contains('ed-open')) edPvEl.style.opacity = 0; }, true);
   function decorateEd(it) {
     try {
       var d = edFrame.contentDocument; if (!d || !it) return; var b = d.querySelector('.drawer-body'); if (!b) return;
@@ -3234,12 +3470,21 @@
      W2 고르기 · W3 확인 · 진행/결과 = Bulk Upload History. 한도 1-1~1-6, 덮어쓰기 3-4, 예외 4-1~4-4.
      숫자(일 한도 · 보유 한도 · 기간 선택지 · 행 수)는 PRD의 논의용 예시 값 */
   var TODAY = new Date(2026, 10, 24);
-  /* 2026-11-24 결정: 구독 여부(LEAD · 구독)에 따른 보유 한도는 없앰. 한 번에 최대 1,000개, 벤더당 하루 1건(PM Decision Brief v0.2의 방식). 11/24엔 500이었다가 11/30 개발과 협의해 1,000으로 */
-  var FGL = { cap: 1000, doneToday: false, perPage: 50 };
+  /* 2026-11-24 결정: 구독 여부(LEAD · 구독)에 따른 보유 한도는 없앰. 한 번에 최대 1,000개. 11/24엔 500이었다가 11/30 개발과 협의해 1,000으로
+     12/02: 개발 확인 — 하루 1건 제한은 없앰. 한 번에 1,000개만 지키면 끝나는 대로 다음 가져오기를 바로 할 수 있다 */
+  var FGL = { cap: 1000, perPage: 50 };
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function fdate(d) { return MON[d.getMonth()] + ' ' + String(d.getDate()).padStart(2, '0') + ', ' + d.getFullYear(); }
   function fnum(n) { return n.toLocaleString('en-US'); }
   /* FG 상품(목업) 4,860개 — 앞 4개는 PRD W2 예시 그대로 */
+  /* 12/09 사용자: 컬렉션당 상품 최대 1,000개, 벤더당 컬렉션 최대 20개 → 여러 개 고르면 1,000개를 넘을 수 있다(Edge C3). 기본 목업 데이터는 1,000개 이하, 데모 '컬렉션 1,000개 초과'에서 넘는다 */
+  var COLNM = ['Holiday 2026', 'New Arrivals', 'Fall Drop 2', 'Fall Drop 1', 'Back to School', 'Summer Sale', 'Summer 2026', 'Denim Shop', 'Resort 2026', 'Spring 2026', 'Valentine’s Day', 'Winter Basics', 'Holiday 2025', 'Fall 2025', 'Dresses Edit', 'Outerwear', 'Knitwear', 'Gift Shop', 'Basics', 'Best Sellers'];
+  var COLDEF = COLNM.map(function (nm, j) {
+    if (nm === 'Best Sellers') return [nm, function (i) { return i % 16 === 4 && i <= 4 + 16 * 39; }]; /* 모두 이미 가져온 상품 */
+    if (nm === 'Basics') return [nm, function (i) { return i >= 9 && (i - 9) % 41 === 0 && i <= 9 + 41 * 47; }]; /* 여러 시즌에 흩어짐 */
+    var st = j * 110, n = 50 - (j * 7) % 22;
+    return [nm, function (i) { return i >= st && (i - st) % 2 === 1 && i < st + n * 2; }];
+  });
   var FG = (function () {
     var A = ['Ribbed', 'Wide Leg', 'Floral Smocked', 'Cropped', 'Linen', 'Satin', 'Pleated', 'Oversized', 'Puff Sleeve', 'Cable Knit', 'Washed Denim', 'Quilted', 'Tie Front', 'Button Down', 'Halter', 'Wrap', 'Ruched', 'Utility', 'Distressed', 'Seamless'];
     var B = ['Knit Tank Top', 'Denim Pants', 'Midi Dress', 'Puffer Vest', 'Shirt', 'Slip Dress', 'Tennis Skirt', 'Hoodie', 'Blouse', 'Cardigan', 'Jacket', 'Maxi Dress', 'Crop Top', 'Shorts', 'Jumpsuit', 'Trousers', 'Sweater', 'Graphic Tee', 'Romper', 'Blazer'];
@@ -3250,20 +3495,34 @@
       { nm: 'Cropped Puffer Vest', st: 'LB-J0730', act: new Date(2026, 10, 5), ws: 24, rem: 1 }
     ];
     for (var i = 4; i < 4860; i++) {
-      var x = { nm: A[i % A.length] + ' ' + B[(i * 7) % B.length], st: 'LB-' + P[i % 8] + String(1000 + (i * 37) % 9000), act: new Date(2026, 10, 5 - Math.floor((i - 3) * 0.15)), ws: Math.round((6 + (i * 13) % 40) * 2) / 2 };
+      var x = { b: B[(i * 7) % B.length], nm: A[i % A.length] + ' ' + B[(i * 7) % B.length], st: 'LB-' + P[i % 8] + String(1000 + (i * 37) % 9000), act: new Date(2026, 10, 5 - Math.floor((i - 3) * 0.15)), ws: Math.round((6 + (i * 13) % 40) * 2) / 2 };
       if (i % 300 === 5) x.nm = 'Oversized Washed Cotton Graphic Crewneck Sweatshirt With Contrast Stitching Detail';
       if (i % 500 === 7) x.nm = '';
       if (i % 523 === 11) x.c = 34;
       if (i % 457 === 13) x.ws = 0; /* PRD 대응표: 도매가가 없거나 0이면 가져오지 않음(4-3) */
       out.push(x);
     }
-    out.forEach(function (x, i) { x.id = 'fg' + (900000 - i); x.c = x.c || 2 + i % 5; x.s = 3 + i % 4; x.img = i % 8; });
+    out.forEach(function (x, i) { x.id = 'fg' + (900000 - i); x.c = x.c || 2 + i % 5; x.s = 3 + i % 4; x.img = i % 8;
+      /* 12/02: FG 표준 카테고리(3단계 중 2단계까지 표시) · 벤더 Collection(여러 개) — 목업용 */
+      var b = (x.b || x.nm || '').toLowerCase();
+      x.cat = /dress/.test(b) ? 'Dresses' : /pants|skirt|shorts|trousers/.test(b) ? 'Bottoms' : /vest|jacket|blazer|coat/.test(b) ? 'Outerwear' : /hoodie|cardigan|sweater|sweatshirt/.test(b) ? 'Sweaters' : /jumpsuit|romper/.test(b) ? 'Jumpsuits & Rompers' : 'Tops';
+      /* 12/08: 벤더 Collection(목업용). 대부분 시즌 단위(활성화일 구간), Gift Shop · Basics는 흩어져 있고, Best Sellers는 모두 가져온 상품 */
+      x.cols = COLDEF.filter(function (d) { return d[1](i); }).map(function (d) { return d[0]; }); });
     return out;
   })();
+  /* 12/09 사용자: 컬렉션 상품 합이 1,000을 넘을 수도 있다 → 데모 '컬렉션 1,000개 초과'에서 컬렉션을 크게(58~80개) 만든다 */
+  function setColData(big) {
+    if (big === 'none') { FG.forEach(function (x) { x.cols = []; }); return; } /* 12/10 데모: 컬렉션이 하나도 없는 벤더 */
+    var defs = COLNM.map(function (nm, j) {
+      if (nm === 'Best Sellers' || nm === 'Basics') return COLDEF[j];
+      var st = big ? j * 170 : j * 110, n = big ? 80 - (j * 7) % 22 : 50 - (j * 7) % 22;
+      return [nm, function (i) { return i >= st && (i - st) % 2 === 1 && i < st + n * 2; }];
+    });
+    FG.forEach(function (x, i) { x.cols = defs.filter(function (d) { return d[1](i); }).map(function (d) { return d[0]; }); });
+  }
   function fgMarkImported(n) { var k = 0; FG.forEach(function (x, i) { if (i === 2) { x.imp = n > 0 ? 1 : 0; k += x.imp; return; } if (i === 3) return; x.imp = 0; }); for (var i = 4; i < FG.length && k < n; i += 4) { FG[i].imp = 1; k++; } }
   fgMarkImported(999);
-  function dailyLeft() { return FGL.doneToday ? 0 : FGL.cap; } /* 오늘 가져오기를 이미 했으면 0, 아니면 한 번에 1,000 */
-  function capNew() { return dailyLeft(); }
+  function capNew() { return FGL.cap; } /* 한 번에 1,000 */
   var fgRun = null, fgHist = [
     { name: 'FashionGo import', when: 'Nov 22', total: 1000, done: 1000, ok: 1000, fail: [], status: 'SUCCESS' },
     { name: 'FW26_new_arrivals.xlsx', when: 'Nov 20', total: 120, done: 120, ok: 120, fail: [], status: 'SUCCESS', file: 1 }
@@ -3294,6 +3553,9 @@
   function head(icoHtml, t, s, closeAttr) {
     return '<div class="ds-h"><span class="ds-ico">' + icoHtml + '</span><div class="ds-ht"><div class="ds-t">' + t + '</div>' + (s ? '<div class="ds-s">' + s + '</div>' : '') + '</div><button type="button" class="ds-x" ' + closeAttr + ' aria-label="Close">' + ic('x', 16, '#1f1f1f') + '</button></div>';
   }
+  /* 12/02: 확정 Shopify UI(Figma 465:162494) 아이콘 — 모달 머리 Import, 안내 · 경고 CircleAlert, 토스트 Check (16px) */
+  var SH_IMPORT = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2V10M10.6667 7.33333L8 10L5.33333 7.33333M5.33333 3.33333H2.66667C2.31304 3.33333 1.97391 3.47381 1.72386 3.72386C1.47381 3.97391 1.33333 4.31304 1.33333 4.66667V11.3333C1.33333 11.687 1.47381 12.0261 1.72386 12.2761C1.97391 12.5262 2.31304 12.6667 2.66667 12.6667H13.3333C13.687 12.6667 14.0261 12.5262 14.2761 12.2761C14.5262 12.0261 14.6667 11.687 14.6667 11.3333V4.66667C14.6667 4.31304 14.5262 3.97391 14.2761 3.72386C14.0261 3.47381 13.687 3.33333 13.3333 3.33333H10.6667" stroke="#4A6FA5" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function shAlert(col) { return '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 5.33333V8M8 10.6667H8.00667M14.6667 8C14.6667 11.6819 11.6819 14.6667 8 14.6667C4.3181 14.6667 1.33333 11.6819 1.33333 8C1.33333 4.3181 4.3181 1.33333 8 1.33333C11.6819 1.33333 14.6667 4.3181 14.6667 8Z" stroke="' + col + '" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
   function bdg(kind, txt) { return '<span class="ds-bdg ' + kind + '">' + txt + '</span>'; }
   function fgCands(list) { return list.filter(function (x) { return !x.imp; }); } /* Removed도 포함(11/24) */
 
@@ -3301,61 +3563,211 @@
   function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function pd(s) { var a = s.split('-'); return new Date(+a[0], +a[1] - 1, +a[2]); }
   function mdy(s) { if (!s) return ''; var a = s.split('-'); return a[1] + '/' + a[2] + '/' + a[0]; }
+  /* 12/02(사용자): 범위는 Shopify 가져오기처럼 FG Category · Collections · Items by name · Items by Style # · All items.
+     고른 범위 안에서 아직 안 가져온 상품 중 가장 최근에 올라온(활성화) 1,000개를 이번 가져오기에 넣는다 */
+  var FGCATS = ['Tops', 'Dresses', 'Bottoms', 'Outerwear', 'Sweaters', 'Jumpsuits & Rompers'];
+  var FGCOLS = COLDEF.map(function (d) { return d[0]; });
+  /* 12/08(사용자): 드롭다운은 All items · Collections 두 가지. Collections는 Shopify처럼 상품 없이 컬렉션 목록만 보여 준다.
+     처음엔 가장 최근 컬렉션부터, 아직 안 가져온 상품 합이 1,000개를 넘지 않을 때까지 선택한다. 1,000개를 넘게 만드는 컬렉션은 고를 수 없다 */
+  function colLeft(x) { return !x.rem; } /* 12/08 사용자: 이미 가져온 상품도 포함 — 업데이트할지는 ④ 확인에서 고른다. Removed(Shopcord에서 지운 것)만 뺀다 */
+  function colInfo(k) { var it = FG.filter(function (x) { return x.cols.indexOf(k) >= 0; }), lt = 0; it.forEach(function (x) { if (x.act > lt) lt = x.act; }); return { k: k, all: it.length, left: it.filter(colLeft).length, latest: lt }; }
+  function colsSorted() { return FGCOLS.map(colInfo).sort(function (a, b) { return b.latest - a.latest; }); }
+  function colUnionN(set) { var n = 0; FG.forEach(function (x) { if (colLeft(x) && x.cols.some(function (c) { return set[c]; })) n++; }); return n; }
+  /* 12/09 사용자: 1,000개를 넘으면 최신 컬렉션부터 채우고, 오래된 컬렉션 상품은 다음에. colCut = 컬렉션별로 못 담은 개수 */
+  /* 12/10 사용자: Collections 화면 머리글은 '컬렉션 수 · 컬렉션 안 상품 수'(여러 컬렉션에 든 상품은 한 번만, 지운 상품 제외 = 줄 개수 기준). All items는 그대로 'n active items' */
+  function pickSub() {
+    if (fg.mode !== 'col') return fnum(FG.length) + ' active items';
+    var all = {}; FGCOLS.forEach(function (k) { all[k] = 1; });
+    var k = FGCOLS.length, n = colUnionN(all);
+    return fnum(k) + (k === 1 ? ' collection' : ' collections') + ' · ' + fnum(n) + (n === 1 ? ' item' : ' items');
+  }
+  function colItems(k) { return FG.filter(function (x) { return colLeft(x) && x.cols.indexOf(k) >= 0; }).sort(function (a, b) { return b.act - a.act; }); }
+  function colSync() {
+    fg.sel = {}; fg.colCut = {}; fg.colGot = {}; var n = 0;
+    colsSorted().forEach(function (c) {
+      if (!fg.cols[c.k]) return;
+      colItems(c.k).forEach(function (x) {
+        if (fg.sel[x.id]) return;
+        if (n >= FGL.cap) { fg.colCut[c.k] = (fg.colCut[c.k] || 0) + 1; return; }
+        fg.sel[x.id] = ++SEQ; n++; fg.colGot[c.k] = (fg.colGot[c.k] || 0) + 1;
+      });
+    });
+  }
+  /* 12/09: 체크한 컬렉션 줄 개수 합 - 실제 선택 수 = 여러 컬렉션에 겹쳐 한 번만 센 상품 */
+  function colDupN() { var sum = 0; colsSorted().forEach(function (c) { if (fg.cols[c.k]) sum += c.left - ((fg.colCut || {})[c.k] || 0); }); return Math.max(0, sum - colSelN()); }
+  function colAllN() { var all = {}; FGCOLS.forEach(function (k) { all[k] = 1; }); return colUnionN(all); }
+  function colSelN() { return Object.keys(fg.sel).filter(function (id) { return fg.sel[id]; }).length; }
+  /* 12/09 사용자: 컬렉션은 통째로만 가져온다(부분 가져오기 없음). 최신순으로, 남은 자리에 통째로 들어가는 컬렉션만 선택 */
+  function colFits(k) { if (fg.cols[k]) return true; var t = {}; Object.keys(fg.cols).forEach(function (x) { if (fg.cols[x]) t[x] = 1; }); t[k] = 1; return colUnionN(t) <= FGL.cap; }
+  function colOverAny() { return colsSorted().some(function (c) { return c.left && !fg.cols[c.k] && !colFits(c.k); }); }
+  function preselectCols() {
+    fg.cols = {};
+    colsSorted().forEach(function (c) { if (c.left && colFits(c.k)) fg.cols[c.k] = 1; });
+    colSync();
+  }
   function inPeriod() {
     var m = fg.mode;
+    if (m === 'cat') { var cs = fg.cats || {}; return FG.filter(function (x) { return cs[x.cat]; }); }
+    if (m === 'col') { var cl = fg.cols || {}; return FG.filter(function (x) { return x.cols.some(function (c) { return cl[c]; }); }); }
     if (m === '3' || m === '6' || m === '12') { var from = new Date(TODAY); from.setMonth(from.getMonth() - (+m)); return FG.filter(function (x) { return x.act >= from; }); }
     if (m === 'custom') { var a = fg.from ? pd(fg.from) : null, b = fg.to ? pd(fg.to) : null; return FG.filter(function (x) { return (!a || x.act >= a) && (!b || x.act <= new Date(b.getTime() + 864e5 - 1)); }); }
+    if (fg.start) { var a1 = pd(fg.start), z1 = pd(fg.end || ymd(TODAY)); if (a1 > z1) { var s1 = a1; a1 = z1; z1 = s1; } var e1 = new Date(z1.getTime() + 864e5 - 1); return FG.filter(function (x) { return x.act >= a1 && x.act <= e1; }); }
     return FG;
   }
   /* 검색: 한 줄이면 이름(단어 순서 무관) 또는 Style # 일부 / 줄바꿈 · 쉼표 · 탭으로 나뉘었거나 숫자 든 단어가 2개 이상이면 Style # 목록(정확히 일치) */
   function qInfo() {
-    var raw = fg.q.trim(); if (!raw) return { kind: '' };
+    var raw = (fg.mode === 'name' || fg.mode === 'style' ? fg.sv || '' : fg.mode === 'all' ? fg.q : '').trim(); if (!raw) return { kind: '' };
     var words = raw.split(/[\s,;]+/).filter(Boolean);
+    if (fg.mode === 'name') return { kind: 'name', words: raw.toLowerCase().split(/\s+/) };
+    if (fg.mode === 'style') { var sn = {}, tk = []; words.forEach(function (w) { var u = w.toUpperCase(); if (!sn[u]) { sn[u] = 1; tk.push(u); } }); return { kind: 'list', toks: tk }; }
     var isList = /[\n,;\t]/.test(raw) || (words.length > 1 && words.every(function (w) { return /\d/.test(w); }));
     if (isList) { var seen = {}, toks = []; words.forEach(function (w) { var u = w.toUpperCase(); if (!seen[u]) { seen[u] = 1; toks.push(u); } }); return { kind: 'list', toks: toks }; }
     return { kind: 'text', words: raw.toLowerCase().split(/\s+/), phrase: raw.toLowerCase() };
   }
   function matchQ(x, qi) {
     if (qi.kind === 'list') return qi.toks.indexOf(x.st.toUpperCase()) >= 0;
+    if (qi.kind === 'name') { var n0 = (x.nm || '').toLowerCase(); return qi.words.every(function (w) { return n0.indexOf(w) >= 0; }); }
     if (qi.kind === 'text') { var nm = (x.nm || '').toLowerCase(); return x.st.toLowerCase().indexOf(qi.phrase) >= 0 || qi.words.every(function (w) { return nm.indexOf(w) >= 0; }); }
     return true;
   }
-  function fgFiltered() { var qi = qInfo(); return inPeriod().filter(function (x) { return matchQ(x, qi); }); }
+  function fgFiltered() { if ((fg.mode === 'name' || fg.mode === 'style') && !(fg.sv || '').trim()) return []; var qi = qInfo(); return inPeriod().filter(function (x) { return matchQ(x, qi); }); }
   var SORTS = { newest: function (a, b) { return b.act - a.act; }, oldest: function (a, b) { return a.act - b.act; }, plow: function (a, b) { return a.ws - b.ws; }, phigh: function (a, b) { return b.ws - a.ws; }, az: function (a, b) { return (a.nm || '~').localeCompare(b.nm || '~'); }, za: function (a, b) { return (b.nm || '').localeCompare(a.nm || ''); } };
-  function MODES() { return [['newest', 'Newest ' + fnum(FGL.cap) + ' not imported yet'], ['3', 'Activated in the last 3 months'], ['6', 'Activated in the last 6 months'], ['12', 'Activated in the last 12 months'], ['custom', 'Custom date range'], ['list', 'Choose from the list']]; }
-  var SORTL = [['newest', 'Activated: Newest'], ['oldest', 'Activated: Oldest'], ['plow', 'Price: Low to high'], ['phigh', 'Price: High to low'], ['az', 'Item name: A to Z'], ['za', 'Item name: Z to A']];
-  function fgVisible() { return fgFiltered().sort(SORTS[fg.sort]); }
+  function MODES() { return [['col', 'Collections'], ['all', 'All items']]; } /* 12/09 사용자: 컬렉션이 먼저 · 기본 */ /* 12/08 사용자: 두 가지만 */
+  function MODES_OLD() { return [['all', 'All items'], ['name', 'Items by name'], ['style', 'Items by Style #'], ['date', 'Items by date']]; } /* 12/02: Shopify 가져오기처럼 드롭다운으로 방식을 고르고, 아래 줄에서 값을 넣는다 */
+  /* 12/02: 라이브 Items의 Sort와 같은 문구 · 같은 개수(Oldest 없음). 날짜 기준만 활성화일이라 Newly Activated */
+  var SORTL = [['newest', 'Newly Activated'], ['plow', 'Price: Low to High'], ['phigh', 'Price: High to Low'], ['az', 'Item Name: A to Z'], ['za', 'Item Name: Z to A']];
+  function tabOf(list, t) { return list.filter(function (x) { return t === 'all' ? true : t === 'imp' ? !!x.imp : !x.imp; }); }
+  /* 12/02: 상태 탭 — 기본은 Not imported yet. 여러 번 나눠 가져올 때 Imported 상품이 섞이지 않게 */
+  var TABS = [['new', 'Not imported yet'], ['imp', 'Imported'], ['all', 'All']];
+  function isX() { return false; } /* 12/08 사용자: B안(양옆 목록) 삭제 — 코드는 남겨 두지만 쓰지 않는다 */ /* 12/02 B안: 양옆 목록(왼쪽 이번 가져오기 · 오른쪽 FashionGo) */
+  var SEQ = 1; /* 나중에 고른 상품이 왼쪽 목록 위로 */
+  function xLeft() { return tabOf(fgFiltered(), 'new').filter(function (x) { return !fg.sel[x.id]; }).sort(SORTS[fg.sort]); }
+  function xRight() {
+    var q = (fg.rq || '').trim().toLowerCase(), m = function (x) { return !q || (x.nm || '').toLowerCase().indexOf(q) >= 0 || x.st.toLowerCase().indexOf(q) >= 0; };
+    if (fg.rtab === 'imp') return FG.filter(function (x) { return x.imp && m(x); }).sort(function (a, b) { return b.act - a.act; });
+    return Object.keys(fg.sel).filter(function (k) { return fg.sel[k]; }).map(function (k) { return { x: fgById(k), o: fg.sel[k] }; }).filter(function (r) { return r.x && m(r.x); }).sort(function (a, b) { return b.o - a.o; }).map(function (r) { return r.x; });
+  }
+  /* 왼쪽 → 이번 가져오기(새 상품은 1,000개까지) · 이번 가져오기 → 왼쪽 · 예전에 가져온 것 → 덮어쓰기 후보 */
+  function xAdd(ids) {
+    var add = 0, hit = false; fg.note = '';
+    ids.forEach(function (id) { var x = fgById(id); if (!x || fg.sel[id]) return; if (!x.imp && selCounts().n >= FGL.cap) { hit = true; return; } fg.sel[id] = ++SEQ; add++; delete fg.ck[id]; delete fg.rk[id]; });
+    if (hit) fg.note = add ? fnum(add) + (add === 1 ? ' item was' : ' items were') + ' added. You can import up to ' + fnum(FGL.cap) + ' items at a time.' : 'This import already has ' + fnum(FGL.cap) + ' items. Move some back, or import the rest when this import is done.';
+    return add;
+  }
+  function xRemove(ids) { ids.forEach(function (id) { delete fg.sel[id]; delete fg.rk[id]; }); fg.note = ''; }
+  function sortList() { return SORTL; }
+  function fgVisible() { return tabOf(fgFiltered(), isX() ? (fg.hide === false ? 'all' : 'new') : fg.tab || 'new').sort(SORTS[fg.sort]); }
+  function pageRows() { var vis = fgVisible(), pages = Math.max(1, Math.ceil(vis.length / FGL.perPage)), pg = Math.min(fg.page, pages); return vis.slice((pg - 1) * FGL.perPage, pg * FGL.perPage); }
+  var MIN = '<svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 5h6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>';
   function selCounts() { var n = 0, o = 0; Object.keys(fg.sel).forEach(function (id) { if (!fg.sel[id]) return; var x = fgById(id); if (x && x.imp) o++; else n++; }); return { n: n, o: o, all: n + o }; }
   function fgById(id) { for (var i = 0; i < FG.length; i++) if (FG[i].id === id) return FG[i]; return null; }
   /* 2-4 · 4장: 아직 가져오지 않은 상품을 활성화일 최신순으로 남은 한도만큼. 넘으면 몇 개 중 몇 개를 잡았는지 알림 */
   function preselect() {
-    fg.sel = {}; fg.note = '';
-    if (fg.mode === 'list') return;
-    var cand = fgCands(inPeriod()).sort(function (a, b) { return b.act - a.act; }), take = Math.min(capNew(), cand.length);
+    fg.sel = {}; fg.note = ''; fg.ck = {}; fg.rk = {};
+    if (fg.mode === 'col' && !isX()) { preselectCols(); return; }
+    var cand = fgCands(fg.mode === 'all' ? FG : fgFiltered()).filter(function (x) { return !x.rem; }).sort(function (a, b) { return b.act - a.act; }), take = Math.min(capNew(), cand.length);
     cand.slice(0, take).forEach(function (x) { fg.sel[x.id] = 1; });
-    if (cand.length > take && take > 0 && fg.mode !== 'newest') fg.note = fnum(cand.length) + ' items match. The newest ' + fnum(take) + ' by activation date are selected — ' + fnum(cand.length - take) + ' more can be imported on later days.';
+    if (cand.length > take && take > 0 && fg.mode !== 'all' && fg.mode !== 'date') fg.note = fnum(cand.length) + ' items not imported yet match. The newest ' + fnum(take) + ' are in this import — ' + fnum(cand.length - take) + ' more can be imported next time.';
   }
+  /* 12/10 사용자: 컬렉션이 없는 벤더는 Collections 버튼을 비활성으로 두고 All items로 연다 */
+  function hasCols() { return FG.some(function (x) { return x.cols.length > 0; }); }
   function fgOpen() {
     if (fgRun && fgRun.status === 'PENDING' && fg) { fg.step = 'run'; fg.dd = null; fg.cal = null; fw.hidden = false; drawFg(); return; }
-    fg = { mode: 'newest', sort: 'newest', q: '', sel: {}, page: 1, from: '', to: '', note: '', step: 'pick', as: 'active', ow: 'skip', agree: false, dd: null, cal: null, calM: null };
+    fg = { tab: 'new', hide: true, mode: hasCols() ? 'col' : 'all', start: '', sv: '', cats: {}, cols: {}, cq: '', sort: 'newest', q: '', sel: {}, page: 1, from: '', to: '', note: '', step: 'pick', as: 'active', ow: 'over', agree: false, dd: null, cal: null, calM: null };
     preselect(); fw.hidden = false; drawFg();
   }
   window.fgOpen = fgOpen;
+  /* 공유 파일 케이스용: 지정한 Style #만 선택 */
+  window.__fgPickStyles = function (sts) { if (!fg) return; fg.sel = {}; FG.forEach(function (x) { if (sts.indexOf(x.st) >= 0 && !x.imp) fg.sel[x.id] = ++SEQ; }); fg.note = ''; drawFg(); };
   /* 선택 화면: 이번에 고른 수 / 1,000 과 아직 안 가져온 상품 수(Decision Brief 2절). 결과 · History: 다음 가져오기 시점 */
   function limChips(short) {
     var left = fgCands(FG).length;
-    if (short) return '<div class="ds-lims"><span class="ds-lim' + (FGL.doneToday ? ' off' : '') + '"><b>Next import</b>' + (FGL.doneToday ? 'after 12:00 AM PT' : 'available now') + '</span><span class="ds-lim"><b>Not imported yet</b>' + fnum(left) + '</span></div>';
+    if (short) return '<div class="ds-lims"><span class="ds-lim"><b>Not imported yet</b>' + fnum(left) + '</span></div>';
     var c = fg && fg.sel ? selCounts() : { n: 0 };
-    return '<div class="ds-lims"><span class="ds-lim' + (dailyLeft() ? '' : ' off') + '"><b>This import</b>' + (dailyLeft() ? fnum(c.n) + ' of ' + fnum(FGL.cap) : 'Done for today') + '</span><span class="ds-lim"><b>Not imported yet</b>' + fnum(left) + '</span><span class="ds-lim"><b>1 import a day</b>up to ' + fnum(FGL.cap) + ' items</span></div>';
-  }
-  function limAlert() {
-    if (!dailyLeft()) return '<div class="ds-alert">You’ve imported today. You can start the next import after 12:00 AM PT.</div>';
-    return '';
+    return '<div class="ds-lims"><span class="ds-lim"><b>This import</b>' + fnum(c.n) + ' of ' + fnum(FGL.cap) + '</span><span class="ds-lim"><b>Not imported yet</b>' + fnum(left) + '</span></div>';
   }
   /* 드롭다운(디자인 시스템 DropdownMenu / Select·Menu): 36 높이 트리거 + 흰 메뉴, 선택 항목은 오른쪽 체크 */
-  function ddMenu(key, items, cur) {
-    return '<div class="ds-menu" role="listbox">' + items.map(function (it) { return '<button type="button" class="ds-mi' + (it[0] === cur ? ' on' : '') + '" role="option" aria-selected="' + (it[0] === cur) + '" data-dd-pick="' + key + ':' + it[0] + '"><span>' + it[1] + '</span>' + (it[0] === cur ? ic('check', 16, '#1f1f1f') : '') + '</button>'; }).join('') + '</div>';
+  function ddMenu(key, items, cur, lchk) {
+    /* lchk: 라이브 Items Sort 메뉴처럼 체크를 왼쪽에(선택 줄 배경 없음) */
+    return '<div class="ds-menu' + (lchk ? ' lchk' : '') + '" role="listbox">' + items.map(function (it) { var on = it[0] === cur; return '<button type="button" class="ds-mi' + (on ? ' on' : '') + '" role="option" aria-selected="' + on + '" data-dd-pick="' + key + ':' + it[0] + '">' + (lchk ? '<span class="ds-mck">' + (on ? ic('check', 16, '#1f1f1f') : '') + '</span><span>' + it[1] + '</span>' : '<span>' + it[1] + '</span>' + (on ? ic('check', 16, '#1f1f1f') : '')) + '</button>'; }).join('') + '</div>';
   }
+  /* 범위 아래 줄: All items = 검색 · FG Category / Collections = 체크 목록(개수) · Items by name / Style # = 입력 */
+  /* 12/02 PM 의견(사용자 반영): 카테고리 · 컬렉션은 FG에서 못 가져온다 → ① 이름 · Style # 검색 ② 날짜를 고르면 그날부터 최대 1,000개 선택. 처음 열면 최신 1,000개 */
+  /* 12/08 사용자: 선택지가 둘뿐이라 드롭다운 대신 Item 페이지 All/Active/Inactive 같은 세그먼트 토글 */
+  function modeSeg() { return '<div class="ds-mseg" role="radiogroup" aria-label="Which items to import">' + MODES().map(function (m) { var on = fg.mode === m[0], off = m[0] === 'col' && !hasCols(); return '<button type="button" role="radio" aria-checked="' + on + '"' + (off ? ' disabled' : on ? ' class="on"' : ' data-dd-pick="mode:' + m[0] + '"') + '>' + m[1] + '</button>'; }).join('') + '</div>'; }
+  function modeDD(fix) { return '<div class="ds-ddw ' + (fix ? 'mode' : 'grow') + '"><button type="button" class="ds-btn wide' + (fg.dd === 'mode' ? ' open' : '') + '" data-dd="mode" aria-haspopup="listbox" aria-expanded="' + (fg.dd === 'mode') + '" aria-label="Which items to import"><span>' + lbl(MODES(), fg.mode) + '</span>' + ic('down', 16, '#6b6b6b') + '</button>' + (fg.dd === 'mode' ? ddMenu('mode', MODES(), fg.mode) : '') + '</div>'; }
+  function row2() {
+    if (fg.mode === 'date') return fromRow();
+    if (fg.mode === 'name' || fg.mode === 'style') return scopeRow();
+    if (fg.mode === 'col') { if (isX()) return scopeRow(); var tot = colAllN(), rest = tot - colSelN(); return tot > FGL.cap && rest > 0 ? '<div class="ds-from"><span class="ds-fromi">' + shAlert('#A3A3A3') + '<span>Up to ' + fnum(FGL.cap) + ' items per import, whole collections only. ' + fnum(rest) + ' more item' + (rest > 1 ? 's' : '') + ' can be imported next time.</span></span></div>' : ''; }
+    return '<div class="ds-from"><span class="ds-fromi">' + shAlert('#A3A3A3') + '<span>The newest ' + fnum(FGL.cap) + ' not imported yet are selected.</span></span></div>';
+  }
+  function qBox(id, val, ph) { return '<label class="ds-search">' + ic('search', 16, '#a3a3a3') + '<input class="ds-input" id="' + id + '" value="' + esc(val || '') + '" placeholder="' + ph + '" aria-label="' + ph + '" autocomplete="off">' + (val ? '<button type="button" class="ds-qx" id="' + id + 'x" aria-label="Clear search">' + ic('x', 14, '#6b6b6b') + '</button>' : '') + '</label>'; }
+  /* 12/08 Collections 목록(Shopify 컬렉션 고르기처럼 상품은 보여 주지 않음) */
+  function colTable() {
+    /* 12/08: Shopify Import 모달(Figma 465:62806)처럼 한 상자 안에 [체크박스 · 이름 · 오른쪽 개수] 줄, 아래에 도움말 */
+    var list = colsSorted(), rows = list.map(function (c) {
+      /* 12/08 사용자: Shopify처럼 개수만. 12/09: 1,000을 넘으면 잘린 컬렉션과 못 담은 컬렉션에 이유를 붙인다 */
+      var on = !!fg.cols[c.k], why = c.left ? '' : 'none';
+      /* 12/09 사용자: 숫자가 맞아야 한다 → 줄 개수는 가져올 수 있는 상품(지운 상품 제외), 잘린 컬렉션은 'n of m items' */
+      var nShow = c.left || c.all;
+      var ct = fnum(nShow) + (nShow === 1 ? ' item' : ' items');
+      /* 12/09: 1,000을 넘겨 못 담는 컬렉션은 이유를 줄 아래에. 사용자: 1,000이 차면 남은 컬렉션은 아예 고를 수 없게(비활성) */
+      var sub = '';
+      /* 12/09 사용자: 잘린 줄 · 못 담은 줄 문구를 같게 — '1,000 넘음, 이번엔 못 가져옴, 다음에' */
+      var OVER = 'Limit reached. Add it in your next import.'; /* 12/09 사용자 선택 · Mailchimp 스타일(긍정형 · 할 수 있는 행동). 이유는 목록 위 안내 줄 */
+      if (!on && !why && !colFits(c.k)) { sub = OVER; why = 'full'; } /* 통째로 안 들어가면 고를 수 없다 */
+      return '<div class="ds-crow' + (on ? ' on' : '') + (why ? ' dis' : '') + (sub ? ' sub' : '') + '" data-fgcol="' + esc(c.k) + '" role="checkbox" aria-checked="' + on + '"' + (why ? ' aria-disabled="true"' : '') + ' tabindex="0"><span class="ds-chk' + (on ? ' on' : '') + (why ? ' dis' : '') + '">' + (on ? CHK : '') + '</span><span class="nm">' + esc(c.k) + (sub ? '<span class="cs">' + sub + '</span>' : '') + '</span><span class="ct">' + ct + '</span></div>';
+    }).join('');
+    return '<div class="ds-clist" data-ks="fgc" role="group" aria-label="Collections">' + rows + '</div>' +
+      '<p class="ds-chelp">Pick one or more collections.</p>';
+  }
+  function searchBox() { return '<label class="ds-search">' + ic('search', 16, '#a3a3a3') + '<input class="ds-input" id="fgQ" value="' + esc(fg.q) + '" placeholder="Search by name or Style #, or paste several Style #s" aria-label="Search by item name or Style #. Paste several Style #s to find them all." autocomplete="off">' + (fg.q ? '<button type="button" class="ds-qx" id="fgQx" aria-label="Clear search">' + ic('x', 14, '#6b6b6b') + '</button>' : '') + '</label>'; }
+  function dfield(k, lab) {
+    var tv = fg['t_' + k], v = tv != null ? tv : mdy(fg[k] || '');
+    return '<div class="ds-ddw ds-fromw' + (fg.cal === k ? ' open' : '') + '"><div class="ds-dwrap"><input class="ds-dinp" id="fgD-' + k + '" data-dinp="' + k + '" value="' + esc(v) + '" placeholder="mm/dd/yyyy" inputmode="numeric" maxlength="10" autocomplete="off" aria-label="' + lab + '"><button type="button" class="ds-dic" data-cal="' + k + '" aria-label="Open calendar for ' + lab + '">' + ic('cal', 16, '#1f1f1f') + '</button></div>' + (fg.cal === k ? calHtml() : '') + '</div>';
+  }
+  /* 12/02 PRD v1.1 2-2: 기간 = 시작일과 종료일(종료일은 오늘로 미리 채움) */
+  function fromRow() {
+    return '<div class="ds-from"><span class="ds-froml">From</span>' + dfield('start', 'Start date') + '<span class="ds-froml">to</span>' + dfield('end', 'End date') +
+      (fg.start ? '<button type="button" class="ds-link" id="fgFromClr">Clear</button>' : '<span class="ds-fromh">Newest first, up to ' + fnum(FGL.cap) + '</span>') + '</div>';
+  }
+  /* 그날(활성화일) 이후 · 아직 안 가져온 상품 중 최신 순으로 최대 1,000개(12/02 사용자: 최신 순) */
+  function selectFrom() {
+    fg.sel = {}; fg.ck = {}; fg.rk = {}; fg.note = '';
+    fg.sort = 'newest';
+    if (!fg.start) { preselect(); return; }
+    var a = pd(fg.start), z = pd(fg.end || ymd(TODAY)); if (a > z) { var sw0 = a; a = z; z = sw0; } var zEnd = new Date(z.getTime() + 864e5 - 1), cand = FG.filter(function (x) { return !x.imp && !x.rem && x.act >= a && x.act <= zEnd; }).sort(function (p, q) { return q.act - p.act; });
+    var take = cand.slice(0, FGL.cap); take.forEach(function (x) { fg.sel[x.id] = ++SEQ; });
+    var rg = fdate(a) + ' to ' + fdate(z);
+    if (!take.length) { fg.note = FG.some(function (x) { return x.act >= a && x.act <= zEnd && !x.imp; }) ? 'Removed items in ' + rg + ' are not selected. Tick them to import them again.' : FG.some(function (x) { return x.act >= a && x.act <= zEnd; }) ? 'Every item from ' + rg + ' is already in Shopcord.' : 'No items from ' + rg + '.'; return; }
+    var oldest = take[take.length - 1].act, rest = cand.length - take.length;
+    fg.note = rest ? '<b>' + fnum(take.length) + ' newest items</b> from ' + rg + ' are selected. ' + fnum(rest) + ' more next time.' : '<b>All ' + fnum(take.length) + (take.length === 1 ? ' item' : ' items') + '</b> from ' + rg + ' are selected.';
+  }
+  function scopeRow() {
+    var m = fg.mode;
+    if (m === 'cat' || m === 'col') {
+      var keys = m === 'cat' ? FGCATS : FGCOLS, set = m === 'cat' ? fg.cats : fg.cols, on = keys.filter(function (k) { return set[k]; });
+      var cnt = function (k) { var all = FG.filter(function (x) { return m === 'cat' ? x.cat === k : x.cols.indexOf(k) >= 0; }); return { all: all.length, left: all.filter(function (x) { return !x.imp; }).length }; };
+      var txt = on.length ? on.slice(0, 2).join(', ') + (on.length > 2 ? ' +' + (on.length - 2) : '') : (m === 'cat' ? 'Select FG categories' : 'Select FG collections');
+      return '<div class="ds-ddw ds-scope"><button type="button" class="ds-btn wide' + (fg.dd === 'pick' ? ' open' : '') + (on.length ? '' : ' ph') + '" data-dd="pick" aria-haspopup="listbox" aria-expanded="' + (fg.dd === 'pick') + '"><span>' + esc(txt) + '</span>' + ic('down', 16, '#6b6b6b') + '</button>' +
+        (fg.dd === 'pick' ? '<div class="ds-menu ds-cmenu" role="listbox" aria-multiselectable="true">' + (m === 'cat' ? '<div class="ds-mgh">Women’s Apparel</div>' : '') + keys.map(function (k) { var c = cnt(k), sel = !!set[k];
+          return '<button type="button" class="ds-mi ds-cmi" role="option" aria-selected="' + sel + '" data-cpick="' + esc(k) + '"><span class="ds-chk' + (sel ? ' on' : '') + '">' + (sel ? CHK : '') + '</span><span class="ds-cml">' + esc(k) + '</span><span class="ds-mcnt">' + fnum(c.all) + ' items · ' + fnum(c.left) + ' not imported</span></button>'; }).join('') + '</div>' : '') + '</div>';
+    }
+    if (m === 'name' || m === 'style') return '<label class="ds-search">' + ic('search', 16, '#a3a3a3') + '<input class="ds-input" id="fgSV" value="' + esc(fg.sv || '') + '" placeholder="' + (m === 'name' ? 'Enter an item name' : 'Enter or paste Style #s') + '" aria-label="' + (m === 'name' ? 'Item name' : 'Style numbers') + '" autocomplete="off">' + (fg.sv ? '<button type="button" class="ds-qx" id="fgSVx" aria-label="Clear">' + ic('x', 14, '#6b6b6b') + '</button>' : '') + '</label>';
+    return '<label class="ds-search">' + ic('search', 16, '#a3a3a3') + '<input class="ds-input" id="fgQ" value="' + esc(fg.q) + '" placeholder="Search by name or Style #" aria-label="Search by item name or Style #" autocomplete="off">' + (fg.q ? '<button type="button" class="ds-qx" id="fgQx" aria-label="Clear search">' + ic('x', 14, '#6b6b6b') + '</button>' : '') + '</label>';
+  }
+  /* 12/02 B안: 확인 단계(④)를 합침 — 아래 줄에서 Active/Inactive · 업데이트 여부를 고르고 바로 Import n items */
+  /* 12/02 B안: Active/Inactive · 업데이트 여부는 원래대로 다음 화면(④ 확인)에서 정한다(사용자). 버튼은 다음이 확인 단계임을 알려 주는 Review import */
+  function xFoot(c) {
+    return '<div class="ds-foot"><div class="ds-sum">' + (c.o ? '<div class="ds-sumh">' + fnum(c.o) + ' to update · you choose on the next step</div>' : '') + '</div>' +
+      '<button type="button" class="ds-btn sec" data-fgclose>Cancel</button><button type="button" class="ds-btn pri" id="fgReview"' + (c.all ? '' : ' disabled') + '>Review import</button></div>';
+  }
+  function cflHtml() { return fg.conflict ? '<div class="ds-scrim ds-cfl"><div class="ds-pop sm" role="alertdialog" aria-modal="true" aria-label="Import already in progress">' +
+          '<div class="ds-h"><span class="ds-ico">' + SH_IMPORT + '</span><div class="ds-ht"><div class="ds-t">Import already in progress</div></div></div>' +
+          '<div class="ds-cbody">Someone on your team started a FashionGo import a moment ago. Nothing from this selection was imported. You can import again after it finishes.</div>' +
+          '<div class="ds-foot"><button type="button" class="ds-btn sec" id="fgCflHist">View history</button><button type="button" class="ds-btn dark" id="fgCflOk">OK</button></div></div></div>' : ''; }
+  function scopeEmpty() { var m = fg.mode; return m === 'cat' ? 'Pick one or more FG categories.' : m === 'col' ? 'Pick one or more collections.' : m === 'name' ? 'Enter an item name to find it.' : m === 'style' ? 'Enter or paste Style #s to find them.' : 'No item.'; }
   function lbl(list, v) { for (var i = 0; i < list.length; i++) if (list[i][0] === v) return list[i][1]; return ''; }
   /* 달력(디자인 시스템 Calendar): 선택일은 핑크 r8, 오늘은 회색 */
   function calHtml() {
@@ -3366,8 +3778,21 @@
     }
     return '<div class="ds-cal"><div class="ds-calh"><button type="button" class="ds-calnav" data-calnav="-1" aria-label="Previous month">' + ic('left', 16, '#1f1f1f') + '</button><b>' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][mo] + ' ' + y + '</b><button type="button" class="ds-calnav" data-calnav="1" aria-label="Next month">' + ic('right', 16, '#1f1f1f') + '</button></div><div class="ds-calw">' + ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div><div class="ds-calg">' + out + '</div></div>';
   }
-  function dateField(key, ph) {
-    return '<div class="ds-ddw"><button type="button" class="ds-btn ds-date' + (fg.cal === key ? ' open' : '') + '" data-cal="' + key + '">' + ic('cal', 16, '#6b6b6b') + '<span class="' + (fg[key] ? '' : 'ph') + '">' + (fg[key] ? mdy(fg[key]) : ph) + '</span></button>' + (fg.cal === key ? calHtml() : '') + '</div>';
+  /* 12/02: 라이브 Items의 Date range와 같은 칸 — 위에 이름표, 안에 mm/dd/yyyy, 오른쪽 달력 아이콘. 직접 입력도 되고 아이콘을 누르면 달력 */
+  function dateField(key, label) {
+    var tv = fg['t_' + key], v = tv != null ? tv : mdy(fg[key]);
+    return '<div class="ds-dfield' + (fg.cal === key ? ' open' : '') + '"><label class="ds-dlab" for="fgD-' + key + '">' + label + '</label><div class="ds-dwrap">' +
+      '<input class="ds-dinp" id="fgD-' + key + '" data-dinp="' + key + '" value="' + esc(v) + '" placeholder="mm/dd/yyyy" inputmode="numeric" maxlength="10" autocomplete="off">' +
+      '<button type="button" class="ds-dic" data-cal="' + key + '" aria-label="Open calendar">' + ic('cal', 16, '#1f1f1f') + '</button></div></div>';
+  }
+  /* 12/02: Custom date range를 고르면 그 드롭다운 바로 아래에 Start Date / End Date 패널(라이브 Items Date range와 같은 칸)과 시작일 달력이 열린다.
+     따로 Date range 버튼을 두지 않음(이중 드롭다운처럼 보여서). 기간을 고르면 드롭다운에 기간이 보인다 */
+  function rangeText() {
+    var a = fg.from ? fdate(pd(fg.from)) : '', b = fg.to ? fdate(pd(fg.to)) : '';
+    return a && b ? a + ' – ' + b : a ? 'From ' + a : b ? 'Until ' + b : '';
+  }
+  function datePanel() {
+    return '<div class="ds-drp" role="dialog" aria-label="Custom date range">' + dateField('from', 'Start Date') + dateField('to', 'End Date') + (fg.cal ? calHtml() : '') + '</div>'; /* 달력은 라이브 Items처럼 Start Date 칸 바로 아래(End Date 달력도 같은 자리 — 아래로 내리면 창 아래 버튼을 덮는다) */
   }
   function drawFg() {
     var h;
@@ -3385,45 +3810,110 @@
           (outPeriod.length ? ' · ' + outPeriod.length + ' outside the selected period' : '') +
           (canSel ? ' · <button type="button" class="ds-link" id="fgSelFound">Select ' + fnum(canSel) + ' found</button>' : '') + '</div>';
       }
-      h = '<div class="ds-scrim"><div class="ds-pop fgp" role="dialog" aria-modal="true" aria-label="Import from FashionGo">' + head(FG_IMG, 'Import from FashionGo', fnum(FG.length) + ' active items', 'data-fgclose') +
-        '<div class="ds-body">' + limChips() +
-        '<div class="ds-bar">' +
-          '<div class="ds-ddw grow"><button type="button" class="ds-btn wide' + (fg.dd === 'mode' ? ' open' : '') + '" data-dd="mode" aria-haspopup="listbox" aria-expanded="' + (fg.dd === 'mode') + '" aria-label="Which items to select"><span>' + lbl(MODES(), fg.mode) + '</span>' + ic('down', 16, '#6b6b6b') + '</button>' + (fg.dd === 'mode' ? ddMenu('mode', MODES(), fg.mode) : '') + '</div>' +
-          '<div class="ds-ddw"><button type="button" class="ds-btn' + (fg.dd === 'sort' ? ' open' : '') + '" data-dd="sort" aria-haspopup="listbox" aria-expanded="' + (fg.dd === 'sort') + '" aria-label="Sort by, ' + lbl(SORTL, fg.sort) + '">' + ic('sort', 16, '#6b6b6b') + '<span>Sort</span>' + ic('down', 16, '#6b6b6b') + '</button>' + (fg.dd === 'sort' ? ddMenu('sort', SORTL, fg.sort).replace('ds-menu"', 'ds-menu r"') : '') + '</div>' +
-        '</div>' +
-        (fg.mode === 'custom' ? '<div class="ds-dates">' + dateField('from', 'Start date') + '<span class="ds-to">–</span>' + dateField('to', 'End date') + '</div>' : '') +
-        '<label class="ds-search">' + ic('search', 16, '#a3a3a3') + '<input class="ds-input" id="fgQ" value="' + esc(fg.q) + '" placeholder="Search by name or Style #, or paste several Style #s" aria-label="Search by item name or Style #. Paste several Style #s to find them all." title="Paste several Style #s to find them all at once" autocomplete="off">' + (fg.q ? '<button type="button" class="ds-qx" id="fgQx" aria-label="Clear search">' + ic('x', 14, '#6b6b6b') + '</button>' : '') + '</label>' + limAlert() +
+      if (isX()) {
+        /* 12/02 B안 v2 — 진짜 양옆 목록: 왼쪽 FashionGo(아직 안 가져온 것) ↔ 오른쪽 Shopcord(이번 가져오기 + 예전에 가져온 것 전체).
+           가운데 › ‹ 버튼 · 드래그 앤 드롭 · Cmd/Ctrl + → / ← 로 옮긴다. 덮어쓸지는 다음 단계(④ 확인)에서 묻는다 */
+        fg.ck = fg.ck || {}; fg.rk = fg.rk || {}; fg.rtab = fg.rtab || 'this'; fg.rpage = fg.rpage || 1;
+        var PP = FGL.perPage, meta = function (x) { return x.st + ' · ' + fdate(x.act) + ' · ' + (x.ws ? money(x.ws) : 'No price'); };
+        var nm = function (x) { return '<span class="ell' + (x.nm ? '' : ' mut') + '">' + (x.nm ? esc(x.nm) : 'No item name') + '</span>'; };
+        var GRIP = '<span class="ds-grip" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="#a3a3a3"><circle cx="6" cy="4" r="1.1"/><circle cx="10" cy="4" r="1.1"/><circle cx="6" cy="8" r="1.1"/><circle cx="10" cy="8" r="1.1"/><circle cx="6" cy="12" r="1.1"/><circle cx="10" cy="12" r="1.1"/></svg></span>';
+        var ckb = function (on, dis) { return '<span class="ds-chk' + (on ? ' on' : '') + (dis ? ' dis' : '') + '" role="checkbox" aria-checked="' + !!on + '"' + (dis ? ' aria-disabled="true"' : '') + '>' + (on ? CHK : '') + '</span>'; };
+        var allck = function (id, list, set, label) { var n = list.filter(function (x) { return set[x.id]; }).length, st = !list.length || !n ? 'false' : n === list.length ? 'true' : 'mixed';
+          return '<span class="ds-xck"><span class="ds-chk' + (st === 'false' ? '' : ' on') + (list.length ? '' : ' dis') + '" id="' + id + '" role="checkbox" tabindex="0" aria-checked="' + st + '" aria-label="' + label + '">' + (st === 'true' ? CHK : st === 'mixed' ? MIN : '') + '</span>Select all on this page</span>'; };
+        var pager = function (attr, page, total) { var pg = Math.max(1, Math.ceil(total / PP)); return '<div class="ds-pg"><span>Showing ' + (total ? fnum((page - 1) * PP + 1) + ' – ' + fnum(Math.min(total, page * PP)) : '0') + ' of ' + fnum(total) + '</span><span class="ds-pgb"><button type="button" class="ds-btn sm" ' + attr + '="-1"' + (page > 1 ? '' : ' disabled') + ' aria-label="Previous page">' + ic('left', 16) + '</button><span class="cur">' + page + ' / ' + pg + '</span><button type="button" class="ds-btn sm" ' + attr + '="1"' + (page < pg ? '' : ' disabled') + ' aria-label="Next page">' + ic('right', 16) + '</button></span></div>'; };
+        /* 왼쪽: 아직 안 가져온 상품 중 이번 가져오기에 없는 것 */
+        var L = xLeft(), lpg = Math.max(1, Math.ceil(L.length / PP)); if (fg.page > lpg) fg.page = lpg;
+        var lrows = L.slice((fg.page - 1) * PP, fg.page * PP);
+        /* 오른쪽: This import(이번에 옮긴 것, 나중에 옮긴 게 위) · Imported(예전에 가져온 전체) */
+        var R = xRight(), rpg = Math.max(1, Math.ceil(R.length / PP)); if (fg.rpage > rpg) fg.rpage = rpg;
+        var rrows = R.slice((fg.rpage - 1) * PP, fg.rpage * PP);
+        var nImp = FG.filter(function (x) { return x.imp; }).length;
+        var nCk = Object.keys(fg.ck).length, nRk = Object.keys(fg.rk).length;
+        var left = '<section class="ds-pane" data-drop="L" aria-label="FashionGo items not imported yet"><div class="ds-paneh"><b>FashionGo</b><span class="sub">' + fnum(L.length) + ' not imported yet</span></div>' +
+          '<div class="ds-bar">' +
+            modeDD() +
+            '<div class="ds-ddw"><button type="button" class="ds-btn' + (fg.dd === 'sort' ? ' open' : '') + '" data-dd="sort" aria-haspopup="listbox" aria-expanded="' + (fg.dd === 'sort') + '" aria-label="Sort by, ' + lbl(sortList(), fg.sort) + '">' + ic('sort', 16, '#6b6b6b') + '<span>Sort</span>' + ic('down', 16, '#6b6b6b') + '</button>' + (fg.dd === 'sort' ? ddMenu('sort', sortList(), fg.sort, true).replace('ds-menu lchk"', 'ds-menu lchk r"') : '') + '</div>' +
+          '</div>' +
+          row2() +
+          '<div class="ds-xtool">' + allck('fgXAllL', lrows, fg.ck, 'Select all items on this page') + '<span class="sp"></span><span class="ds-xcnt">' + (nCk ? fnum(nCk) + ' checked' : '') + '</span></div>' +
+          '<div class="ds-xl" data-ks="fg">' + (lrows.length ? lrows.map(function (x) { var on = !!fg.ck[x.id];
+            return '<div class="ds-xr' + (on ? ' on' : '') + '" data-xl="' + x.id + '"' + (x.rem ? ' data-rem="1"' : '') + ' draggable="true">' + GRIP + ckb(on) + '<div class="ds-xm"><div class="ds-nm">' + nm(x) + '</div><div class="ds-xs">' + meta(x) + '</div></div></div>'; }).join('')
+            : '<div class="ds-xempty">' + (qi.kind ? 'No matching item. Check the name or Style #.' : fgFiltered().length ? '<b>All set</b>Every item in this view is in Shopcord or in this import.' : scopeEmpty()) + '</div>') + '</div>' +
+          pager('data-fgpg', fg.page, L.length) + '</section>';
+        var mid = '<div class="ds-xmid" role="group" aria-label="Move items">' +
+          '<button type="button" class="ds-btn sm ds-mv" id="fgXAdd"' + (nCk ? '' : ' disabled') + ' aria-label="Add checked items to this import" title="Add to this import (Ctrl/⌘ →)">' + '<span>Add</span>' + ic('right', 16) + '</button>' +
+          '<button type="button" class="ds-btn sm ds-mv" id="fgXRem"' + (fg.rtab === 'this' && nRk ? '' : ' disabled') + ' aria-label="Move checked items back to FashionGo" title="Remove from this import (Ctrl/⌘ ←)">' + ic('left', 16) + '<span>Remove</span></button></div>';
+        var rtabs = '<div class="ds-stabs ds-rtabs" role="tablist" aria-label="Shopcord list">' + [['this', 'This import', fnum(c.n) + ' / ' + fnum(FGL.cap) + (c.o ? ' · ' + fnum(c.o) + ' to update' : '')], ['imp', 'Imported', fnum(nImp)]].map(function (tb) { var on = fg.rtab === tb[0]; return '<button type="button" class="ds-stab' + (on ? ' on' : '') + '" role="tab" aria-selected="' + on + '" data-fgrtab="' + tb[0] + '">' + tb[1] + '<span class="ds-stabn">' + tb[2] + '</span></button>'; }).join('') + '</div>';
+        var right = '<section class="ds-pane" data-drop="R" aria-label="Shopcord"><div class="ds-paneh"><b>Shopcord</b><span class="sub">Items from FashionGo</span></div>' +
+          '<div class="ds-bar">' + rtabs + '</div>' +
+          '<label class="ds-search">' + ic('search', 16, '#a3a3a3') + '<input class="ds-input" id="fgRQ" value="' + esc(fg.rq || '') + '" placeholder="Search this list" aria-label="Search the Shopcord list" autocomplete="off">' + (fg.rq ? '<button type="button" class="ds-qx" id="fgRQx" aria-label="Clear search">' + ic('x', 14, '#6b6b6b') + '</button>' : '') + '</label>' +
+          '<div class="ds-xtool">' + allck('fgXAllR', rrows.filter(function (x) { return fg.rtab === 'this' || !fg.sel[x.id]; }), fg.rk, 'Select all items on this page') + '<span class="sp"></span>' +
+            (fg.rtab === 'imp' ? '<button type="button" class="ds-link" id="fgXRe"' + (nRk ? '' : ' disabled') + '>Update from FashionGo' + (nRk ? ' (' + fnum(nRk) + ')' : '') + '</button>' : '<span class="ds-xcnt">' + (nRk ? fnum(nRk) + ' checked' : '') + '</span>') + '</div>' +
+          '<div class="ds-xl' + (fg.rtab === 'this' ? '' : ' imp') + '" data-ks="fgr">' + (rrows.length ? rrows.map(function (x) {
+              var inThis = !!fg.sel[x.id], lock = fg.rtab === 'imp' && inThis, on = !!fg.rk[x.id];
+              return '<div class="ds-xr' + (on ? ' on' : '') + (lock ? ' lock' : '') + '" data-xr="' + x.id + '"' + (fg.rtab === 'this' ? ' draggable="true"' : '') + '>' + (fg.rtab === 'this' ? GRIP : '<span class="ds-grip"></span>') + ckb(on || lock, lock) + '<div class="ds-xm"><div class="ds-nm">' + nm(x) +
+                (fg.rtab === 'this' ? (x.imp ? bdg('warn', 'Update') : '') : inThis ? bdg('warn', 'In this import') : bdg('ok', 'Imported')) + '</div><div class="ds-xs">' + meta(x) + '</div></div></div>'; }).join('')
+            : '<div class="ds-xempty">' + (fg.rtab === 'this' ? '<b>Nothing here yet</b>Check items on the left and press ›, or drag them here.' : 'No item imported from FashionGo yet.') + '</div>') + '</div>' +
+          pager('data-fgrpg', fg.rpage, R.length) + '</section>';
+        h = '<div class="ds-scrim"><div class="ds-pop fgp xfer" role="dialog" aria-modal="true" aria-label="Import from FashionGo">' + head(FG_IMG, 'Import from FashionGo', fnum(FG.length) + ' active items', 'data-fgclose') +
+          '<div class="ds-body">' + (fg.note ? '<div class="ds-note">' + fg.note + '</div>' : '') + srch.replace(/>Select ([\d,]+) found</, '>Add $1 found<') +
+          '<div class="ds-xfer">' + left + mid + right + '</div></div>' +
+          xFoot(c) + '</div></div>' + cflHtml();
+      } else {
+      h = '<div class="ds-scrim"><div class="ds-pop fgp" role="dialog" aria-modal="true" aria-label="Import from FashionGo">' + head(FG_IMG, 'Import from FashionGo', pickSub(), 'data-fgclose') +
+        '<div class="ds-body">' +
+        modeSeg() + (fg.mode === 'col' ? '' : '<div class="ds-bar">' + qBox('fgQ', fg.q, 'Search by name or Style #') +
+          '<div class="ds-ddw"><button type="button" class="ds-btn' + (fg.dd === 'sort' ? ' open' : '') + '" data-dd="sort" aria-haspopup="listbox" aria-expanded="' + (fg.dd === 'sort') + '" aria-label="Sort by, ' + lbl(sortList(), fg.sort) + '">' + ic('sort', 16, '#6b6b6b') + '<span>Sort</span>' + ic('down', 16, '#6b6b6b') + '</button>' + (fg.dd === 'sort' ? ddMenu('sort', sortList(), fg.sort, true).replace('ds-menu lchk"', 'ds-menu lchk r"') : '') + '</div>' +
+        '</div>') +
+        row2() +
         (fg.note ? '<div class="ds-note">' + fg.note + '</div>' : '') + srch +
-        '<div class="ds-tblw" data-ks="fg"><table class="ds-tbl"><thead><tr><th class="c0"></th><th>Item name</th><th style="width:104px">Style #</th><th style="width:104px">Activated</th><th style="width:72px" class="num">Price</th></tr></thead><tbody>' +
+        (fg.mode === 'col' ? colTable() : (function () { var inV = fgFiltered(); return '<div class="ds-stabs" role="tablist" aria-label="Import status">' + TABS.map(function (tb) { var on = (fg.tab || 'new') === tb[0]; return '<button type="button" class="ds-stab' + (on ? ' on' : '') + '" role="tab" aria-selected="' + on + '" data-fgtab="' + tb[0] + '">' + tb[1] + '<span class="ds-stabn">' + fnum(tabOf(inV, tb[0]).length) + '</span></button>'; }).join('') + '</div>'; })() +
+        '<div class="ds-tblw" data-ks="fg"><table class="ds-tbl"><thead><tr><th class="c0">' + (function () { var ps = rows.filter(function (x) { return fg.sel[x.id]; }).length, st = !rows.length || !ps ? 'false' : ps === rows.length ? 'true' : 'mixed'; return '<span class="ds-chk' + (st === 'false' ? '' : ' on') + (rows.length ? '' : ' dis') + '" id="fgPageAll" role="checkbox" tabindex="0" aria-checked="' + st + '" aria-label="Select all ' + rows.length + ' items on this page" title="Select all on this page">' + (st === 'true' ? CHK : st === 'mixed' ? MIN : '') + '</span>'; })() + '</th><th>Item name</th><th style="width:104px">Style #</th><th style="width:104px">Activated</th><th style="width:72px" class="num">Price</th></tr></thead><tbody>' +
         (rows.length ? rows.map(function (x) {
           var on = !!fg.sel[x.id];
-          return '<tr data-fgrow="' + x.id + '"' + (on ? ' class="on"' : '') + '><td class="c0"><span class="ds-chk' + (on ? ' on' : '') + '" role="checkbox" aria-checked="' + on + '" aria-label="Select ' + x.st + '">' + (on ? CHK : '') + '</span></td>' +
-            '<td><div class="ds-nm"><span class="ell' + (x.nm ? '' : ' mut') + '">' + (x.nm ? esc(x.nm) : 'No item name') + '</span>' + (x.imp ? bdg('ok', 'Imported') : x.rem ? bdg('gray', 'Removed') : '') + '</div>' +
-            (on && x.imp ? '<div class="ds-ovr"><b>Overwrite</b> Replaces the item in Shopcord with FashionGo values.</div>' : '') + '</td>' +
+          return '<tr data-fgrow="' + x.id + '"' + (x.rem ? ' data-rem="1"' : '') + (on ? ' class="on"' : '') + '><td class="c0"><span class="ds-chk' + (on ? ' on' : '') + '" role="checkbox" aria-checked="' + on + '" aria-label="Select ' + x.st + '">' + (on ? CHK : '') + '</span></td>' +
+            '<td><div class="ds-nm"><span class="ell' + (x.nm ? '' : ' mut') + '">' + (x.nm ? esc(x.nm) : 'No item name') + '</span>' + (x.imp ? bdg('ok', 'Imported') : '') + '</div>' +
+            (on && x.imp ? '<div class="ds-ovr">Update or Skip on the next step</div>' : '') + '</td>' +
             '<td class="sub">' + x.st + '</td><td class="sub">' + fdate(x.act) + '</td><td class="sub num' + (x.ws ? '' : ' mut') + '">' + (x.ws ? money(x.ws) : 'No price') + '</td></tr>';
-        }).join('') : '<tr><td colspan="5" class="ds-empty">' + (qi.kind ? 'No matching item. Check the name or Style #.' : 'No item in this period.') + '</td></tr>') + '</tbody></table></div>' +
-        '<div class="ds-pg"><span>Showing ' + (vis.length ? fnum((fg.page - 1) * FGL.perPage + 1) + ' – ' + fnum(Math.min(vis.length, fg.page * FGL.perPage)) : '0') + ' of ' + fnum(vis.length) + '</span><span class="ds-pgb"><button type="button" class="ds-btn sm" data-fgpg="-1"' + (fg.page > 1 ? '' : ' disabled') + ' aria-label="Previous page">' + ic('left', 16) + '</button><span class="cur">' + fg.page + ' / ' + pages + '</span><button type="button" class="ds-btn sm" data-fgpg="1"' + (fg.page < pages ? '' : ' disabled') + ' aria-label="Next page">' + ic('right', 16) + '</button></span></div>' +
-        '</div><div class="ds-foot"><div class="ds-sum"><div><b>' + fnum(c.all) + ' selected</b></div>' + (c.o ? '<div class="ds-sumh">' + fnum(c.o) + ' already in Shopcord · not counted unless overwritten</div>' : '') + (more ? '<div class="ds-sumh">' + fnum(more) + ' more can be imported on later days</div>' : '') + '</div><button type="button" class="ds-btn sec" data-fgclose>Cancel</button><button type="button" class="ds-btn pri" id="fgReview"' + (c.all ? '' : ' disabled') + '>Continue</button></div></div></div>';
+        }).join('') : '<tr><td colspan="5" class="ds-empty">' + (qi.kind ? 'No matching item. Check the name or Style #.' : fg.tab === 'imp' ? 'No imported item in this view.' : (fg.tab || 'new') === 'new' && fgFiltered().length ? 'Every item in this view is already imported.' : scopeEmpty()) + '</td></tr>') + '</tbody></table></div>' +
+        '<div class="ds-pg"><span>Showing ' + (vis.length ? fnum((fg.page - 1) * FGL.perPage + 1) + ' – ' + fnum(Math.min(vis.length, fg.page * FGL.perPage)) : '0') + ' of ' + fnum(vis.length) + '</span><span class="ds-pgb"><button type="button" class="ds-btn sm" data-fgpg="-1"' + (fg.page > 1 ? '' : ' disabled') + ' aria-label="Previous page">' + ic('left', 16) + '</button><span class="cur">' + fg.page + ' / ' + pages + '</span><button type="button" class="ds-btn sm" data-fgpg="1"' + (fg.page < pages ? '' : ' disabled') + ' aria-label="Next page">' + ic('right', 16) + '</button></span></div>') +
+        '</div><div class="ds-foot"><div class="ds-sum"><div><b>' + fnum(fg.mode === 'col' ? c.all : c.n) + ' / ' + fnum(FGL.cap) + ' selected</b></div>' + (fg.mode === 'col' ? (function () { var nc = Object.keys(fg.cols).filter(function (k) { return fg.cols[k]; }).length; var d = colDupN(); return nc ? '<div class="ds-sumh">' + nc + (nc === 1 ? ' collection' : ' collections') + (d > 0 ? ' · duplicates counted once' : '') + '</div>' : ''; })() : '') + (c.o && fg.mode !== 'col' ? '<div class="ds-sumh">+ ' + fnum(c.o) + ' to update · you choose on the next step</div>' : '') + (more && !fg.start && fg.mode !== 'col' ? '<div class="ds-sumh">' + fnum(more) + ' more can be imported next time</div>' : '') + '</div><button type="button" class="ds-btn sec" data-fgclose>Cancel</button><button type="button" class="ds-btn pri" id="fgReview"' + (c.all ? '' : ' disabled') + '>Continue</button></div></div></div>';
+      }
     } else if (fg.step === 'run') {
       h = runHtml();
     } else {
       /* W3 확인 — PRD 문구 그대로. 버튼은 디자인 시스템 팝업처럼 반반(Back | Start import) */
       var c2 = selCounts(), overCap = c2.o && fg.ow === 'over' && c2.n + c2.o > FGL.cap; /* 예상 시간은 계산할 수 없어 보여 주지 않는다(개발, 2026-11-24) */
+      var opt = function (key, on, next, t, sub) { return '<button type="button" class="ds-opt" role="checkbox" aria-checked="' + on + '" data-' + key + '="' + next + '"><span class="ds-chk' + (on ? ' on' : '') + '">' + (on ? CHK : '') + '</span><span class="ds-optt"><b>' + t + '</b><span>' + sub + '</span></span></button>'; };
       var rad = function (v, t, s, rec, key) { key = key || 'as'; var on = fg[key] === v; return '<button type="button" class="ds-rad' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-' + key + '="' + v + '"><span class="ds-rdot' + (on ? ' on' : '') + '"></span><span class="ds-radt"><b>' + t + (rec ? bdg('ok', 'Recommended') : '') + '</b>' + (s ? '<span>' + s + '</span>' : '') + '</span></button>'; };
-      h = '<div class="ds-scrim"><div class="ds-pop fgr" role="dialog" aria-modal="true" aria-label="Review your import">' + head(FG_IMG, 'Review your import', fnum(c2.all) + ' item' + (c2.all > 1 ? 's' : '') + ' selected', 'data-fgclose') +
-        '<div class="ds-body"><div class="ds-lab">Add items as</div><div class="ds-rads" role="radiogroup">' + rad('active', 'Active', 'Ready for linesheets', 1) + rad('inactive', 'Inactive', 'Review first', 0) + '</div>' +
-        '<div class="ds-info">' + ic('info', 16, '#4a6fa5') + '<span>Not copied: inventory, later changes on FashionGo.<br>This may take a while. You can leave this page.</span></div>' +
-        (c2.o ? '<div class="ds-lab">' + fnum(c2.o) + ' item' + (c2.o > 1 ? 's' : '') + ' already in Shopcord</div><div class="ds-rads" role="radiogroup">' + rad('skip', 'Don’t overwrite', 'Keep the Shopcord version. Skip ' + (c2.o > 1 ? 'these items' : 'this item') + '.', 0, 'ow') + rad('over', 'Overwrite', 'Replace with FashionGo values', 0, 'ow') + '</div>' : '') +
-        (c2.o && fg.ow === 'over' ? '<button type="button" class="ds-consent" id="fgAgree" role="checkbox" aria-checked="' + !!fg.agree + '"><span class="ds-chk' + (fg.agree ? ' on' : '') + '">' + (fg.agree ? CHK : '') + '</span><span>I understand that the ' + fnum(c2.o) + ' item' + (c2.o > 1 ? 's' : '') + ' already in Shopcord will be overwritten with FashionGo values, and my edits to ' + (c2.o > 1 ? 'them' : 'it') + ' in Shopcord will be lost.</span></button>' : '') +
-        (overCap ? '<div class="ds-alert">Overwritten items count toward the ' + fnum(FGL.cap) + '. Go back and unselect ' + fnum(c2.n + c2.o - FGL.cap) + ' item' + (c2.n + c2.o - FGL.cap > 1 ? 's' : '') + '.</div>' : '') +
-        '</div><div class="ds-foot"><button type="button" class="ds-btn sec" id="fgBack">Go Back</button><button type="button" class="ds-btn pri" id="fgStart"' + ((c2.o && fg.ow === 'over' && !fg.agree) || (c2.o && fg.ow !== 'over' && c2.o >= c2.all) || overCap ? ' disabled' : '') + '>Start import</button></div></div></div>';
+      h = '<div class="ds-scrim"><div class="ds-pop fgr" role="dialog" aria-modal="true" aria-label="Review your import">' + head(SH_IMPORT, 'Review your import', fnum(c2.all) + ' item' + (c2.all > 1 ? 's' : '') + ' selected' + (fg.mode === 'col' ? (function () { var nc = Object.keys(fg.cols).filter(function (k) { return fg.cols[k]; }).length; return ' from ' + nc + (nc === 1 ? ' collection' : ' collections'); })() : ''), 'data-fgclose') +
+        /* 12/08 사용자(2): 체크박스는 헷갈린다 → 질문 두 개, 각각 둘 중 하나 고르는 토글 (Active|Inactive, Update|Skip) */
+        '<div class="ds-body"><div class="ds-qs">' +
+        (function () {
+          var seg = function (key, cur, opts) { return '<div class="ds-mseg" role="radiogroup">' + opts.map(function (o) { var on = cur === o[0]; return '<button type="button" role="radio" aria-checked="' + on + '"' + (on ? ' class="on"' : ' data-' + key + '="' + o[0] + '"') + '>' + o[1] + '</button>'; }).join('') + '</div>'; };
+          var asv = fg.as === 'inactive' ? 'inactive' : 'active', pl = c2.o > 1;
+          var q1 = '<div class="ds-q"><b class="ds-ql">Add new items as</b>' + seg('as', asv, [['active', 'Active'], ['inactive', 'Inactive']]) +
+            '<p class="ds-qh">' + (asv === 'active' ? 'Active items are ready for linesheets.' : 'Review them first, then make them active.') + '</p></div>';
+          var q2 = !c2.o ? '' : '<div class="ds-q"><b class="ds-ql">' + fnum(c2.o) + ' item' + (pl ? 's are' : ' is') + ' already in Shopcord</b>' + seg('ow', fg.ow === 'over' ? 'over' : 'skip', [['over', 'Update'], ['skip', 'Skip']]) +
+            '<p class="ds-qh">' + (fg.ow === 'over' ? 'Replace ' + (pl ? 'them' : 'it') + ' with the FashionGo version.' : 'The Shopcord version stays. ' + (pl ? 'They' : 'It') + ' won’t be imported.') + '</p>' +
+            '</div>'; /* 12/08 사용자: 동의 체크 삭제 — Update | Skip 선택과 설명으로 충분 */
+          return q1 + q2;
+        })() +
+        '</div>' +
+        '<p class="ds-fnote">' + shAlert('#a3a3a3') + '<span>Inventory and later changes on FashionGo aren’t copied. This may take a while. You can leave this page.</span></p>' +
+        (overCap ? '<div class="ds-alert">' + shAlert('#EF4444') + '<span>Updated items count toward the ' + fnum(FGL.cap) + '. Go back and unselect ' + fnum(c2.n + c2.o - FGL.cap) + ' item' + (c2.n + c2.o - FGL.cap > 1 ? 's' : '') + '.</span></div>' : '') +
+        '</div><div class="ds-foot"><button type="button" class="ds-btn sec" id="fgBack">Go Back</button><button type="button" class="ds-btn pri" id="fgStart"' + ((c2.o && fg.ow !== 'over' && c2.o >= c2.all) || overCap ? ' disabled' : '') + '>Start import</button></div></div></div>' +
+        cflHtml();
     }
     var ks = {}; fw.querySelectorAll('[data-ks]').forEach(function (el) { ks[el.dataset.ks] = el.scrollTop; });
     var foc = document.activeElement && document.activeElement.id, pos = foc && document.activeElement.selectionStart;
     fw.innerHTML = h;
     fw.querySelectorAll('[data-ks]').forEach(function (el) { if (ks[el.dataset.ks] && !fg.resetScroll) el.scrollTop = ks[el.dataset.ks]; });
     fg.resetScroll = false;
+    if (foc === 'fgSV' && $('fgSV')) { $('fgSV').focus(); try { $('fgSV').setSelectionRange(pos, pos); } catch (e) {} }
+    if (foc === 'fgCQ' && $('fgCQ')) { $('fgCQ').focus(); try { $('fgCQ').setSelectionRange(pos, pos); } catch (e) {} }
     if (foc === 'fgQ' && $('fgQ')) { $('fgQ').focus(); try { $('fgQ').setSelectionRange(pos, pos); } catch (e) {} }
+    if (foc && foc.indexOf('fgD-') === 0 && $(foc)) { $(foc).focus(); try { $(foc).setSelectionRange(pos, pos); } catch (e) {} }
   }
   /* 진행 · 결과 — FashionGo 가져오기의 독립된 화면(같은 팝업, 같은 자리). History에는 기록만 한 줄 남는다 */
   /* 진행 · 결과 — 같은 FashionGo 창 안에서. 문구 · 진행 막대 · 결과 문장은 확정 Shopify 가져오기 배너와 같은 틀
@@ -3438,34 +3928,35 @@
     if (run) {
       body = '<div class="ir-banner ir-prog fg-ban"><div class="ip-row"><span class="ip-spin"></span><span><b>Importing items from FashionGo</b></span></div>' +
         '<div class="ip-s">' + fnum(r.total) + (r.total === 1 ? ' item' : ' items') + ' · This may take a while. You can close this window.</div></div>' +
-        '<div class="fg-banh">Results will be in Upload History.<button type="button" class="ir-link" id="fgViewHist">View history</button></div>';
+        '<div class="fg-banh">Results will be in Upload &amp; Import History.<button type="button" class="ir-link" id="fgViewHist">View history</button></div>';
     } else {
       var g = {}; r.fail.forEach(function (f) { g[f[1]] = (g[f[1]] || 0) + 1; }); if (r.stopped) g['Canceled before import'] = r.total - r.done;
-      var t = r.deleted != null ? fnum(r.deleted) + ' new item' + (r.deleted === 1 ? ' from this import was' : 's from this import were') + ' deleted.' + (r.over ? ' ' + fnum(r.over) + ' overwritten item' + (r.over > 1 ? 's keep' : ' keeps') + ' FashionGo values.' : '') + ' ' + fnum(r.total - r.done + r.fail.length) + ' not imported.'
+      var t = r.deleted != null ? fnum(r.deleted) + ' new item' + (r.deleted === 1 ? ' from this import was' : 's from this import were') + ' deleted.' + (r.over ? ' ' + fnum(r.over) + ' updated item' + (r.over > 1 ? 's keep' : ' keeps') + ' the FashionGo version.' : '') + ' ' + fnum(r.total - r.done + r.fail.length) + ' not imported.'
         : fnum(r.ok) + (r.ok === 1 ? ' item' : ' items') + ' imported from FashionGo ' + (act ? 'and activated.' : 'as Inactive.') + (miss ? ' ' + fnum(miss) + ' not imported.' : '');
       body = '<div class="ir-banner fg-ban' + (miss ? ' ir-info' : '') + '"><span class="ir-i">' + (miss ? IR_I : IR_OK) + '</span><div>' + (r.stopped ? 'Import canceled. ' : '') + t + '<button type="button" class="ir-link" id="fgViewHist">View history</button></div></div>' +
-        (r.skipped ? '<div class="fg-banh">' + fnum(r.skipped) + ' item' + (r.skipped > 1 ? 's' : '') + ' already in Shopcord ' + (r.skipped > 1 ? 'were' : 'was') + ' skipped (not overwritten).</div>' : '') +
-        (r.over && r.deleted == null ? '<div class="fg-banh">' + (r.over === 1 ? '1 of them overwrote an item' : fnum(r.over) + ' of them overwrote items') + ' already in Shopcord.</div>' : '') +
+        (r.skipped ? '<div class="fg-banh">' + fnum(r.skipped) + ' item' + (r.skipped > 1 ? 's' : '') + ' already in Shopcord ' + (r.skipped > 1 ? 'were' : 'was') + ' skipped (not updated).</div>' : '') +
+        (r.over && r.deleted == null ? '<div class="fg-banh">' + (r.over === 1 ? 'Includes 1 update to an item' : 'Includes ' + fnum(r.over) + ' updates to items') + ' already in Shopcord.</div>' /* 12/10 사용자: 'n of them updated items …' 어색 → 문구 수정 */ : '') +
         (miss ? '<div class="ds-rep"><div class="ds-reph"><b>Report (xlsx)</b> · Style # and reason<button type="button" class="ds-btn act" data-dl="run">' + ic('download', 16, '#1f1f1f') + 'Download report</button></div>' + Object.keys(g).map(function (k) { return '<div class="ds-repr"><span>' + k + '</span><b>' + fnum(g[k]) + '</b></div>'; }).join('') + '</div>' : '') +
-        limChips(true);
+        ''; /* 12/14 사용자: 결과 창(⑥)에서는 Not imported yet 칩이 필요 없음 → 삭제. History(라인 662)는 그대로 */
     }
     /* Cancel 확인 창 — 지금까지 가져온 상품은 남고 남은 것만 취소(PRD 4-4). 원하면 이번에 새로 만든 상품까지 지우기 */
-    var conf = '';
-    if (run && fg.confirm) {
-      var del = !!fg.delNew, hasOver = r.q.some(function (x) { return x.imp && r.newIds.indexOf(x.id) < 0; }) || r.over > 0; /* 덮어쓰는 상품을 골랐는지는 시작 전에 알 수 있다 */
-      conf = '<div class="ds-scrim ds-conf"><div class="ds-pop sm" role="alertdialog" aria-modal="true" aria-label="Cancel import?">' +
-        '<div class="ds-h"><span class="ds-ico bad">' + ic('x', 16, '#ef4444') + '</span><div class="ds-ht"><div class="ds-t">Cancel import?</div></div></div>' +
-        '<div class="ds-cbody">Items not imported yet will be canceled. ' + (del ? 'New items imported so far will be deleted.' : 'Items already imported stay in Shopcord.') + ' You’ll see the numbers in Upload History.</div>' +
-        '<button type="button" class="ds-opt" id="fgCcDel" role="checkbox" aria-checked="' + del + '"><span class="ds-chk' + (del ? ' on' : '') + '">' + (del ? CHK : '') + '</span><span><b>Also delete new items from this import</b>' +
-          (hasOver ? '<span>Overwritten items can’t be restored.</span>' : '') + '<span>It still counts as today’s import.</span></span></button>' +
-        '<div class="ds-foot"><button type="button" class="ds-btn sec" id="fgCcKeep">Keep importing</button><button type="button" class="ds-btn red" id="fgCcGo">' + (del ? 'Cancel and delete' : 'Cancel import') + '</button></div></div></div>';
-    }
-    return '<div class="ds-scrim"><div class="ds-pop fgrun" role="dialog" aria-modal="true" aria-label="' + title + '">' + head(FG_IMG, title, fnum(r.total) + ' items selected · ' + r.when, 'data-fgclose') +
+    var conf = run && fg.confirm ? confHtml(r) : '';
+    return '<div class="ds-scrim"><div class="ds-pop fgrun" role="dialog" aria-modal="true" aria-label="' + title + '">' + head(SH_IMPORT, title, fnum(r.total + (r.skipped || 0)) + ' items selected · ' + r.when, 'data-fgclose') /* 12/10 사용자: Skip해도 머리글은 고른 수 그대로(가져옴 + 못 가져옴 + 건너뜀 = 고른 수) */ +
       '<div class="ds-body">' + body + '</div>' +
       '<div class="ds-foot">' + (run ? '<button type="button" class="ds-btn sec" id="fgRunStop">Cancel import</button><button type="button" class="ds-btn dark" data-fgclose>Close</button>'
         : '<button type="button" class="ds-btn dark" id="fgDone">Close</button>') + '</div></div></div>' + conf;
   }
-  /* 취소하며 이번에 새로 만든 상품 지우기 — 보유 한도는 돌아오고 일 한도는 돌아오지 않는다(PRD 1-4). 덮어쓴 상품은 되돌릴 수 없어 그대로 */
+  /* Cancel 확인 창 — FashionGo 창과 History(12/02, PRD v1.1 2-5) 둘 다에서 쓴다 */
+  function confHtml(r, inHist) {
+      var del = !!fg.delNew, hasOver = r.q.some(function (x) { return x.imp && r.newIds.indexOf(x.id) < 0; }) || r.over > 0; /* 덮어쓰는 상품을 골랐는지는 시작 전에 알 수 있다 */
+      return '<div class="ds-scrim ds-conf"><div class="ds-pop sm" role="alertdialog" aria-modal="true" aria-label="Cancel import?">' +
+        '<div class="ds-h"><span class="ds-ico bad">' + ic('x', 16, '#ef4444') + '</span><div class="ds-ht"><div class="ds-t">Cancel import?</div></div></div>' +
+        '<div class="ds-cbody">Items not imported yet will be canceled. ' + (del ? 'New items imported so far will be deleted.' : 'Items already imported stay in Shopcord.') + (inHist ? '' : ' You’ll see the numbers in Upload &amp; Import History.') + '</div>' +
+        '<button type="button" class="ds-opt" id="fgCcDel" role="checkbox" aria-checked="' + del + '"><span class="ds-chk' + (del ? ' on' : '') + '">' + (del ? CHK : '') + '</span><span><b>Also delete new items from this import</b>' +
+          '</span></button>' + (hasOver ? '<div class="ds-help">Updated items can’t be restored.</div>' : '') +
+        '<div class="ds-foot"><button type="button" class="ds-btn sec" id="fgCcKeep">Keep importing</button><button type="button" class="ds-btn red" id="fgCcGo">' + (del ? 'Cancel and delete' : 'Cancel import') + '</button></div></div></div>';
+  }
+  /* 취소하며 이번에 새로 만든 상품 지우기. 덮어쓴 상품은 되돌릴 수 없어 그대로 */
   function deleteNew(r) {
     r.items.forEach(function (it) { var i = FLOW.indexOf(it); if (i >= 0) FLOW.splice(i, 1); });
     r.newIds.forEach(function (id) { var x = fgById(id); if (x) x.imp = 0; });
@@ -3475,43 +3966,76 @@
   /* 1-2: 두 한도 중 더 적게 남은 쪽까지 고를 수 있다 */
   function canAdd(x) {
     var c = selCounts();
-    if (!dailyLeft()) { fg.note = 'You’ve imported today. You can select items after 12:00 AM PT.'; return false; }
-    if (!x.imp && c.n >= dailyLeft()) { fg.note = 'You can import up to ' + fnum(FGL.cap) + ' items at a time. Unselect items, or import the rest tomorrow.'; return false; }
+    if (!x.imp && c.n >= FGL.cap) { fg.note = 'You can import up to ' + fnum(FGL.cap) + ' items at a time. Unselect items, or import the rest when this import is done.'; return false; }
     return true;
+  }
+  /* 12/02: 머리 체크박스 = 이 페이지(50개) 전체 선택. 모두 체크돼 있으면 이 페이지만 해제. 새 상품은 1,000개까지만 */
+  function pageAll() {
+    var rs = pageRows(); if (!rs.length) return;
+    fg.note = '';
+    if (rs.every(function (x) { return fg.sel[x.id]; })) { rs.forEach(function (x) { delete fg.sel[x.id]; }); drawFg(); return; }
+    var hit = false, add = 0;
+    rs.forEach(function (x) { if (fg.sel[x.id]) return; if (!x.imp && selCounts().n >= FGL.cap) { hit = true; return; } fg.sel[x.id] = ++SEQ; add++; });
+    if (hit) fg.note = add ? fnum(add) + (add === 1 ? ' item on this page was' : ' items on this page were') + ' selected. You can import up to ' + fnum(FGL.cap) + ' items at a time.' : 'You can import up to ' + fnum(FGL.cap) + ' items at a time. Unselect items, or import the rest when this import is done.';
+    drawFg();
   }
   function toggleRow(id) {
     var x = fgById(id); if (!x) return;
     if (fg.sel[x.id]) { delete fg.sel[x.id]; fg.note = ''; }
-    else if (canAdd(x)) { fg.sel[x.id] = 1; fg.note = ''; }
+    else if (canAdd(x)) { fg.sel[x.id] = ++SEQ; fg.note = ''; }
     drawFg();
   }
   fw.addEventListener('click', function (e) {
     var t = e.target;
+    if (t.classList.contains('ds-cfl')) return; /* 모달 바깥을 눌러도 닫히지 않음 */
     if (t.classList.contains('ds-conf')) { fgRun.paused = false; fg.confirm = false; drawFg(); return; }
     if (t.classList.contains('ds-scrim') || t.closest('[data-fgclose]')) { fw.hidden = true; return; }
     /* 열린 드롭다운 · 달력은 바깥을 누르면 닫힌다 */
-    if ((fg.dd || fg.cal) && !t.closest('.ds-ddw')) { fg.dd = null; fg.cal = null; drawFg(); return; }
-    var dd = t.closest('[data-dd]'); if (dd) { fg.dd = fg.dd === dd.dataset.dd ? null : dd.dataset.dd; fg.cal = null; drawFg(); return; }
+    if ((fg.dd || fg.cal || fg.dr) && !t.closest('.ds-ddw')) { fg.dd = null; fg.cal = null; fg.dr = false; drawFg(); return; }
+    if (fg.cal && t.closest('.ds-drp') && !t.closest('.ds-cal') && !t.closest('[data-cal]')) { fg.cal = null; drawFg(); return; }
+    var dd = t.closest('[data-dd]'); if (dd) { fg.dd = fg.dd === dd.dataset.dd ? null : dd.dataset.dd; fg.cal = null; fg.dr = false; drawFg(); return; }
+    var cp = t.closest('[data-cpick]'); if (cp) { var set0 = fg.mode === 'cat' ? fg.cats : fg.cols, k0 = cp.dataset.cpick; if (set0[k0]) delete set0[k0]; else set0[k0] = 1; fg.page = 1; fg.resetScroll = true; preselect(); drawFg(); return; }
+    if (t.closest('#fgSVx')) { fg.sv = ''; fg.page = 1; preselect(); drawFg(); var sv0 = document.getElementById('fgSV'); if (sv0) sv0.focus(); return; }
     var pk = t.closest('[data-dd-pick]'); if (pk) {
       var p = pk.dataset.ddPick.split(':'); fg.dd = null; fg.page = 1; fg.resetScroll = true;
-      if (p[0] === 'mode') { fg.mode = p[1]; preselect(); if (p[1] === 'custom' && !fg.from) { fg.cal = 'from'; fg.calM = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1); } }
+      if (p[0] === 'mode') { if (fg.mode !== p[1]) { fg.q = ''; fg.cq = ''; fg.sv = ''; fg.start = ''; fg.t_start = null; fg.sort = 'newest'; } var modeWas = fg.mode; fg.mode = p[1]; preselect(); /* 12/09 사용자: 올아이템 · 컬렉션은 한 번에 같이 못 가져온다 — 탭을 바꾸면 선택이 새로 시작된다 */ if (p[1] === 'date') fg.end = fg.end || ymd(TODAY); if (p[1] === 'date' && !fg.start) { fg.cal = 'start'; fg.calM = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1); } if (p[1] === 'cat' || (p[1] === 'col' && isX())) { var st0 = p[1] === 'cat' ? fg.cats : fg.cols; if (!Object.keys(st0).length) fg.dd = 'pick'; } if (p[1] === 'custom') { fg.dr = true; fg.cal = fg.from ? null : 'from'; var bs = fg.from ? pd(fg.from) : TODAY; fg.calM = new Date(bs.getFullYear(), bs.getMonth(), 1); } }
       else fg.sort = p[1];
       drawFg(); return;
     }
     var cb = t.closest('[data-cal]'); if (cb) { var k = cb.dataset.cal; fg.dd = null; fg.cal = fg.cal === k ? null : k; var base = fg[k] ? pd(fg[k]) : TODAY; fg.calM = new Date(base.getFullYear(), base.getMonth(), 1); drawFg(); return; }
     var cn = t.closest('[data-calnav]'); if (cn) { fg.calM = new Date(fg.calM.getFullYear(), fg.calM.getMonth() + (+cn.dataset.calnav), 1); drawFg(); return; }
-    var dy = t.closest('[data-day]'); if (dy) { fg[fg.cal] = dy.dataset.day; if (fg.from && fg.to && fg.from > fg.to) { var s = fg.from; fg.from = fg.to; fg.to = s; } fg.cal = fg.cal === 'from' && !fg.to ? 'to' : null; fg.page = 1; preselect(); drawFg(); return; }
+    var dy0 = t.closest('[data-day]'); if (dy0 && (fg.cal === 'start' || fg.cal === 'end')) { fg[fg.cal] = dy0.dataset.day; fg['t_' + fg.cal] = null; fg.cal = null; fg.page = 1; fg.rpage = 1; selectFrom(); drawFg(); return; }
+    if (t.closest('#fgFromClr')) { fg.start = ''; fg.t_start = null; fg.end = ymd(TODAY); fg.t_end = null; fg.page = 1; selectFrom(); drawFg(); return; }
+    var dy = t.closest('[data-day]'); if (dy) { fg[fg.cal] = dy.dataset.day; fg.t_from = fg.t_to = null; if (fg.from && fg.to && fg.from > fg.to) { var s = fg.from; fg.from = fg.to; fg.to = s; } fg.cal = fg.cal === 'from' && !fg.to ? 'to' : null; if (!fg.cal && fg.from && fg.to) fg.dr = false; fg.page = 1; preselect(); drawFg(); return; }
+    var crow = t.closest('[data-fgcol]'); if (crow) { if (crow.classList.contains('dis')) return; var ck0 = crow.dataset.fgcol; if (fg.cols[ck0]) { delete fg.cols[ck0]; fg.note = ''; } else if (colSelN() >= FGL.cap) { fg.note = 'You can import up to ' + fnum(FGL.cap) + ' items at a time. Untick a collection first, or import this one next time.'; drawFg(); return; } else { fg.cols[ck0] = 1; fg.note = ''; } colSync(); drawFg(); return; }
+    if (t.closest('#fgCQx')) { fg.cq = ''; drawFg(); $('fgCQ').focus(); return; }
     var row = t.closest('[data-fgrow]'); if (row) { e.preventDefault(); toggleRow(row.dataset.fgrow); return; }
     var as = t.closest('[data-as]'); if (as) { fg.as = as.dataset.as; drawFg(); return; }
     var ow = t.closest('[data-ow]'); if (ow) { fg.ow = ow.dataset.ow; fg.agree = false; drawFg(); return; }
     if (t.closest('#fgAgree')) { fg.agree = !fg.agree; drawFg(); return; }
-    if (t.id === 'fgSelFound') { fg.note = ''; fgFiltered().forEach(function (x) { if (!fg.sel[x.id] && !x.imp && canAdd(x)) fg.sel[x.id] = 1; }); drawFg(); return; }
+    var tb = t.closest('[data-fgtab]'); if (tb) { fg.tab = tb.dataset.fgtab; fg.page = 1; fg.resetScroll = true; drawFg(); var l0 = fw.querySelector('[data-ks]'); if (l0) l0.scrollTop = 0; return; }
+    if (t.closest('#fgPageAll')) { pageAll(); return; }
+    if (isX() && fg.step === 'pick') {
+      var xl = t.closest('[data-xl]'); if (xl) { var k1 = xl.dataset.xl; if (fg.ck[k1]) delete fg.ck[k1]; else fg.ck[k1] = 1; drawFg(); return; }
+      var xr = t.closest('[data-xr]'); if (xr) { var k2 = xr.dataset.xr; if (xr.classList.contains('lock')) return; if (fg.rk[k2]) delete fg.rk[k2]; else fg.rk[k2] = 1; drawFg(); return; }
+      if (t.closest('#fgXAllL')) { var lr = xLeft().slice((fg.page - 1) * FGL.perPage, fg.page * FGL.perPage), allL = lr.length && lr.every(function (x) { return fg.ck[x.id]; }); lr.forEach(function (x) { if (allL) delete fg.ck[x.id]; else fg.ck[x.id] = 1; }); drawFg(); return; }
+      if (t.closest('#fgXAllR')) { var rr = xRight().slice((fg.rpage - 1) * FGL.perPage, fg.rpage * FGL.perPage).filter(function (x) { return fg.rtab === 'this' || !fg.sel[x.id]; }), allR = rr.length && rr.every(function (x) { return fg.rk[x.id]; }); rr.forEach(function (x) { if (allR) delete fg.rk[x.id]; else fg.rk[x.id] = 1; }); drawFg(); return; }
+      if (t.closest('#fgXAdd')) { xAdd(Object.keys(fg.ck)); drawFg(); return; }
+      if (t.closest('#fgXRem')) { xRemove(Object.keys(fg.rk)); drawFg(); return; }
+      if (t.closest('#fgXRe')) { xAdd(Object.keys(fg.rk)); fg.rk = {}; drawFg(); return; }
+      var rt = t.closest('[data-fgrtab]'); if (rt) { fg.rtab = rt.dataset.fgrtab; fg.rk = {}; fg.rpage = 1; drawFg(); var l1 = fw.querySelector('[data-ks=fgr]'); if (l1) l1.scrollTop = 0; return; }
+      var rp = t.closest('[data-fgrpg]'); if (rp && !rp.disabled) { fg.rpage += +rp.dataset.fgrpg; drawFg(); var l2 = fw.querySelector('[data-ks=fgr]'); if (l2) l2.scrollTop = 0; return; }
+      if (t.closest('#fgRQx')) { fg.rq = ''; fg.rpage = 1; drawFg(); return; }
+    }
+    if (t.id === 'fgSelFound') { fg.note = ''; fgFiltered().forEach(function (x) { if (!fg.sel[x.id] && !x.imp && canAdd(x)) fg.sel[x.id] = ++SEQ; }); drawFg(); return; }
     if (t.closest('#fgQx')) { fg.q = ''; fg.page = 1; fg.resetScroll = true; drawFg(); $('fgQ').focus(); return; }
     var b = t.closest('button'); if (!b || b.disabled) return;
     if (b.dataset.fgpg) { fg.page += +b.dataset.fgpg; fg.resetScroll = true; drawFg(); var l = fw.querySelector('[data-ks]'); if (l) l.scrollTop = 0; return; }
-    if (b.id === 'fgReview') { fg.step = 'review'; fg.agree = false; fg.ow = 'skip'; fg.dd = null; fg.cal = null; drawFg(); return; }
+    if (b.id === 'fgReview') { fg.step = 'review'; fg.agree = false; fg.ow = 'over'; /* 12/08 사용자: Update가 기본 */ fg.dd = null; fg.cal = null; fg.dr = false; drawFg(); return; }
     if (b.id === 'fgBack') { fg.step = 'pick'; drawFg(); return; }
-    if (b.id === 'fgStart') { startFg(); return; }
+    if (b.id === 'fgStart') { if (window.__fgConflict) { fg.conflict = window.__fgConflict; drawFg(); return; } startFg(); return; }
+    if (b.id === 'fgCflOk') { fg.conflict = false; fw.hidden = true; return; }
+    if (b.id === 'fgCflHist') { fg.conflict = false; fw.hidden = true; fgHistory(); return; }
     if (b.id === 'fgRunStop') { fgRun.paused = true; fg.confirm = true; fg.delNew = false; drawFg(); return; }
     if (b.id === 'fgCcKeep') { fgRun.paused = false; fg.confirm = false; drawFg(); return; }
     if (b.id === 'fgCcGo') { var del = fg.delNew; fg.confirm = false; fg.delNew = false; stopFg(); if (del) deleteNew(fgRun); return; }
@@ -3520,7 +4044,13 @@
     if (b.id === 'fgViewHist') { fw.hidden = true; fgHistory(); return; }
     if (b.dataset.dl) { toast('Report downloaded (mockup)'); return; }
   });
-  fw.addEventListener('keydown', function (e) { if (e.key === 'Escape' && (fg.dd || fg.cal)) { fg.dd = null; fg.cal = null; drawFg(); } });
+  fw.addEventListener('keydown', function (e) {
+    if (isX() && fg && fg.step === 'pick') {
+      if ((e.key === ' ' || e.key === 'Enter') && (e.target.id === 'fgXAllL' || e.target.id === 'fgXAllR')) { e.preventDefault(); var id0 = e.target.id; e.target.click(); var f0 = document.getElementById(id0); if (f0) f0.focus(); return; }
+      if ((e.metaKey || e.ctrlKey) && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !/INPUT/.test(e.target.tagName)) { e.preventDefault(); if (e.key === 'ArrowRight') xAdd(Object.keys(fg.ck)); else if (fg.rtab === 'this') xRemove(Object.keys(fg.rk)); drawFg(); return; }
+    }
+  });
+  fw.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && e.target.id === 'fgPageAll') { e.preventDefault(); pageAll(); var pa = document.getElementById('fgPageAll'); if (pa) pa.focus(); return; } if (e.key === 'Escape' && (fg.dd || fg.cal || fg.dr)) { if (fg.cal) fg.cal = null; else { fg.dd = null; fg.dr = false; } drawFg(); } });
 
   /* ── 실행 · Bulk Upload History (2-7, 4-3, 4-4) ── */
   function cut60(s) { if (s.length <= 60) return { v: s }; var t = s.slice(0, 60), i = t.lastIndexOf(' '); return { v: i > 30 ? t.slice(0, i) : t, cut: 1 }; }
@@ -3558,7 +4088,7 @@
       fgT.addEventListener('click', function (e) { var b = e.target.closest('[data-tact]'); if (!b) return; fgT.innerHTML = ''; if (b.dataset.tact === 'hist') fgHistory(); if (b.dataset.tact === 'prog') fgOpen(); });
     }
     var col = kind === 'ok' ? '#4f8f7c' : '#c0860e';
-    var icon = kind === 'ok' ? '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M10 3L4.5 8.5L2 6" stroke="#4F8F7C" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '<b>!</b>'; /* 라이브 Toast의 Icon / Check 12px */
+    var icon = kind === 'ok' ? '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.3333 4L6 11.3333L2.66667 8" stroke="#4F8F7D" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/></svg>' : shAlert('#C0860E'); /* 라이브 Toast의 Icon / Check 12px */
     fgT.innerHTML = '<div class="fg-toast ' + kind + '" role="status"><span class="fg-tico">' + icon + '</span><div class="fg-tc"><div class="fg-tt">' + title + '</div>' + (sub ? '<div class="fg-ts">' + sub + '</div>' : '') +
       (act ? '<button type="button" class="fg-tact" data-tact="' + act[1] + '">' + act[0] + ic('arrowR', 16, col) + '</button>' : '') + '</div></div>';
     clearTimeout(fgT._t); fgT._t = setTimeout(function () { fgT.innerHTML = ''; }, window.__fgToastMs || 5000);
@@ -3567,7 +4097,6 @@
   function finishFg() {
     var r = fgRun; clearInterval(window.__fgT);
     r.status = r.fail.length ? 'PARTIAL' : 'SUCCESS';
-    FGL.doneToday = true;
     if (r.created) window.__noItems = false;
     render();
     if (!fw.hidden && fg && fg.step === 'run') drawFg();
@@ -3578,7 +4107,6 @@
   function stopFg() {
     var r = fgRun; if (!r || r.status !== 'PENDING') return;
     clearInterval(window.__fgT); r.stopped = 1; r.status = 'PARTIAL';
-    FGL.doneToday = true;
     render(); drawHist(); fgSync(); if (!fw.hidden && fg && fg.step === 'run') drawFg();
   }
   var hTab = 'history';
@@ -3604,46 +4132,90 @@
           var miss = r.fail.length + (r.stopped ? r.total - r.done : 0);
           var sub = r.file ? '370 KB<i></i>' + r.when : (r.status === 'PENDING' ? fnum(r.total) + ' items selected<i></i>' + r.when : r.when);
           /* PRD W3: "N not imported · Download report" → 디자인 시스템의 다운로드 버튼("15 failed items")과 같은 모양 */
-          var act = r.status !== 'PENDING' && miss ? '<button type="button" class="ds-btn act" data-dl="' + i + '" title="Report (xlsx): Style # and reason">' + ic('download', 16, '#1f1f1f') + 'Download report</button>' : '';
-          /* History는 결과 기록만: 진행 · 취소는 FashionGo 창에서, 사유별 내용은 내려받는 리포트(xlsx)에 */
+          var act = r.status === 'PENDING' && !r.file ? '<button type="button" class="ds-btn act" id="fgHStop">Cancel import</button>' : r.status !== 'PENDING' && miss ? '<button type="button" class="ds-btn act" data-dl="' + i + '" title="Report (xlsx): Style # and reason">' + ic('download', 16, '#1f1f1f') + 'Download report</button>' : '';
+          /* History: 진행 중이면 Pending + Cancel import(12/02, PRD v1.1 2-5) · 사유별 내용은 내려받는 리포트(xlsx)에 */
           var prog = '';
           var rep = '';
           return '<tr' + (rep ? ' class="has-rep"' : '') + '><td><div class="ds-file">' + (r.file ? ic('sheet', 20, '#1f1f1f') : '<span class="ds-fgi">' + FG_IMG.replace('width="18" height="18"', 'width="20" height="20"') + '</span>') + '<div><div class="' + (r.file ? 'u' : '') + '">' + esc(r.name) + '</div><div class="ds-meta">' + sub + '</div>' + prog + '</div></div></td><td>' + stCell(r) + '</td><td>' + act + '</td></tr>' + rep;
         }).join('') + '</tbody></table></div>';
     }
-    hw.innerHTML = '<div class="ds-scrim"><div class="ds-pop fgh" role="dialog" aria-modal="true" aria-label="Bulk file upload">' + head(ic('files', 16, '#4a6fa5'), 'Bulk file upload', 'Import multiple items at once', 'data-hclose') +
-      '<div class="ds-body"><div class="ds-tabs" role="tablist"><button type="button" class="ds-tab' + (hTab === 'upload' ? ' on' : '') + '" role="tab" aria-selected="' + (hTab === 'upload') + '" data-htab="upload">Upload</button><button type="button" class="ds-tab' + (hTab === 'history' ? ' on' : '') + '" role="tab" aria-selected="' + (hTab === 'history') + '" data-htab="history">History</button></div>' + body + '</div></div></div>';
+    var hconf = window.__hConfirm && fgRun && fgRun.status === 'PENDING' ? confHtml(fgRun, true) : '';
+    hw.innerHTML = '<div class="ds-scrim"><div class="ds-pop fgh" role="dialog" aria-modal="true" aria-label="' + (hTab === 'history' ? 'Upload &amp; Import History' : 'Bulk file upload') + '">' + head(ic('files', 16, '#4a6fa5'), hTab === 'history' ? 'Upload &amp; Import History' : 'Bulk file upload', hTab === 'history' ? 'Bulk uploads and FashionGo imports' : 'Import multiple items at once', 'data-hclose') +
+      '<div class="ds-body"><div class="ds-tabs" role="tablist"><button type="button" class="ds-tab' + (hTab === 'upload' ? ' on' : '') + '" role="tab" aria-selected="' + (hTab === 'upload') + '" data-htab="upload">Upload</button><button type="button" class="ds-tab' + (hTab === 'history' ? ' on' : '') + '" role="tab" aria-selected="' + (hTab === 'history') + '" data-htab="history">History</button></div>' + body + '</div></div></div>' + hconf;
   }
   hw.addEventListener('click', function (e) {
     if (e.target.classList.contains('ds-scrim') || e.target.closest('[data-hclose]')) { hw.hidden = true; return; }
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.htab) { hTab = b.dataset.htab; drawHist(); return; }
     if (b.hasAttribute('data-fgstop')) { stopFg(); return; }
+    if (b.id === 'fgHStop') { fgRun.paused = true; window.__hConfirm = true; fg.delNew = false; drawHist(); return; }
+    if (b.id === 'fgCcKeep') { fgRun.paused = false; window.__hConfirm = false; drawHist(); return; }
+    if (b.id === 'fgCcGo') { var del0 = fg.delNew; window.__hConfirm = false; fg.delNew = false; stopFg(); if (del0) deleteNew(fgRun); drawHist(); return; }
+    if (b.id === 'fgCcDel') { fg.delNew = !fg.delNew; drawHist(); return; }
     if (b.dataset.dl) { toast('Report downloaded (mockup)'); return; }
   });
-  /* 메뉴 줄 — 진행 중이면 "Import in progress"(→ History), 한도 상태 안내(2-2) */
+  /* 메뉴 줄 — 가져오는 동안은 비활성(11/30: 누르지 못하게, 부제로 "Import in progress"). 한도 상태 안내(2-2) */
   window.fgSync = function () {
-    var b = document.querySelector('#addMenu [data-imp="fg"] .fg-sub'), lbl = document.querySelector('#addMenu [data-imp="fg"] .fg-lbl'); if (!b) return;
+    var row = document.querySelector('#addMenu [data-imp="fg"]'), b = row && row.querySelector('.fg-sub'), lbl = row && row.querySelector('.fg-lbl'); if (!b) return;
     var running = fgRun && fgRun.status === 'PENDING';
-    lbl.textContent = running ? 'Import in progress' : 'FashionGo';
-    b.textContent = running ? '' : !dailyLeft() ? 'Available after 12:00 AM PT' : fnum(FG.length) + ' active items';
+    lbl.textContent = 'FashionGo';
+    b.textContent = running ? 'Import in progress' : fnum(FG.length) + ' active items';
+    row.disabled = running; row.setAttribute('aria-disabled', row.disabled ? 'true' : 'false');
+    /* 12/01: 개발 확인 — FashionGo 가져오기와 엑셀(Bulk) 업로드는 서로 막지 않는다(PRD 1-6 대신). Add Bulk Item은 항상 열림 */
   };
-  /* 엑셀 업로드는 가져오는 동안 막힘(1-6) */
+  /* B안: 오른쪽 목록 검색 */
+  fw.addEventListener('input', function (e) { if (e.target.id === 'fgRQ') { fg.rq = e.target.value; fg.rpage = 1; drawFg(); var i2 = document.getElementById('fgRQ'); if (i2) { i2.focus(); try { i2.setSelectionRange(fg.rq.length, fg.rq.length); } catch (er) {} } } });
+  /* B안: 드래그 앤 드롭 — 체크한 줄을 잡으면 체크한 것 전부, 아니면 그 줄만. 왼쪽 → 오른쪽 = 이번 가져오기에 추가, 오른쪽(This import) → 왼쪽 = 빼기 */
+  fw.addEventListener('dragstart', function (e) {
+    var r = e.target.closest && e.target.closest('[data-xl],[data-xr]'); if (!r || !isX()) return;
+    var side = r.dataset.xl ? 'L' : 'R', id = r.dataset.xl || r.dataset.xr, set = side === 'L' ? fg.ck : fg.rk;
+    var ids = set[id] ? Object.keys(set) : [id];
+    fg.drag = { side: side, ids: ids };
+    try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ids.join(',')); } catch (er) {}
+    var gh = document.createElement('div'); gh.className = 'fgx ds-ghost'; gh.textContent = ids.length === 1 ? '1 item' : fnum(ids.length) + ' items'; document.body.appendChild(gh); try { e.dataTransfer.setDragImage(gh, 12, 12); } catch (er) {} setTimeout(function () { gh.remove(); }, 0);
+    fw.querySelectorAll('[data-xl],[data-xr]').forEach(function (n) { if (ids.indexOf(n.dataset.xl || n.dataset.xr) >= 0) n.classList.add('dragging'); });
+  });
+  fw.addEventListener('dragover', function (e) {
+    if (!fg || !fg.drag) return; var p = e.target.closest && e.target.closest('.ds-pane[data-drop]'); fw.querySelectorAll('.ds-pane.drop').forEach(function (n) { if (n !== p) n.classList.remove('drop'); });
+    if (!p || p.dataset.drop === fg.drag.side) return; e.preventDefault(); try { e.dataTransfer.dropEffect = 'move'; } catch (er) {} p.classList.add('drop');
+  });
+  fw.addEventListener('drop', function (e) {
+    if (!fg || !fg.drag) return; var p = e.target.closest && e.target.closest('.ds-pane[data-drop]'); var d = fg.drag; fg.drag = null;
+    if (!p || p.dataset.drop === d.side) { drawFg(); return; } e.preventDefault();
+    if (d.side === 'L') { xAdd(d.ids); if (fg.rtab !== 'this') fg.rtab = 'this'; } else xRemove(d.ids);
+    drawFg();
+  });
+  fw.addEventListener('dragend', function () { if (fg && fg.drag) { fg.drag = null; } fw.querySelectorAll('.drop,.dragging').forEach(function (n) { n.classList.remove('drop'); n.classList.remove('dragging'); }); });
+  /* 데모: 상품 고르기 화면 A안(상태 탭) · B안(양옆 목록) 바꾸기 */
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('#addMenu .mi'); if (!t) return;
-    if (/Add Bulk Item/.test(t.textContent) && fgRun && fgRun.status === 'PENDING') { e.stopImmediatePropagation(); state.addMenu = false; render(); fgToast('warn', 'Import in progress', 'You can upload after the FashionGo import finishes.'); }
-  }, true);
+    var b = e.target.closest('[data-fglay]'); if (!b) return;
+    window.__fgLayout = b.dataset.fglay === 'xfer' ? 'xfer' : 'tabs';
+    document.querySelectorAll('[data-fglay]').forEach(function (x) { x.classList.toggle('is-current', x === b); x.querySelector('.demo-ctl-check').innerHTML = x === b ? '✓' : ''; });
+    if (fg && fg.step === 'pick' && !fw.hidden) drawFg();
+    toast(b.querySelector('span:last-child').firstChild.textContent.trim());
+  });
   /* 데모: 한도 상황 바꾸기 */
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-fgs]'); if (!b) return;
     var s = b.dataset.fgs;
-    if (s === 'normal') { FGL.doneToday = false; fgMarkImported(999); }
-    if (s === 'daily') { FGL.doneToday = true; fgMarkImported(999); }
-    if (s === 'leadfirst') { FGL.doneToday = false; fgMarkImported(0); } /* 처음 가져오기(가져온 상품 0개) */
+    if (s === 'normal') { fgMarkImported(999); }
+    if (s === 'leadfirst') { fgMarkImported(0); } /* 처음 가져오기(가져온 상품 0개) */
+    setColData(s === 'colbig' ? 'big' : s === 'nocol' ? 'none' : ''); if (s === 'colbig') fgMarkImported(999); /* 12/09 컬렉션 상품 합 1,000 초과 */
     document.querySelectorAll('[data-fgs]').forEach(function (x) { x.classList.toggle('is-current', x === b); x.querySelector('.demo-ctl-check').innerHTML = x === b ? '✓' : ''; });
     fgSync(); toast(b.querySelector('span:last-child').firstChild.textContent.trim());
   });
-  fw.addEventListener('input', function (e) { if (e.target.id === 'fgQ') { fg.q = e.target.value; fg.page = 1; fg.resetScroll = true; drawFg(); } });
+  /* 날짜 직접 입력: mm/dd/yyyy가 다 맞으면 적용, 지우면 기간 해제 */
+  fw.addEventListener('input', function (e) {
+    var k = e.target.dataset && e.target.dataset.dinp; if (!k) return;
+    var v = e.target.value, m = v.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    fg['t_' + k] = v;
+    if (k === 'start' || k === 'end') { if (m) { var d1 = new Date(+m[3], +m[1] - 1, +m[2]); if (d1.getMonth() !== +m[1] - 1) return; fg[k] = ymd(d1); fg['t_' + k] = null; fg.cal = null; fg.calM = new Date(d1.getFullYear(), d1.getMonth(), 1); } else if (v === '') fg[k] = k === 'end' ? ymd(TODAY) : ''; else return; fg.page = 1; if (fg.start) selectFrom(); drawFg(); var f1 = document.getElementById('fgD-' + k); if (f1) { f1.focus(); } return; }
+    if (m) { var d = new Date(+m[3], +m[1] - 1, +m[2]); if (d.getMonth() !== +m[1] - 1) return; fg[k] = ymd(d); fg.t_from = fg.t_to = null; if (fg.from && fg.to && fg.from > fg.to) { var sw = fg.from; fg.from = fg.to; fg.to = sw; } fg.calM = new Date(d.getFullYear(), d.getMonth(), 1); }
+    else if (v === '') fg[k] = '';
+    else return;
+    fg.page = 1; preselect(); drawFg();
+  });
+  fw.addEventListener('input', function (e) { if (e.target.id === 'fgSV') { fg.sv = e.target.value; fg.page = 1; fg.resetScroll = true; preselect(); drawFg(); return; } if (e.target.id === 'fgQ') { fg.q = e.target.value; fg.page = 1; fg.resetScroll = true; drawFg(); return; } if (e.target.id === 'fgCQ') { fg.cq = e.target.value; drawFg(); } });
   /* ── PRD 참고(현재 Shopcord 화면): Items 목록 페이지당 12개 ── */
   window.fgPager = function (pg, pages) {
     var el = document.querySelector('.foot .pager'); if (!el) return;
@@ -3674,7 +4246,7 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-fgs]'); if (!b) return;
     var was = window.__noItems; window.__noItems = b.dataset.fgs === 'empty'; window.__startedEmpty = window.__noItems;
-    if (window.__noItems) { FGL.doneToday = false; fgMarkImported(0); fgSync(); }
+    if (window.__noItems) { fgMarkImported(0); fgSync(); }
     if (was !== window.__noItems) { state.pg = 1; render(); }
   });
   /* ── PRD W1①: Dashboard › Get Started — 상품이 없을 때 Items 카드에 FashionGo 가져오기 (2-1, "검토") ──
@@ -3683,8 +4255,9 @@
   var DIC = {
     items: '<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
     customers: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
-    linesheet: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
-    campaign: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    linesheet: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/>',
+    campaign: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/>',
+    card: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
     check: '<path d="M20 6 9 17l-5-5"/>', plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
     lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
     imp: '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>'
@@ -3700,20 +4273,21 @@
     var fgCard = c.key === 'items' && !done; /* 상품이 없을 때만 FashionGo 카드로 바뀐다 */
     var running = fgRun && fgRun.status === 'PENDING';
     var body = fgCard
-      ? '<p class="dc-t">Bring your FashionGo items</p><p class="dc-d">Import the items you already sell on FashionGo.</p>'
+      ? '<p class="dc-d">Bring your FashionGo items, or <button type="button" class="dc-link" data-dash="items">add your own</button></p>'
       : (done ? '<span class="dc-ok">Completed</span>' : '') + '<p class="dc-d">' + c.d + '</p>';
     var btn = fgCard
-      ? '<button type="button" class="dc-btn" data-dash="fg">' + (window.__coachDot && !running ? '<span class="dc-dot" aria-hidden="true"></span>' : '') + (running ? '' : DSVG(DIC.imp, 16, 2)) + (running ? 'Import in progress' : 'Import from FashionGo') + '</button><button type="button" class="dc-link" data-dash="items">Add items manually</button>'
+      ? '<button type="button" class="dc-btn" data-dash="fg"' + (running ? ' disabled' : '') + '>' + (window.__coachDot && !running ? '<span class="dc-dot" aria-hidden="true"></span>' : '') + (running ? '' : DSVG(DIC.imp, 16, 2)) + (running ? 'Import in progress' : 'Import from FashionGo') + '</button>'
       : '<button type="button" class="dc-btn' + (done ? ' on' : '') + '" data-dash="' + (c.key === 'items' ? 'items' : 'none') + '">' + (done ? '' : DSVG(DIC.plus, 16, 2)) + (done ? c.mg : c.cta) + '</button>';
     return '<article class="dc' + (done ? ' on' : '') + (fgCard ? ' fg' : '') + '">' +
       (done ? '' : '<span class="dc-lock">' + DSVG(DIC.lock, 12, 2) + '</span>') +
-      '<div class="dc-top"><span class="dc-ic">' + DSVG(DIC[c.key], 28) + (done ? '<span class="dc-chk">' + DSVG(DIC.check, 16, 2) + '</span>' : '') + '</span>' + body + '</div>' +
+      '<div class="dc-top"><span class="dc-ic">' + DSVG(DIC[c.key], 24) + (done ? '<span class="dc-chk">' + DSVG(DIC.check, 16, 2) + '</span>' : '') + '</span>' + body + '</div>' +
       '<div class="dc-act">' + btn + '</div></article>';
   }
   function drawDash() {
     var v = document.getElementById('dashView'); if (!v) return;
     var empty = !!window.__noItems; /* 새 벤더(상품 0개)는 4단계 모두 완료 전, 그 밖에는 모두 완료 */
     v.innerHTML = '<div class="dash"><header class="dh"><h1>Welcome</h1><p>Here\'s how your Linesheets are performing.</p></header>' +
+      '<div class="dpay"><span class="dpay-ic">' + DSVG(DIC.card, 16, 1.33).replace('currentColor', '#4a6fa5') + '</span><div class="dpay-c"><b>Complete your payment setup</b><span>Add your payment details to activate your account. You can start building your catalog and linesheets in the meantime.</span></div><button type="button" class="dpay-btn">Set Up Payments</button></div>' +
       '<section class="dgs"><h2>Get Started</h2><div class="dgrid">' + DCARDS.map(function (c) { return dashCard(c, c.key === 'items' ? !empty : !(empty || window.__startedEmpty)); }).join('') + '</div></section></div>';
     drawCoach();
   }
@@ -3778,7 +4352,7 @@
 
 <script id="share-js">
 (function () {
-  var CASES = [["start", "처음 화면", "Items 목록", "아무 케이스도 고르지 않은 기본 상태 (오늘 가져오기 전 · 한 번에 최대 1,000개)"], ["w1-coach", "시작점 · W1", "W1⓪ 온보딩 직후 코치마크 (제안)", "FashionGo로 로그인한 벤더에게 한 번만. 화면을 어둡게 하고 다음 할 일을 가리킨다"], ["w1-dot", "시작점 · W1", "W1⓪′ Skip 뒤 · 버튼에 핑크 점", "코치마크를 닫아도 가져오기를 시작할 때까지 버튼에 작은 점이 남는다"], ["w1-dash", "시작점 · W1", "W1① Dashboard · 상품 0개", "Get Started의 Items 카드가 FashionGo 가져오기로 바뀐다 (PRD 2-1 \"검토\")"], ["w1-empty", "시작점 · W1", "W1② Items · 상품 0개", "Add Your First Item ▾ 메뉴에 Import from FashionGo"], ["w1-menu", "시작점 · W1", "W1③ Items › Add New Item ▾", "기본 위치. IMPORT FROM 아래 FashionGo"], ["f1-pick", "Flow 1 · 가져오기 (기본)", "③ 상품 고르기", "아직 가져오지 않은 최신 상품 1,000개가 미리 선택된다"], ["f1-review", "Flow 1 · 가져오기 (기본)", "④ 확인 · Active / Inactive", "Continue 다음. 상태를 고르고 Start import"], ["f1-run", "Flow 1 · 가져오기 (기본)", "⑤ 가져오는 중", "같은 창에서 진행. ×로 닫아도 계속 돈다 (데모는 느리게)"], ["f1-done", "Flow 1 · 가져오기 (기본)", "⑥ 완료 · 일부 실패 + 리포트", "실패 이유별 개수와 Download report, 오른쪽 위 완료 토스트"], ["f1-hist", "Flow 1 · 가져오기 (기본)", "⑦ Bulk file upload › History", "History는 결과만 보여 준다"], ["f2-pick", "Flow 2 · 처음 가져오기 (상품 0개)", "3L 상품 고르기 · 최신 1,000개 미리 선택", "한 번에 최대 1,000개, 나머지는 다음 날"], ["f3-pick", "Flow 3 · 덮어쓰기", "3a Imported 상품을 체크", "이미 가져온 상품을 고르면 확인 화면에서 덮어쓸지 고른다"], ["f3-consent", "Flow 3 · 덮어쓰기", "4a 확인 · 덮어쓰기 선택", "기본은 Don’t overwrite(건너뜀). 컨센트 없이 시작할 수 있다"], ["f3-over", "Flow 3 · 덮어쓰기", "4a′ Overwrite를 고르면 컨센트", "체크하기 전에는 Start import가 꺼져 있다"], ["f4-confirm", "Flow 4 · 취소 — 가져온 건 남김", "5a Cancel 확인 (멈춤)", "Cancel을 누르면 곧바로 멈추고 확인 창"], ["f4-done", "Flow 4 · 취소 — 가져온 건 남김", "5c 취소 결과", "이미 가져온 상품은 남는다"], ["f5-confirm", "Flow 5 · 취소하면서 새 상품 삭제", "5b 삭제 옵션 체크", "덮어쓴 상품은 되돌릴 수 없고 오늘 한도는 안 돌아온다"], ["f5-done", "Flow 5 · 취소하면서 새 상품 삭제", "5d 삭제 결과", "이번에 새로 만든 상품을 지운 결과"], ["f6-daily", "Flow 6 · 오늘 이미 가져왔을 때", "하루 1건 · 다음 날 다시", "Next import after 12:00 AM PT"], ["f6-menu", "Flow 6 · 오늘 이미 가져왔을 때", "메뉴 · Available after 12:00 AM PT", "버튼은 숨기지 않고 언제 다시 되는지 알린다 (2-2)"], ["f7-all", "Flow 7 · 그 밖의 결과", "6a 전부 성공", "실패 0"], ["f7-inactive", "Flow 7 · 그 밖의 결과", "6b Inactive로 가져옴", "확인 화면에서 Inactive를 고른 경우"], ["f7-toast", "Flow 7 · 그 밖의 결과", "6c 창을 닫은 뒤 완료 토스트", "어느 화면에 있든 오른쪽 위에 뜬다"], ["f8-menu", "Flow 8 · 가져오는 동안", "8a Add New Item ▾ · Import in progress", "누르면 새 가져오기가 아니라 진행 창을 다시 연다"], ["f8-bulk", "Flow 8 · 가져오는 동안", "8b Add Bulk Item 막힘", "엑셀 업로드는 끝날 때까지 기다린다 (1-6)"], ["e1-menu", "Edge Cases", "Edge 1 · Which items 메뉴", "PRD 드롭다운 그대로"], ["e1-12", "Edge Cases", "Edge 1 · 최근 12개월", "기간 안의 상품 중 최신순으로 한도만큼"], ["e1-custom", "Edge Cases", "Edge 1 · 직접 지정 (달력)", "Custom date range"], ["e1-list", "Edge Cases", "Edge 1 · 목록에서 고르기", "미리 선택 없이 직접 체크"], ["e2-sort", "Edge Cases", "Edge 2 · Sort 메뉴", "보이는 순서만 바꾸고 선택은 유지"], ["e3-search", "Edge Cases", "Edge 3 · Style # 여러 개 붙여넣기", "찾은 것 · 못 찾은 Style # 표시"], ["e4-over", "Edge Cases", "Edge 4 · 1,000개보다 많이 체크", "1,000개까지만 체크되고 안내가 나온다"], ["e5-removed", "Edge Cases", "Edge 5 · Removed 상품 다시 가져오기", "Shopcord에서 지운 상품은 다시 가져올 수 있는 상품 — 미리 선택되고 새 상품으로 만든다"], ["e6-upload", "Edge Cases", "Edge 6 · Bulk file upload › Upload 탭", "기존(as-is) 화면"], ["e7-page", "Edge Cases", "Edge 7 · Items 12개씩 페이지", "PRD 참고 — 가져온 뒤 상품이 많을 때 아래 페이지"], ["e8-two", "Edge Cases", "Edge 8 · 탭 두 개로 동시 시작 (제안)", "서버가 벤더당 1건을 막을 때의 제안 토스트. View history → Upload History"]];
+  var CASES = [["start", "처음 화면", "Items 목록", "아무 케이스도 고르지 않은 기본 상태 (가져오기 전 · 한 번에 최대 1,000개)"], ["w1-menu", "시작점 · Flow 1 ① · Flow 2", "① Items › Add New Item ▾", "기본 위치. IMPORT FROM 아래 FashionGo. 누르면 Collections 화면으로 열린다"], ["w1-empty", "시작점 · Flow 1 ① · Flow 2", "② Items · 상품 0개", "Add Your First Item ▾ 메뉴에 Import from FashionGo"], ["w1-dash", "시작점 · Flow 1 ① · Flow 2", "D1 · Dashboard · 상품 0개", "Get Started의 Items 카드가 FashionGo 가져오기로 바뀐다 (PRD 2-1 \"검토\")"], ["w1-coach", "시작점 · Flow 1 ① · Flow 2", "D2 · 온보딩 직후 코치마크 (제안)", "FashionGo로 로그인한 벤더에게 한 번만. 화면을 어둡게 하고 다음 할 일을 가리킨다"], ["w1-dot", "시작점 · Flow 1 ① · Flow 2", "D3 · Skip 뒤 · 버튼에 핑크 점 (제안)", "코치마크를 닫아도 가져오기를 시작할 때까지 버튼에 작은 점이 남는다"], ["fc-pick", "A · Flow C1 · 컬렉션으로 가져오기", "③ Collections 고르기 (기본)", "창이 처음 열리는 화면. 상품 없이 컬렉션만 한 줄씩, 처음엔 전부 선택(합이 1,000개를 넘으면 Edge C3)"], ["fc-review", "A · Flow C1 · 컬렉션으로 가져오기", "④ 확인 · Active / Inactive · Update", "이미 Shopcord에 있는 상품은 Update가 기본"], ["fc-run", "A · Flow C1 · 컬렉션으로 가져오기", "⑤ 가져오는 중", "All items와 같은 화면"], ["fc-done", "A · Flow C1 · 컬렉션으로 가져오기", "⑥ 완료 · 업데이트 포함", "새 상품 + 업데이트한 상품(Update 기본) · 리포트"], ["fc-upd", "A · Flow C2 · 업데이트 — 이미 Shopcord에 있는 상품", "4a 확인 · Skip을 고르면", "이미 Shopcord에 있는 상품은 건너뛰고 Shopcord 버전을 둔다"], ["fc-upd-done", "A · Flow C2 · 업데이트 — 이미 Shopcord에 있는 상품", "6a 완료 · Skip", "새 상품만 가져오고, 이미 있는 상품은 Shopcord 버전 그대로"], ["e1-col", "A · Edge C1 · 컬렉션 일부 풀기", "E5 · 처음엔 전부 선택", "상품 없이 컬렉션 목록만(Shopify 가져오기와 같은 모양)"], ["e1-col-pick", "A · Edge C1 · 컬렉션 일부 풀기", "E5b · 두 개 풀기", "체크를 풀면 그 컬렉션 상품이 빠진다"], ["e10-colover", "A · Edge C3 · 컬렉션 상품이 1,000개 넘음", "E11 · 통째로 들어가는 컬렉션만", "컬렉션은 통째로만. 최신순으로 통째로 들어가는 컬렉션만 담고, 안 들어가는 컬렉션은 비활성"], ["e10-colover-tick", "A · Edge C3 · 컬렉션 상품이 1,000개 넘음", "E11b · 최신 컬렉션 하나를 풀면", "하나를 풀면 자리가 생겨, 통째로 들어가는 오래된 컬렉션을 다시 고를 수 있다"], ["e10-colover-review", "A · Edge C3 · 컬렉션 상품이 1,000개 넘음", "E11c · 확인", "통째로 담은 만큼(1,000 이하) · 고른 컬렉션 수"], ["fc-all", "A · Flow C3 · 그 밖의 결과", "6a 전부 성공", "Fall Drop 1 컬렉션 하나(29개)만 골라 실패 0 (12/10)"], ["fc-inactive", "A · Flow C3 · 그 밖의 결과", "6b Inactive로 가져옴", "확인 화면에서 Inactive를 고른 경우"], ["fc-toast", "A · Flow C3 · 그 밖의 결과", "6c 창을 닫은 뒤 완료 토스트", "어느 화면에 있든 오른쪽 위에 뜬다"], ["fc-two", "A · Edge C2 · 다른 사람이 먼저 시작", "E9 · Import already in progress", "컬렉션 확인 화면(777개 · 20개 컬렉션)에서 Start import를 누르면 모달로 알린다 (12/10)"], ["e12-nocol", "A · Edge C4 · 컬렉션이 없는 벤더", "E12 · Collections 비활성 · All items로 열림", "컬렉션이 하나도 없으면 Collections 버튼이 비활성이고, 창은 All items로 열린다 (12/10)"], ["f1-pick", "B · Flow 1 · All items로 가져오기", "③ All items 고르기", "All items로 바꾸면 아직 가져오지 않은 최신 상품 1,000개가 미리 선택된다"], ["f1-review", "B · Flow 1 · All items로 가져오기", "④ 확인 · Active / Inactive", "Continue 다음. 상태를 고르고 Start import"], ["f1-run", "B · Flow 1 · All items로 가져오기", "⑤ 가져오는 중", "같은 창에서 진행. ×로 닫아도 계속 돈다 (데모는 느리게)"], ["f1-done", "B · Flow 1 · All items로 가져오기", "⑥ 완료 · 일부 실패 + 리포트", "실패 이유별 개수와 Download report, 오른쪽 위 완료 토스트"], ["f1-hist", "B · Flow 1 · All items로 가져오기", "⑦ Upload & Import History", "결과와 리포트. 진행 중에는 Pending"], ["f2-pick", "B · Flow 2 · 처음 가져오기 (상품 0개)", "3L 상품 고르기 · 최신 1,000개 미리 선택", "한 번에 최대 1,000개, 나머지는 이번 가져오기가 끝나면 이어서"], ["f3-pick", "B · Flow 3 · 업데이트 — 가져온 상품을 고르면", "3a Imported 상품을 체크", "이미 가져온 상품을 고르면 확인 화면에서 업데이트할지 고른다"], ["f3-consent", "B · Flow 3 · 업데이트 — 가져온 상품을 고르면", "4a 확인 · Update (기본)", "Update | Skip 중 Update가 기본. 동의 체크 없이 바로 시작"], ["f3-over", "B · Flow 3 · 업데이트 — 가져온 상품을 고르면", "4b Skip을 고르면", "이미 있는 상품은 건너뛰고 Shopcord 버전을 둔다"], ["f7-all", "B · Flow 4 · 그 밖의 결과", "6a 전부 성공", "실패 0"], ["f7-inactive", "B · Flow 4 · 그 밖의 결과", "6b Inactive로 가져옴", "확인 화면에서 Inactive를 고른 경우"], ["f7-toast", "B · Flow 4 · 그 밖의 결과", "6c 창을 닫은 뒤 완료 토스트", "어느 화면에 있든 오른쪽 위에 뜬다"], ["f8-menu", "B · Flow 5 · 가져오는 동안 (C4도 같음)", "7a Add New Item ▾ · FashionGo 비활성", "가져오는 동안 FashionGo 줄만 눌리지 않는다. Add Bulk Item은 그대로 쓸 수 있다 (12/01 개발 확인)"], ["e1-search", "B · Edge 1 – 7", "Edge 1 · All items 검색", "상품명이나 Style #로 찾는다. 선택은 그대로"], ["e2-sort", "B · Edge 1 – 7", "Edge 2 · Sort 메뉴", "보이는 순서만 바꾸고 선택은 유지"], ["e3-search", "B · Edge 1 – 7", "Edge 3 · All items 검색 · Style # 여러 개 붙여넣기", "찾은 것 · 못 찾은 Style # 표시"], ["e4-over", "B · Edge 1 – 7", "Edge 4 · 1,000개보다 많이 체크", "1,000개까지만 체크되고 안내가 나온다"], ["e5-removed", "B · Edge 1 – 7", "Edge 5 · 지운 상품 다시 가져오기", "Shopcord에서 지운 상품은 미리 선택되지 않는다. 벤더가 체크하면 새 상품으로 가져온다(PRD v1.1 3-3)"], ["e8-two", "B · Edge 1 – 7", "Edge 6 · 다른 사람이 먼저 시작", "창을 열어 둔 사이 다른 직원이 먼저 가져오기를 시작하면, Start import에서 모달로 알린다"], ["e9-pageall", "B · Edge 1 – 7", "Edge 7 · 이 페이지 50개 전체 선택 · 해제", "표 머리 체크박스로 지금 페이지만 한 번에 해제하거나 다시 선택. 새 상품은 1,000개까지만"], ["f1-hist-stop", "참고 · 취소 (피그마에는 없음 · 가져오는 시간 개발 확인 뒤 결정)", "History에서 Cancel import", "진행 중인 줄에서도 멈출 수 있다(PRD v1.1 2-5). 같은 취소 창"], ["f4-confirm", "참고 · 취소 (피그마에는 없음 · 가져오는 시간 개발 확인 뒤 결정)", "Cancel 확인 (멈춤)", "Cancel을 누르면 곧바로 멈추고 확인 창"], ["f4-done", "참고 · 취소 (피그마에는 없음 · 가져오는 시간 개발 확인 뒤 결정)", "취소 결과 · 가져온 건 남김", "이미 가져온 상품은 남는다"], ["f5-confirm", "참고 · 취소 (피그마에는 없음 · 가져오는 시간 개발 확인 뒤 결정)", "삭제 옵션 체크", "덮어쓴 상품은 되돌릴 수 없다"], ["f5-done", "참고 · 취소 (피그마에는 없음 · 가져오는 시간 개발 확인 뒤 결정)", "삭제 결과", "이번에 새로 만든 상품을 지운 결과"]];
   var byId = {}; CASES.forEach(function (c) { byId[c[0]] = c; });
   var w = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var $ = function (q) { return document.querySelector(q); };
@@ -3786,11 +4360,14 @@
   var ev = function (e) { e.dispatchEvent(new MouseEvent('click', { bubbles: true })); };
   var rows = function () { return [].slice.call(document.querySelectorAll('[data-fgrow]')); };
   var demo = async function (k) { cl('[data-fgs="' + k + '"]'); await w(150); document.querySelectorAll('.toast').forEach(function (t) { t.classList.remove('on'); }); }; /* 데모용 검정 알림은 숨김 */
-  var mode = async function (v) { cl('[data-dd=mode]'); await w(100); cl('[data-dd-pick="mode:' + v + '"]'); await w(150); };
+  var mode = async function (v) { cl('[data-dd-pick="mode:' + v + '"]'); await w(150); };
   var until = async function (fn, ms) { var t = 0; while (!fn() && t < (ms || 12000)) { await w(150); t += 150; } };
-  var open = async function () { window.fgOpen(); await w(200); };
+  var open = async function () { window.fgOpen(); await w(200); }; /* 12/09: 기본이 Collections */
+  var colOnly = async function (nm) { for (var k = 0; k < 40; k++) { var r = [].slice.call(document.querySelectorAll('.ds-crow')).filter(function (x) { return (x.textContent.trim().indexOf(nm) === 0) !== x.classList.contains('on'); })[0]; if (!r) break; ev(r); await w(40); } await w(150); }; /* 12/10: 컬렉션 하나만 (누를 때마다 목록을 다시 그리니 매번 다시 찾는다) */
+  var openAll = async function () { await open(); await mode('all'); };
+  var pick3 = async function () { if (window.__fgPickStyles) window.__fgPickStyles(['LB-T2041', 'LB-P1187', 'LB-J0730']); await w(250); }; /* 상품 3개만 고르기 (목업 훅) */
   var tick3 = async function () { for (var k = 0; k < 3; k++) { var r = rows().filter(function (x) { return !x.querySelector('.ds-bdg') && !x.querySelector('.mut') && !x.classList.contains('on'); })[0]; if (r) ev(r.querySelector('td.sub') || r); await w(100); } };
-  var pickImported = async function () { var on = $('.fgx tbody tr.on td.sub'); if (on) ev(on); await w(120); var r = rows().filter(function (x) { return /Imported/i.test(x.textContent); })[0]; if (r) ev(r.querySelector('td.sub') || r); await w(150); };
+  var pickImported = async function () { var on = $('.fgx tbody tr.on td.sub'); if (on) ev(on); await w(120); cl('[data-fgtab=imp]'); await w(150); var r = rows().filter(function (x) { return /Imported/i.test(x.textContent); })[0]; if (r) ev(r.querySelector('td.sub') || r); await w(150); };
   var start = async function (over) { cl('#fgReview'); await w(200); if (over && $('[data-ow=over]')) { ev($('[data-ow=over]')); await w(100); } if ($('#fgAgree')) { ev($('#fgAgree')); await w(100); } cl('#fgStart'); await w(300); };
   var done = function () { return !!$('#fgDone'); };
   var slow = function () { window.__fgTick = 1500; };
@@ -3802,37 +4379,47 @@
     'w1-dash': async function () { await demo('empty'); dash(); },
     'w1-empty': async function () { await demo('empty'); cl('#emptyAdd'); },
     'w1-menu': async function () { cl('#addBtn'); },
-    'f1-pick': async function () { await open(); },
-    'f1-review': async function () { await open(); cl('#fgReview'); },
-    'f1-run': async function () { slow(); await open(); await start(); await w(2500); },
-    'f1-done': async function () { await open(); await start(); await until(done); },
-    'f1-hist': async function () { await open(); await start(); await until(done); cl('#fgDone'); await w(150); window.fgHistory(); },
-    'f2-pick': async function () { await demo('leadfirst'); await open(); },
-    'f3-pick': async function () { await open(); await pickImported(); },
-    'f3-consent': async function () { await open(); await pickImported(); cl('#fgReview'); },
-    'f3-over': async function () { await open(); await pickImported(); cl('#fgReview'); await w(150); cl('[data-ow=over]'); },
-    'f4-confirm': async function () { slow(); await open(); await start(); await w(2500); cl('#fgRunStop'); },
-    'f4-done': async function () { slow(); await open(); await start(); await w(2500); cl('#fgRunStop'); await w(150); cl('#fgCcGo'); },
-    'f5-confirm': async function () { slow(); await open(); await pickImported(); await start(true); await w(2500); cl('#fgRunStop'); await w(150); cl('#fgCcDel'); },
-    'f5-done': async function () { slow(); await open(); await pickImported(); await start(true); await w(2500); cl('#fgRunStop'); await w(150); cl('#fgCcDel'); await w(100); cl('#fgCcGo'); },
-    'f6-daily': async function () { await demo('daily'); await open(); },
-    'f6-menu': async function () { await demo('daily'); cl('#addBtn'); },
-    'f7-all': async function () { await open(); await mode('list'); await tick3(); await start(); await until(done); },
-    'f7-inactive': async function () { await open(); await mode('list'); await tick3(); cl('#fgReview'); await w(200); cl('[data-as=inactive]'); await w(100); cl('#fgStart'); await until(done); },
-    'f7-toast': async function () { await open(); await mode('list'); await tick3(); cl('#fgReview'); await w(200); cl('#fgStart'); await w(50); cl('[data-fgclose]'); await until(function () { return !!$('.fg-toast'); }); },
-    'f8-menu': async function () { slow(); await open(); await start(); await w(800); cl('[data-fgclose]'); await w(150); cl('#addBtn'); },
-    'f8-bulk': async function () { slow(); await open(); await start(); await w(800); cl('[data-fgclose]'); await w(150); cl('#addBtn'); await w(150); var b = [].slice.call(document.querySelectorAll('#addMenu .mi')).filter(function (m) { return /Add Bulk Item/.test(m.textContent); })[0]; if (b) b.click(); },
-    'e1-menu': async function () { await open(); cl('[data-dd=mode]'); },
-    'e1-12': async function () { await open(); await mode('12'); },
-    'e1-custom': async function () { await open(); await mode('custom'); },
-    'e1-list': async function () { await open(); await mode('list'); },
-    'e2-sort': async function () { await open(); cl('[data-dd=sort]'); },
-    'e3-search': async function () { await open(); var i = $('#fgQ'); i.value = 'LB-T2041, LB-P1187, LB-D3310, LB-K1185, LB-X9999'; i.dispatchEvent(new Event('input', { bubbles: true })); await w(200); },
-    'e4-over': async function () { await open(); for (var i = 0; i < 60; i++) { var r = rows().filter(function (x) { return !x.classList.contains('on') && !/Imported/i.test(x.textContent); })[0]; if (r) { ev(r.querySelector('td.sub') || r); break; } cl('[data-fgpg="1"]'); await w(120); } },
-    'e5-removed': async function () { await open(); await mode('list'); var r = rows().filter(function (x) { return /Removed/i.test(x.textContent); })[0]; if (r) ev(r.querySelector('td.sub') || r); },
-    'e6-upload': async function () { window.fgHistory(); await w(150); cl('[data-htab=upload]'); },
-    'e7-page': async function () { await open(); await start(); await until(done); cl('#fgDone'); await w(200); var t = document.querySelector('.fg-toastw'); if (t) t.innerHTML = ''; window.scrollTo(0, document.body.scrollHeight); },
-    'e8-two': async function () { slow(); await open(); await start(); await w(800); cl('[data-fgclose]'); await w(200); window.fgToast('warn', 'Import in progress', 'Another FashionGo import is already running.', ['View history', 'hist']); }
+    'f1-pick': async function () { await openAll(); },
+    'f1-review': async function () { await openAll(); cl('#fgReview'); },
+    'f1-run': async function () { slow(); await openAll(); await start(); await w(2500); },
+    'f1-done': async function () { await openAll(); await start(); await until(done); },
+    'f1-hist': async function () { await openAll(); await start(); await until(done); cl('#fgDone'); await w(150); window.fgHistory(); },
+    'f1-hist-stop': async function () { slow(); await openAll(); await start(); await w(300); cl('[data-fgclose]'); await w(150); window.fgHistory(); await w(200); cl('#fgHStop'); await w(150); },
+    'fc-pick': async function () { await open(); await mode('col'); },
+    'fc-review': async function () { await open(); await mode('col'); cl('#fgReview'); await w(200); },
+    'fc-run': async function () { slow(); await open(); await mode('col'); await start(); await w(2500); },
+    'fc-upd': async function () { await open(); await mode('col'); cl('#fgReview'); await w(200); cl('[data-ow=skip]'); await w(100); },
+    'fc-upd-done': async function () { await open(); await mode('col'); cl('#fgReview'); await w(200); cl('[data-ow=skip]'); await w(100); cl('#fgStart'); await w(300); await until(done); }, /* 12/10: Flow C2는 Skip 결과 */
+    'fc-done': async function () { await open(); await mode('col'); await start(); await until(done); },
+    'f2-pick': async function () { await demo('leadfirst'); await openAll(); },
+    'f3-pick': async function () { await openAll(); await pickImported(); },
+    'f3-consent': async function () { await openAll(); await pickImported(); cl('#fgReview'); },
+    'f3-over': async function () { await openAll(); await pickImported(); cl('#fgReview'); await w(150); cl('[data-ow=skip]'); },
+    'f4-confirm': async function () { slow(); await openAll(); await start(); await w(2500); cl('#fgRunStop'); },
+    'f4-done': async function () { slow(); await openAll(); await start(); await w(2500); cl('#fgRunStop'); await w(150); cl('#fgCcGo'); },
+    'f5-confirm': async function () { slow(); await openAll(); await pickImported(); await start(true); await w(2500); cl('#fgRunStop'); await w(150); cl('#fgCcDel'); },
+    'f5-done': async function () { slow(); await openAll(); await pickImported(); await start(true); await w(2500); cl('#fgRunStop'); await w(150); cl('#fgCcDel'); await w(100); cl('#fgCcGo'); },
+    'f7-all': async function () { await openAll(); await pick3(); await start(); await until(done); },
+    'f7-inactive': async function () { await openAll(); await pick3(); cl('#fgReview'); await w(200); cl('[data-as=inactive]'); await w(100); cl('#fgStart'); await until(done); },
+    'f7-toast': async function () { await openAll(); await pick3(); cl('#fgReview'); await w(200); cl('#fgStart'); await w(50); cl('[data-fgclose]'); await until(function () { return !!$('.fg-toast'); }); },
+    'f8-menu': async function () { slow(); await openAll(); await start(); await w(800); cl('[data-fgclose]'); await w(150); cl('#addBtn'); },
+    'e1-col': async function () { await open(); await mode('col'); },
+    'e10-colover': async function () { await demo('colbig'); await open(); await mode('col'); var l = $('.ds-clist'), fd = $('.ds-crow.dis'); if (l && fd) l.scrollTop += fd.getBoundingClientRect().top - l.getBoundingClientRect().top - 80; await w(100); },
+    'e10-colover-tick': async function () { await demo('colbig'); await open(); await mode('col'); var r = $('.ds-crow.on'); if (r) ev(r); await w(150); var l = $('.ds-clist'); if (l) l.scrollTop = l.scrollHeight; await w(100); },
+    'fc-all': async function () { await open(); await colOnly('Fall Drop 1'); await start(); await until(done); },
+    'fc-inactive': async function () { await open(); await colOnly('Fall Drop 1'); cl('#fgReview'); await w(200); cl('[data-as=inactive]'); await w(100); cl('#fgStart'); await until(done); },
+    'fc-toast': async function () { await open(); await colOnly('Fall Drop 1'); cl('#fgReview'); await w(200); cl('#fgStart'); await w(50); cl('[data-fgclose]'); await until(function () { return !!$('.fg-toast'); }); },
+    'fc-two': async function () { window.__fgConflict = true; await open(); cl('#fgReview'); await w(200); cl('#fgStart'); },
+    'e12-nocol': async function () { await demo('nocol'); await open(); },
+    'e10-colover-review': async function () { await demo('colbig'); await open(); await mode('col'); cl('#fgReview'); await w(200); },
+    'e1-col-pick': async function () { await open(); await mode('col'); cl('[data-fgcol="Holiday 2025"]'); await w(120); cl('[data-fgcol="Fall 2025"]'); await w(150); },
+    'e1-search': async function () { await openAll(); var i = $('#fgQ'); i.value = 'linen'; i.dispatchEvent(new Event('input', { bubbles: true })); await w(250); },
+    'e2-sort': async function () { await openAll(); cl('[data-dd=sort]'); },
+    'e9-pageall': async function () { await openAll(); cl('#fgPageAll'); await w(150); },
+    'e3-search': async function () { await openAll(); var i = $('#fgQ'); i.value = 'LB-T2041, LB-P1187, LB-D3310, LB-K1185, LB-X9999'; i.dispatchEvent(new Event('input', { bubbles: true })); await w(250); },
+    'e4-over': async function () { await openAll(); for (var i = 0; i < 60; i++) { var r = rows().filter(function (x) { return !x.classList.contains('on') && !/Imported/i.test(x.textContent); })[0]; if (r) { ev(r.querySelector('td.sub') || r); break; } cl('[data-fgpg="1"]'); await w(120); } },
+    'e5-removed': async function () { await openAll(); var r0 = rows()[0]; if (r0) ev(r0.querySelector('td.sub') || r0); await w(150); var i = $('#fgQ'); i.value = 'Cropped Puffer Vest'; i.dispatchEvent(new Event('input', { bubbles: true })); await w(250); var r = rows().filter(function (x) { return x.hasAttribute('data-rem'); })[0]; if (r) ev(r.querySelector('td.sub') || r); await w(150); },
+    'e8-two': async function () { window.__fgConflict = true; await openAll(); cl('#fgReview'); await w(200); cl('#fgStart'); }
   };
   window.__fgToastMs = 600000; /* 공유 파일: 토스트를 볼 수 있게 오래 둔다 */
   var ctl = document.getElementById('demoCtl'), now = document.getElementById('scNow');
