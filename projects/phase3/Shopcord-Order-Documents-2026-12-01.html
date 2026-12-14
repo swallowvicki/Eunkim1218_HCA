@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopcord — Order Documents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  /* 12-01 주문 문서 목업 — Figma 「[SCM] Emails+Attached POs」 v10 BUYER · VENDOR 세트와 같은 값(PO-BELL-MWAWPIQK · SH-BELL-MWAXYD61 · SH-BELL-MWBK2T7Q).
+     문서 3종(PO · Invoice · Shipment Summary) × 케이스 15개, 톱니 DOCUMENT 메뉴로 전환. 쪽 나눔 · 꼬리말도 Figma 그대로(816 × 1056, 꼬리말은 늘 맨 아래).
+     12-01 환불 = 세 문서 모두 REFUNDED 배지 + Refunded + Net Total (사용자 "다 표시해줘야함" · "넷토탈 필요하지") */
+  :root { --ink: #1a1a1a; --mute: #8a8378; --sub: #3a3a3a; --line: #ddd8d2; --head: #cfc9c2; --row: #efece8; --cell: #f5f3f0; --pink: #e11d74; }
+  body { margin: 0; background: #e8e6e3; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .case { width: 816px; margin: 28px auto 0; }
+  .case .who { font-size: 11px; font-weight: 700; letter-spacing: .8px; color: var(--mute); text-transform: uppercase; }
+  .case h1 { margin: 4px 0 4px; font-size: 18px; line-height: 24px; }
+  .case p { margin: 0; font-size: 13px; line-height: 19px; color: #5e5851; }
+  .pages { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 20px 0 96px; }
+  .page { width: 816px; height: 1056px; box-sizing: border-box; padding: 48px 54px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.08); display: flex; flex-direction: column; font-size: 11px; line-height: 16px; }
+  .grow { flex: 1; }
+  /* header */
+  .hd { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 14px; border-bottom: 2px solid var(--ink); margin-bottom: 16px; }
+  .logo { font-size: 13px; font-weight: 700; letter-spacing: -.26px; }
+  .logo i { font-style: normal; color: var(--pink); }
+  .ttl { font-size: 20px; font-weight: 800; letter-spacing: -.2px; line-height: 16px; margin-top: 6px; }
+  .num { font-size: 13px; font-weight: 700; margin-top: 11px; }
+  .num2 { margin-top: 4px; color: var(--mute); }
+  .num2 b { color: var(--ink); margin-left: 6px; }
+  .badge { display: inline-block; margin-top: 8px; border: 1px solid var(--ink); border-radius: 999px; padding: 1px 10px; font-size: 9px; font-weight: 700; letter-spacing: .45px; line-height: 16px; }
+  .meta { width: 268px; }
+  .meta div { display: flex; justify-content: space-between; align-items: center; min-height: 21px; }
+  .meta span { color: var(--mute); }
+  .meta b { font-weight: 700; }
+  .pill { border: 1px solid var(--ink); border-radius: 999px; padding: 1px 10px; font-size: 9px; font-weight: 700; letter-spacing: .45px; line-height: 16px; }
+  /* parties */
+  .parties { display: flex; border: 1px solid var(--line); margin-bottom: 24px; }
+  .parties > div { flex: 1; padding: 16px; }
+  .parties > div + div { border-left: 1px solid var(--line); }
+  .lab { font-size: 9px; font-weight: 700; letter-spacing: .9px; color: var(--mute); text-transform: uppercase; margin-bottom: 6px; }
+  .pname { font-size: 12px; font-weight: 700; margin-bottom: 2px; }
+  .pline { color: var(--sub); }
+  .sep { border-top: 1px dashed var(--line); margin: 12px 0; }
+  .locked { font-weight: 700; color: var(--mute); }
+  /* table */
+  .tbl .tr { display: grid; align-items: start; }
+  .tbl .th { border-bottom: 1px solid var(--head); padding: 4px 0; font-size: 9px; font-weight: 700; letter-spacing: .9px; color: var(--mute); text-transform: uppercase; }
+  .tbl .td { border-bottom: 1px solid var(--row); padding: 12px 0; }
+  .tbl .r { text-align: right; }
+  .po .tr { grid-template-columns: 25px 120px 75px 67px 52px 40px 77px 92px 75px 85px; }
+  .doc .tr { grid-template-columns: 24px 150px 92px 84px 62px 46px 70px 96px 84px; }
+  .tbl .c { text-align: center; }
+  .it b { font-weight: 700; color: #000; display: block; }
+  .it small, .sub { display: block; font-size: 10px; color: var(--mute); }
+  .suf { font-size: 9.5px; color: var(--mute); }
+  .doc .suf { display: block; }
+  .span2 { grid-column: span 2; white-space: nowrap; }
+  .cx { color: var(--mute); }
+  .cx .it b { color: var(--mute); }
+  .cx .amt { text-decoration: line-through; }
+  .cx-tag { display: block; margin-top: 4px; font-size: 10px; font-weight: 700; color: var(--mute); }
+  .mini { grid-column: 2 / span 4; margin-top: 10px; border-collapse: collapse; font-size: 10px; }
+  .mini td { border: 1px solid var(--line); width: 44px; height: 25px; text-align: center; padding: 0; }
+  .mini td:first-child { width: 62px; text-align: left; padding-left: 6px; font-size: 8.5px; font-weight: 700; letter-spacing: .68px; color: var(--mute); text-transform: uppercase; background: var(--cell); }
+  .mini tr:first-child td { background: var(--cell); font-weight: 600; color: #5e5851; font-size: 9.5px; letter-spacing: .76px; }
+  .mini tr:nth-child(2) td:not(:first-child) { font-weight: 700; font-size: 11px; }
+  /* running header */
+  .rh { display: flex; justify-content: space-between; color: var(--mute); padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+  .rh b { color: var(--ink); }
+  /* totals */
+  .tot { width: 292px; margin-left: auto; }
+  .tot div { display: flex; justify-content: space-between; min-height: 22px; align-items: center; }
+  .tot .big { border-top: 1px solid var(--ink); margin-top: 7px; padding-top: 6px; font-size: 15px; font-weight: 700; min-height: 30px; }
+  .note { text-align: right; font-style: italic; font-size: 10px; color: var(--mute); margin-top: 6px; }
+  .pay { margin-top: 32px; }
+  .pay .lab { margin-bottom: 6px; }
+  .foot { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 14px; font-size: 10px; color: var(--mute); }
+  /* demo control */
+  .demo-ctl { position: fixed; right: 20px; bottom: 20px; z-index: 300; }
+  .demo-ctl-btn { width: 40px; height: 40px; border-radius: 9999px; border: none; cursor: pointer; background: #252322; color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.22); display: inline-flex; align-items: center; justify-content: center; }
+  .demo-ctl-btn svg { width: 19px; height: 19px; }
+  .demo-ctl-pop { display: none; position: absolute; right: 0; bottom: 50px; width: 300px; background: #fff; border: 1px solid #eceae7; border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,.16); padding: 6px; max-height: 78vh; overflow: auto; }
+  .demo-ctl.is-open .demo-ctl-pop { display: block; }
+  .demo-ctl-title { font-size: 10px; font-weight: 700; letter-spacing: .6px; color: #a3a3a3; padding: 6px 8px 8px; }
+  .demo-ctl-item { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 6px; font-size: 13px; color: #252322; text-decoration: none; }
+  .demo-ctl-item:hover { background: #f4f4f4; }
+  .demo-ctl-item.is-current { background: #f7eef2; color: #9d4862; font-weight: 600; }
+  .demo-ctl-item small { display: block; font-size: 11px; color: #a3a3a3; font-weight: 400; }
+  .demo-ctl-check { width: 14px; flex-shrink: 0; color: #e21d76; }
+  .demo-ctl-sep { height: 1px; background: #eceae7; margin: 6px 4px; }
+</style>
+</head>
+<body>
+<div class="case" id="cap"></div>
+<div class="pages" id="pages"></div>
+<script>
+(function () {
+  /* ── 데이터: Figma v10 세트와 같은 값 ── */
+  var PO_NO = 'PO-BELL-MWAWPIQK', SH1 = 'SH-BELL-MWAXYD61', SH2 = 'SH-BELL-MWBK2T7Q';
+  var DRESS = ['Relaxed Linen Dress', 'FG-SS25-999'], SHIRT = ['Relaxed Linen Shirt', 'FG-SS25-104'];
+  function op(it, o1, o2, q, u, a) { return { it: it, o1: o1, o2: o2, q: q, u: u, a: a }; }
+  function pp(o1, packs, q, u, a, prices, ppSizes) { return { it: DRESS, o1: o1, pre: true, packs: packs, q: q, u: u, a: a, prices: prices }; }
+  /* PO 15줄 — 1~8 = 1쪽, 9~15 = 2쪽 */
+  var PO_ROWS = [
+    op(DRESS, 'Heathered Olive', 'S', 1, '$18.00', '$18.00'), op(DRESS, 'Heathered Olive', 'M', 2, '$19.50', '$39.00'), op(DRESS, 'Heathered Olive', 'L', 3, '$21.00', '$63.00'),
+    op(DRESS, 'Burgundy Velvet', 'S', 2, '$21.50', '$43.00'), op(DRESS, 'Burgundy Velvet', 'M', 2, '$21.50', '$43.00'), op(DRESS, 'Burgundy Velvet', 'L', 2, '$21.50', '$43.00'),
+    op(SHIRT, 'Sky Blue', 'S', 1, '$16.00', '$16.00'), op(SHIRT, 'Sky Blue', 'M', 2, '$18.00', '$36.00'),
+    op(SHIRT, 'Sky Blue', 'L', 3, '$19.80', '$59.40'), op(SHIRT, 'Tan', 'S', 1, '$16.00', '$16.00'), op(SHIRT, 'Tan', 'M', 2, '$18.00', '$36.00'), op(SHIRT, 'Tan', 'L', 3, '$19.80', '$59.40'),
+    pp('Heathered Olive', 2, 12, '$117.00', '$234.00', ['$18.00', '$19.50', '$21.00']),
+    pp('Burgundy Velvet', 1, 6, '$129.00', '$129.00', ['$21.50', '$21.50', '$21.50']),
+    pp('Rainbow Tie-Dye', 1, 6, '$117.00', '$117.00', ['$19.50', '$19.50', '$19.50'])];
+  /* Invoice(SH1) 14줄 — 1~3 = 1쪽, 4~14 = 2쪽. Tan L 은 SH2 로 따로 감 */
+  var INV_ROWS = [PO_ROWS[12], PO_ROWS[13], PO_ROWS[14]].concat(PO_ROWS.slice(0, 11));
+  var SH2_ROWS = [PO_ROWS[11]];
+
+  var VENDOR = ['Bella Boutique LLC', 'dba Bella Boutique', '1407 Broadway, Suite 902<br>New York, NY 10018', '(212) 555-0148 · orders@bellaboutique.com'];
+  var BUYER = ['Global Trade Co.', 'Attn: Sarah', '+1 (123) 456 - 7890 · sarah@globaltrade.com'];
+  var SHIPTO = 'Metro Supplies Distribution Center<br>2450 East 57th Street, Suite 1200<br>Los Angeles, CA 90058';
+  var TRK1 = 'UPS<br>1Z999AA10123456784<br>1Z999AA10123456785<br>1Z999AA10123456786', TRK2 = 'UPS<br>1Z999AA10123456799';
+
+  /* ── 케이스 (Figma CASES 행과 같은 이름 · 같은 숫자) ── */
+  var C = {
+    'po-new': { who: 'Buyer · Vendor', t: 'PO — New (Order Placed)', d: 'Attached to the Order Placed email · product amounts only · the same PDF the vendor gets', doc: 'po', st: 'New', upd: 'Oct 12, 2026' },
+    'po-progress': { who: 'Buyer · Vendor', t: 'PO — In Progress (Order Confirmed)', d: 'Attached to the Order Confirmed email · product amounts only', doc: 'po', st: 'In Progress', upd: 'Oct 13, 2026' },
+    'inv-paid': { who: 'Buyer', t: 'Invoice — Shipment Shipped', d: 'Attached to the Shipment Shipped email · one per shipment · PAID shows no badge · invoice number = shipment number', doc: 'inv' },
+    'inv-balance': { who: 'Buyer', t: 'Invoice — BALANCE DUE', d: 'The shipping fee came in higher than authorized · the existing shipping balance email stays as is', doc: 'inv', badge: 'BALANCE DUE' },
+    'inv-refunded': { who: 'Buyer', t: 'Invoice — REFUNDED', d: 'After a full or partial refund · Refunded and Net Total lines are added · no email · the PO and the vendor\'s Shipment Summary show the refund too', doc: 'inv', badge: 'REFUNDED' },
+    'po-item-canceled': { who: 'Buyer · Vendor', t: 'PO — item canceled after confirmation', d: 'The canceled line stays on the PO marked Canceled and is left out of the total · Invoice and Shipment Summary never show cancellations', doc: 'po', st: 'In Progress', upd: 'Oct 13, 2026', cx: 11 },
+    'po-canceled': { who: 'Buyer · Vendor', t: 'PO — whole order canceled', d: 'Push only, no email · the PO stays downloadable', doc: 'po', st: 'Canceled', upd: 'Oct 14, 2026' },
+    'po-refunded': { who: 'Buyer · Vendor', t: 'PO — REFUNDED', d: 'Refunds from all shipments of the order, added up (SH-BELL-MWAXYD61 −$39.00 + SH-BELL-MWBK2T7Q −$19.80) · REFUNDED badge · Refunded and Net Total lines · no email', doc: 'po', st: 'In Progress', upd: 'Oct 13, 2026', badge: 'REFUNDED', refund: ['-$58.80', '$893.00'], issued: 'May 3, 2027 · 11:30 AM ET' },
+    'po-unsub': { who: 'Vendor', t: 'PO — vendor not subscribed', d: 'PO on the order list only · buyer name, contact and ship-to are Locked', doc: 'po', st: 'New', upd: 'Oct 12, 2026', locked: true },
+    'po-completed': { who: 'Vendor', t: 'PO — Completed', d: 'Closed on the vendor screen shows as Completed · no email', doc: 'po', st: 'Completed', upd: 'Apr 28, 2027' },
+    'sh-shipped': { who: 'Vendor', t: 'Shipment Summary — after ship-out', d: 'One per shipment · vendor only · a packing list with amounts, no payment status', doc: 'sh', st: 'Shipped' },
+    'sh-before': { who: 'Vendor', t: 'Shipment Summary — created, before ship-out', d: 'Available from shipment creation · Est. Shipping Fee and Estimated Total', doc: 'sh', st: 'Ready to Ship', est: '$4.00' },
+    'sh-noest': { who: 'Vendor', t: 'Shipment Summary — no estimated shipping fee', d: 'The fee shows as To be confirmed at ship-out · the Estimated Total covers items only', doc: 'sh', st: 'Ready to Ship', est: 'none' },
+    'sh-hold': { who: 'Vendor', t: 'Shipment Summary — payment failed (On Hold)', d: 'Card declined before ship-out · the document stays the same, only the shipment status turns On Hold', doc: 'sh', st: 'On Hold', est: '$4.00' },
+    'sh-refunded': { who: 'Vendor', t: 'Shipment Summary — REFUNDED', d: 'Refunds for this shipment only · REFUNDED badge · Refunded and Net Total lines · no email', doc: 'sh', st: 'Shipped', badge: 'REFUNDED', refund: ['-$19.80', '$44.60'], issued: 'May 3, 2027 · 11:30 AM ET' }
+  };
+  var state = { c: 'po-new' };
+
+  /* ── 조각 ── */
+  var LOGO = '<div class="logo">shopc<i>o</i>rd</div>';
+  function meta(rows) { return '<div class="meta">' + rows.map(function (r) { return '<div><span>' + r[0] + '</span>' + (r[2] ? '<span class="pill">' + r[1] + '</span>' : '<b>' + r[1] + '</b>') + '</div>'; }).join('') + '</div>'; }
+  function badge(c) { return c.badge ? '<div><span class="badge">' + c.badge + '</span></div>' : ''; }
+  function parties(c, carrier) {
+    var b = c.locked ? '<div class="pname locked">Locked</div>' : '<div class="pname">' + BUYER[0] + '</div><div class="pline">' + BUYER[1] + '</div><div class="pline">' + BUYER[2] + '</div>';
+    var s = c.locked ? '<div class="locked">Locked</div>' : '<div class="pline">' + SHIPTO + '</div>';
+    return '<div class="parties"><div><div class="lab">Vendor</div><div class="pname">' + VENDOR[0] + '</div><div class="pline">' + VENDOR[1] + '</div><div class="pline">' + VENDOR[2] + '</div><div class="pline">' + VENDOR[3] + '</div></div>' +
+      '<div><div class="lab">Buyer</div>' + b + '<div class="sep"></div><div class="lab">Ship to</div>' + s +
+      (carrier ? '<div class="sep"></div><div class="lab">Carrier · Tracking</div><div class="pline">' + carrier + '</div>' : '') + '</div></div>';
+  }
+  function it(r, tag) { return '<div class="it"><b>' + r.it[0] + '</b><small>Style No. ' + r.it[1] + '</small>' + (tag || '') + '</div>'; }
+  /* PO 표 — Discount 칸 있음, Pre Pack 은 사이즈 · 팩 · /pc 작은 표 */
+  function poTable(rows, from, cx) {
+    var h = '<div class="tbl po"><div class="tr th"><div>#</div><div>Item</div><div>Option 1</div><div>Option 2</div><div>Pack</div><div class="r">Packs</div><div class="r">Total qty</div><div class="r">Unit price</div><div class="r">Discount</div><div class="r">Amount</div></div>';
+    rows.forEach(function (r, i) {
+      var n = from + i, isCx = cx === n - 1;
+      if (r.pre) {
+        h += '<div class="tr td"><div>' + n + '</div>' + it(r) + '<div>' + r.o1 + '</div><div class="span2">6 pcs per pack<span class="sub">3 sizes · size &amp; pack below</span></div>' +
+          '<div class="r">' + r.packs + '</div><div class="r">' + r.q + '</div><div class="r">' + r.u + ' <span class="suf">/pack</span></div><div class="r">—</div><div class="r">' + r.a + '</div>' +
+          '<table class="mini"><tr><td>Size</td><td>S</td><td>M</td><td>L</td></tr><tr><td>Pack</td><td>2</td><td>2</td><td>2</td></tr><tr><td>Price / pc</td><td>' + r.prices.join('</td><td>') + '</td></tr></table></div>';
+      } else {
+        h += '<div class="tr td' + (isCx ? ' cx' : '') + '"><div>' + n + '</div>' + it(r, isCx ? '<span class="cx-tag">Canceled</span>' : '') + '<div>' + r.o1 + '</div><div>' + r.o2 + '</div><div>Open</div><div class="r">—</div><div class="r">' + r.q + '</div><div class="r">' + r.u + ' <span class="suf">/pc</span></div><div class="r">—</div><div class="r amt">' + r.a + '</div></div>';
+      }
+    });
+    return h + '</div>';
+  }
+  /* Invoice · Shipment Summary 표 — Discount 칸 없음, Pre Pack 은 S2 · M2 · L2 */
+  function docTable(rows, from) {
+    var h = '<div class="tbl doc"><div class="tr th"><div>#</div><div>Item</div><div>Option 1</div><div>Option 2</div><div>Pack</div><div class="c">Packs</div><div class="r">Total qty</div><div class="r">Unit price</div><div class="r">Amount</div></div>';
+    rows.forEach(function (r, i) {
+      h += '<div class="tr td"><div>' + (from + i) + '</div>' + it(r) + '<div>' + r.o1 + '</div>' +
+        (r.pre ? '<div>S2 · M2 · L2<span class="sub">6 pcs per pack</span></div><div>Pre Pack</div><div class="c">' + r.packs + '</div>' : '<div>' + r.o2 + '</div><div>Open</div><div class="c">—</div>') +
+        '<div class="r">' + r.q + '</div><div class="r">' + r.u + '<span class="suf">' + (r.pre ? '/pack' : '/pc') + '</span></div><div class="r">' + r.a + '</div></div>';
+    });
+    return h + '</div>';
+  }
+  function totals(lines, note) {
+    return '<div class="tot">' + lines.map(function (l) { return '<div' + (l[2] ? ' class="big"' : '') + '><span>' + l[0] + '</span><span>' + l[1] + '</span></div>'; }).join('') + '</div>' + (note ? '<div class="note">' + note + '</div>' : '');
+  }
+  function payBlock(lab, txt) { return '<div class="pay"><div class="lab">' + lab + '</div><div>' + txt + '</div></div>'; }
+  function page(body, footL, footR) { return '<div class="page">' + body + '<div class="grow"></div><div class="foot"><span>' + footL + '</span><span>' + footR + '</span></div></div>'; }
+  function rh(left, c) { return '<div class="rh"><span>' + left + '</span><span><b>' + VENDOR[0] + '</b> → ' + (c && c.locked ? 'Locked' : BUYER[0]) + '</span></div>'; }
+
+  /* ── 문서 ── */
+  function PO(c) {
+    var issued = 'Issued ' + (c.issued || 'Oct 12, 2026 · 4:12 PM ET') + ' · Generated by Shopcord', fl = 'Purchase order ' + PO_NO;
+    var head = '<div class="hd"><div>' + LOGO + '<div class="ttl">PURCHASE ORDER</div><div class="num">' + PO_NO + '</div>' + badge(c) + '</div>' +
+      meta([['Order Date', 'Oct 12, 2026'], ['Order Status', c.st, 1], ['Status Updated', c.upd], ['Linesheet', 'Summer Collection 2026']]) + '</div>';
+    var sub = c.cx != null ? '$892.40' : '$951.80';
+    var t = [['Subtotal', sub], ['Discount', '-$0.00'], ['Total (Merchandise)', sub, 1]];
+    if (c.refund) t.push(['Refunded', c.refund[0]], ['Net Total', c.refund[1], 1]);
+    return page(head + parties(c) + poTable(PO_ROWS.slice(0, 8), 1, c.cx), fl, 'Page 1 of 3') +
+      page(rh('Purchase order <b>' + PO_NO + '</b>', c) + poTable(PO_ROWS.slice(8), 9, c.cx), fl, 'Page 2 of 3') +
+      page(rh('Purchase order <b>' + PO_NO + '</b>', c) + totals(t, 'Shipping &amp; handling is calculated and charged per shipment.') + payBlock('Payment method', 'Credit card ····8765'), issued, 'Page 3 of 3');
+  }
+  function INV(c) {
+    var fl = 'Invoice ' + SH1 + ' · Order ' + PO_NO;
+    var head = '<div class="hd"><div>' + LOGO + '<div class="ttl">INVOICE</div><div class="num">' + PO_NO + '</div><div class="num2">Shipment Number<b>' + SH1 + '</b></div>' + badge(c) + '</div>' +
+      meta([['Invoice Date', 'Apr 20, 2027'], ['Order Date', 'Oct 12, 2026'], ['Shipped Date', 'Apr 20, 2027'], ['Linesheet', 'Summer Collection 2026']]) + '</div>';
+    var t = [['Subtotal (45 pcs)', '$892.40'], ['Discount', '-$0.00'], ['Shipping Fee', '$12.00']];
+    if (c.badge === 'BALANCE DUE') t.push(['Total', '$904.40', 1], ['Charged to card', '$902.40'], ['Balance Due as of Apr 20, 2027', '$2.00', 1]);
+    else { t.push(['Total Charged', '$904.40', 1]); if (c.badge === 'REFUNDED') t.push(['Refunded', '-$39.00'], ['Net Total', '$865.40', 1]); }
+    return page(head + parties(c, TRK1) + docTable(INV_ROWS.slice(0, 3), 1), fl, 'Page 1 of 3') +
+      page(rh(fl) + docTable(INV_ROWS.slice(3), 4), fl, 'Page 2 of 3') +
+      page(rh(fl) + totals(t, 'Items not in this shipment are shipped and charged separately.') + payBlock('Payment method', 'Credit card ····8765'), 'Issued Apr 20, 2027 · 2:05 PM ET · Generated by Shopcord', 'Page 3 of 3');
+  }
+  function SH(c) {
+    var fl = 'Shipment Summary ' + SH2 + ' · Order ' + PO_NO, before = !!c.est;
+    var head = '<div class="hd"><div>' + LOGO + '<div class="ttl">SHIPMENT SUMMARY</div><div class="num">' + SH2 + '</div><div class="num2">PO Number<b>' + PO_NO + '</b></div>' + badge(c) + '</div>' +
+      meta([['Order Date', 'Oct 12, 2026'], ['Shipment Status', c.st, 1], [before ? 'Est. Ship Date' : 'Shipped Date', 'Apr 28, 2027'], ['Linesheet', 'Summer Collection 2026']]) + '</div>';
+    var t, note = 'Items not in this shipment are shipped separately.';
+    if (!before) { t = [['Subtotal (3 pcs)', '$59.40'], ['Discount', '-$0.00'], ['Shipping Fee', '$5.00'], ['Total', '$64.40', 1]]; if (c.refund) t.push(['Refunded', c.refund[0]], ['Net Total', c.refund[1], 1]); }
+    else if (c.est === 'none') { t = [['Subtotal (3 pcs)', '$59.40'], ['Discount', '-$0.00'], ['Est. Shipping Fee', 'To be confirmed at ship-out'], ['Estimated Total', '$59.40', 1]]; note = 'Shipping not included — to be confirmed at ship-out. Items not in this shipment are shipped separately.'; }
+    else t = [['Subtotal (3 pcs)', '$59.40'], ['Discount', '-$0.00'], ['Est. Shipping Fee', c.est], ['Estimated Total', '$63.40', 1]];
+    var issued = 'Issued ' + (c.issued || (before ? 'Apr 24, 2027 · 9:05 AM ET' : 'Apr 28, 2027 · 10:20 AM ET')) + ' · Generated by Shopcord';
+    return page(head + parties(c, before ? '—' : TRK2) + docTable(SH2_ROWS, 1), fl, 'Page 1 of 2') +
+      page(rh(fl) + totals(t, note) + payBlock('Amounts', 'Amounts are billed amounts and may differ from what the buyer actually paid.'), issued, 'Page 2 of 2');
+  }
+
+  function render() {
+    var c = C[state.c];
+    document.getElementById('cap').innerHTML = '<div class="who">' + c.who + '</div><h1>' + c.t + '</h1><p>' + c.d + '</p>';
+    document.getElementById('pages').innerHTML = c.doc === 'po' ? PO(c) : c.doc === 'inv' ? INV(c) : SH(c);
+  }
+  window.__data = function (v) { if (C[v]) { state.c = v; render(); window.scrollTo(0, 0); } };
+  if (window.__SHARE_VIEW && C[window.__SHARE_VIEW]) state.c = window.__SHARE_VIEW;
+  window.__doc0 = state.c;
+  render();
+})();
+</script>
+
+<div class="demo-ctl" id="demoCtl">
+  <div class="demo-ctl-pop">
+    <div class="demo-ctl-title">BUYER · PO + INVOICE</div>
+    <a class="demo-ctl-item" data-data="po-new" href="#"><span class="demo-ctl-check"></span><span>PO · New<small>Order Placed email</small></span></a>
+    <a class="demo-ctl-item" data-data="po-progress" href="#"><span class="demo-ctl-check"></span><span>PO · In Progress<small>Order Confirmed email</small></span></a>
+    <a class="demo-ctl-item" data-data="inv-paid" href="#"><span class="demo-ctl-check"></span><span>Invoice · Shipped<small>Shipment Shipped email · no badge</small></span></a>
+    <a class="demo-ctl-item" data-data="inv-balance" href="#"><span class="demo-ctl-check"></span><span>Invoice · BALANCE DUE<small>Shipping fee higher than authorized</small></span></a>
+    <a class="demo-ctl-item" data-data="inv-refunded" href="#"><span class="demo-ctl-check"></span><span>Invoice · REFUNDED<small>Refunded −$39.00 · Net Total $865.40</small></span></a>
+    <a class="demo-ctl-item" data-data="po-refunded" href="#"><span class="demo-ctl-check"></span><span>PO · REFUNDED<small>All shipments −$58.80 · Net Total $893.00</small></span></a>
+    <a class="demo-ctl-item" data-data="po-item-canceled" href="#"><span class="demo-ctl-check"></span><span>PO · item canceled<small>Tan / L Canceled · $892.40</small></span></a>
+    <a class="demo-ctl-item" data-data="po-canceled" href="#"><span class="demo-ctl-check"></span><span>PO · Canceled<small>Whole order canceled</small></span></a>
+    <div class="demo-ctl-title">VENDOR · PO + SHIPMENT SUMMARY</div>
+    <a class="demo-ctl-item" data-data="po-unsub" href="#"><span class="demo-ctl-check"></span><span>PO · not subscribed<small>Buyer details Locked</small></span></a>
+    <a class="demo-ctl-item" data-data="po-completed" href="#"><span class="demo-ctl-check"></span><span>PO · Completed<small>Closed by the vendor</small></span></a>
+    <a class="demo-ctl-item" data-data="sh-shipped" href="#"><span class="demo-ctl-check"></span><span>Shipment Summary · Shipped<small>After ship-out · Total $64.40</small></span></a>
+    <a class="demo-ctl-item" data-data="sh-refunded" href="#"><span class="demo-ctl-check"></span><span>Shipment Summary · REFUNDED<small>Refunded −$19.80 · Net Total $44.60</small></span></a>
+    <a class="demo-ctl-item" data-data="sh-before" href="#"><span class="demo-ctl-check"></span><span>Shipment Summary · before ship-out<small>Est. Shipping Fee · Estimated Total</small></span></a>
+    <a class="demo-ctl-item" data-data="sh-noest" href="#"><span class="demo-ctl-check"></span><span>Shipment Summary · no est. fee<small>To be confirmed at ship-out</small></span></a>
+    <a class="demo-ctl-item" data-data="sh-hold" href="#"><span class="demo-ctl-check"></span><span>Shipment Summary · On Hold<small>Payment failed</small></span></a>
+    <div class="demo-ctl-title">LAYOUT</div>
+    <a class="demo-ctl-item" data-file="Shopcord-Item-Phase3-2026-08-06.html" href="Shopcord-Item-Phase3-2026-08-06.html">
+      <span class="demo-ctl-check"></span><span>640 · 원본 기준<small>평면 단일 컬럼</small></span>
+    </a>
+    <a class="demo-ctl-item" data-file="Shopcord-Buyer-Cart-2026-10-12.html" href="Shopcord-Buyer-Cart-2026-10-12.html">
+      <span class="demo-ctl-check"></span><span>Buyer Cart · Checkout · Orders<small>Figma UI 373-6495 · 규칙 371-2127 · Order 381-12616</small></span>
+    </a>
+    <a class="demo-ctl-item" data-file="Shopcord-Admin-Order-2026-10-12.html" href="Shopcord-Admin-Order-2026-10-12.html">
+      <span class="demo-ctl-check"></span><span>Vendor Admin Orders<small>Figma 381-21731 · 리스트 · 상세</small></span>
+    </a>
+    <a class="demo-ctl-item" data-file="Shopcord-Buyer-Emails-2026-11-03.html" href="Shopcord-Buyer-Emails-2026-11-03.html">
+      <span class="demo-ctl-check"></span><span>Buyer Order Emails<small>Order Placed · Confirmed · Shipped · Vendor-Created</small></span>
+    </a>
+    <a class="demo-ctl-item" data-file="Shopcord-Order-Documents-2026-12-01.html" href="Shopcord-Order-Documents-2026-12-01.html">
+      <span class="demo-ctl-check"></span><span>Order Documents<small>PO · Invoice · Shipment Summary</small></span>
+    </a>
+  </div>
+  <button class="demo-ctl-btn" type="button" aria-label="Demo control">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+      <circle cx="10" cy="10" r="2.6"/>
+      <path d="M10 1.8v2.2M10 16v2.2M3.2 10H1M19 10h-2.2M5.2 5.2 3.6 3.6M16.4 16.4l-1.6-1.6M14.8 5.2l1.6-1.6M3.6 16.4l1.6-1.6"/>
+    </svg>
+  </button>
+</div>
+<script>
+(function () {
+  var ctl = document.getElementById('demoCtl');
+  var here = window.__SHARE_PAGE || location.pathname.split('/').pop();
+  var CHECK = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7.5l3 3 5-6"/></svg>';
+  ctl.querySelectorAll('.demo-ctl-item[data-file]').forEach(function (a) {
+    if (a.dataset.file === here) {
+      a.classList.add('is-current');
+      a.querySelector('.demo-ctl-check').innerHTML = CHECK;
+      a.addEventListener('click', function (e) { e.preventDefault(); });
+    }
+  });
+  function markData(v) { ctl.querySelectorAll('[data-data]').forEach(function (a) { var on = a.dataset.data === v; a.classList.toggle('is-current', on); a.querySelector('.demo-ctl-check').innerHTML = on ? CHECK : ''; }); }
+  ctl.querySelectorAll('[data-data]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); window.__data(a.dataset.data); markData(a.dataset.data); }); });
+  markData(window.__doc0 || 'po-new');
+  ctl.querySelector('.demo-ctl-btn').addEventListener('click', function (e) { e.stopPropagation(); ctl.classList.toggle('is-open'); });
+  document.addEventListener('click', function (e) { if (!ctl.contains(e.target)) ctl.classList.remove('is-open'); });
+})();
+</script>
+</body>
+</html>
